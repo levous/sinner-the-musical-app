@@ -20,35 +20,86 @@ interface PhotoWallScreenProps {
   navigation?: any; // Will be properly typed when stack navigation is implemented
 }
 
+type Pagination = { currentPage: number; totalCount: number; hasNext: boolean; };
+
+// Helper to merge arrays of Photo by unique id
+const mergeUniqueById = (prev: Photo[], next: Photo[]) => {
+  const map = new Map(prev.map(p => [p.id, p] as const));
+  for (const n of next) map.set(n.id, n);
+  return Array.from(map.values());
+};
+
+// Try to extract a Date from various possible shapes (ISO string, millis, Firestore Timestamp)
+const getPhotoDate = (p: Photo): Date | null => {
+  const anyP: any = p as any;
+  const v = anyP.createdAt || anyP.created_at || anyP.timestamp || anyP.postedAt || anyP.posted_at;
+  if (!v) return null;
+  if (v instanceof Date) return v;
+  if (typeof v === 'number') return new Date(v);
+  if (typeof v === 'string') {
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  // Firestore Timestamp
+  if (v && typeof v === 'object') {
+    if (typeof v.seconds === 'number') return new Date(v.seconds * 1000);
+    if (typeof v._seconds === 'number') return new Date(v._seconds * 1000);
+    if (typeof v.toDate === 'function') return v.toDate();
+  }
+  return null;
+};
+
+const formatRelativeTime = (date: Date): string => {
+  const now = Date.now();
+  const diff = Math.max(0, now - date.getTime());
+  const s = Math.floor(diff / 1000);
+  const m = Math.floor(s / 60);
+  const h = Math.floor(m / 60);
+  const d = Math.floor(h / 24);
+  const w = Math.floor(d / 7);
+  const mo = Math.floor(d / 30);
+  const y = Math.floor(d / 365);
+  if (y > 0) return y === 1 ? '1y ago' : `${y}y ago`;
+  if (mo > 0) return mo === 1 ? '1mo ago' : `${mo}mo ago`;
+  if (w > 0) return w === 1 ? '1w ago' : `${w}w ago`;
+  if (d > 0) return d === 1 ? '1d ago' : `${d}d ago`;
+  if (h > 0) return h === 1 ? '1h ago' : `${h}h ago`;
+  if (m > 0) return m === 1 ? '1m ago' : `${m}m ago`;
+  return 'just now';
+};
+
 const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
   const { user } = useAuth();
   const [photos, setPhotos] = useState<Photo[]>([]);
-  const [paginationData, setPaginationData] = useState<Photo[]>([]);
+  const [paginationData, setPaginationData] = useState<Pagination>({ currentPage: 1, totalCount: 0, hasNext: false });
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const loadPage = async (page: number) => {
+    try {
+      const response = await getAllPublicPhotos(page);
+      const newItems = response.data.data as Photo[];
+      const pagination = { 
+        currentPage: page, 
+        totalCount: response.data.pagination.total, 
+        hasNext: response.data.pagination.hasNext 
+      } as Pagination;
+      setPhotos(prev => mergeUniqueById(prev, newItems));
+      setPaginationData(pagination);
+    } catch (err) {
+      console.log('Failed photos:', err);
+      setError('Failed to fetch photos');
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchPhotos = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        // const responseHealth = await testApiCall();
-        // console.log('Fetched health check:', responseHealth);
-        const response = await getAllPublicPhotos();
-        console.log('Fetched photos:', response);
-        setPhotos(response.data.data);
-        setPaginationData(response.data.pagination);
-        console.log('Fetched photos');
-      } catch (err) {
-        console.log('Failed photos:', err);
-        setError('Failed to fetch photos');
-      } finally {
-        setLoading(false);
-      }
-    };
-
     if (user?.uid) {
-      fetchPhotos();
+      loadPage(1);
     }
   }, [user?.uid]);
 
@@ -60,19 +111,55 @@ const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
     navigation?.navigate?.('PhotoDetail', { photoId, photo });
   };
 
-  const renderPhoto = ({ item }: { item: Photo }) => (
-    <TouchableOpacity
-      style={styles.photoItem}
-      onPress={() => handlePhotoPress(item.id, item)}
-    >
-      <Image source={{ uri: item.thumbnailURL }} style={styles.photoImage} />
-      {item.caption && (
-        <Text style={styles.photoCaption} numberOfLines={2}>
-          {item.caption}
-        </Text>
-      )}
-    </TouchableOpacity>
-  );
+  const handleEndReached = () => {
+    if (loading || loadingMore) return;
+    const nextPage = paginationData.currentPage + 1;
+    const hasMore = paginationData.hasNext;
+    if (!hasMore) return;
+    setLoadingMore(true);
+    loadPage(nextPage);
+  };
+
+  const onRefresh = async () => {
+    try {
+      setRefreshing(true);
+      const response = await getAllPublicPhotos(1);
+      const newItems = response.data.data as Photo[];
+      const pagination = {
+        currentPage: 1,
+        totalCount: response.data.pagination.total,
+        hasNext: response.data.pagination.hasNext,
+      } as Pagination;
+      setPhotos(newItems);
+      setPaginationData(pagination);
+    } catch (err) {
+      console.log('Refresh failed:', err);
+      setError('Failed to refresh photos');
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  const renderPhoto = ({ item }: { item: Photo }) => {
+    const postedAt = getPhotoDate(item);
+    const relative = postedAt ? formatRelativeTime(postedAt) : null;
+    return (
+      <TouchableOpacity
+        style={styles.photoItem}
+        onPress={() => handlePhotoPress(item.id, item)}
+      >
+        <Image source={{ uri: item.thumbnailURL }} style={styles.photoImage} />
+        {item.caption ? (
+          <Text style={styles.photoCaption} numberOfLines={2}>
+            {item.caption}
+          </Text>
+        ) : null}
+        {relative ? (
+          <Text style={styles.photoMeta}>{relative}</Text>
+        ) : null}
+      </TouchableOpacity>
+    );
+  };
 
   if (loading) {
     return (
@@ -93,7 +180,7 @@ const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>{paginationData.total} Photos</Text>
+        <Text style={styles.title}>{paginationData.totalCount} Photos</Text>
         <TouchableOpacity style={styles.addButton} onPress={handleAddPhoto}>
           <Text style={styles.addButtonText}>+</Text>
         </TouchableOpacity>
@@ -111,10 +198,19 @@ const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
           <FlatList
             data={photos}
             renderItem={renderPhoto}
-            keyExtractor={(item) => item.photoId}
+            keyExtractor={(item, index) => `${item.id || 'item'}-${index}`}
             numColumns={2}
             contentContainerStyle={styles.photoGrid}
             columnWrapperStyle={styles.photoRow}
+            onEndReached={handleEndReached}
+            onEndReachedThreshold={0.5}
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            ListFooterComponent={loadingMore ? (
+              <View style={{ height: 80, justifyContent: 'center', alignItems: 'center' }}>
+                <ActivityIndicator />
+              </View>
+            ) : <View style={{ height: 40 }} />}
           />
         </View>
       )}
@@ -174,6 +270,7 @@ const styles = StyleSheet.create({
   },
   photoGrid: {
     padding: 20,
+    paddingBottom: 140,
   },
   photoRow: {
     justifyContent: 'space-between',
@@ -195,10 +292,16 @@ const styles = StyleSheet.create({
     height: photoSize,
   },
   photoCaption: {
-    padding: 12,
+    padding: 4,
     fontSize: 14,
     color: '#333333',
     lineHeight: 18,
+  },
+  photoMeta: {
+    paddingHorizontal: 4,
+    paddingBottom: 10,
+    fontSize: 12,
+    color: '#888888',
   },
 });
 

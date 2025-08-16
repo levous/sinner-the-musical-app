@@ -56,7 +56,7 @@ export const uploadPhoto = (data: FormData) => photosApi.post('/', data, {
 
 export const getUserPhotos = () => photosApi.get('/');
 
-export const getAllPublicPhotos = () => photosApi.get('/all');
+export const getAllPublicPhotos = (page = 1) => photosApi.get('/all?page=' + page);
 
 // export const getAllPublicPhotos = () => {
 //   const url = photosApi.getUri({ url: '/all' });
