@@ -1,8 +1,57 @@
 import * as functions from 'firebase-functions';
 import * as admin from 'firebase-admin';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
 
+import { usersRouter } from './routes/users';
+import { photosRouter } from './routes/photos';
+import { errorHandler, notFoundHandler } from './utils/errorHandler';
+
+console.log('Initializing Firebase Functions...');
 admin.initializeApp();
+console.log('Firebase Admin initialized.');
 
+// API Express App
+const app = express();
+
+// Security middleware
+app.use(helmet());
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production' 
+    ? ['https://yourapp.com'] // Replace with your actual domain
+    : true, // Allow all origins in development
+  credentials: true
+}));
+
+// Body parsing middleware
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Health check endpoint
+app.get('/health', (req: express.Request, res: express.Response) => {
+  res.json({ 
+    status: 'healthy', 
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV || 'development'
+  });
+});
+
+// API Routes
+app.use('/api/users', usersRouter);
+app.use('/api/photos', photosRouter);
+
+// Error handling
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+// Export the API as a Cloud Function
+export const api = functions.runWith({
+  timeoutSeconds: 60,
+  memory: '1GB'
+}).https.onRequest(app);
+
+// Keep existing Cloud Functions
 const firestore = admin.firestore();
 
 export const helloWorld = functions.https.onRequest((request, response) => {
@@ -14,6 +63,7 @@ export const onUserCreate = functions.auth.user().onCreate(async (user) => {
   const userRef = firestore.collection('users').doc(user.uid);
   
   return userRef.set({
+    uid: user.uid,
     displayName: user.displayName || user.email?.split('@')[0] || 'User',
     email: user.email,
     profilePhotoURL: user.photoURL || '',
