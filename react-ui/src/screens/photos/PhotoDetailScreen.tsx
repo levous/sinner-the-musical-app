@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -9,9 +9,11 @@ import {
   Alert,
   Dimensions,
   ActivityIndicator,
+  TextInput,
 } from 'react-native';
 import { useAuth } from '../../store/AuthContext';
-import { usePhoto } from '../../store/PhotoContext';
+import { getPhotoDetails, updatePhotoCaption, deletePhoto } from '../../services/api';
+import { Photo } from '../../types';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -20,28 +22,39 @@ interface PhotoDetailScreenProps {
   route?: {
     params?: {
       photoId?: string;
-      photo?: any;
     };
   };
 }
 
 const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route }) => {
   const { user } = useAuth();
-  const { deletePhoto } = usePhoto();
+  const [photo, setPhoto] = useState<Photo | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  
-  // In a real app, this would come from route params or be fetched by ID
-  const photo = route?.params?.photo || {
-    id: 'sample-photo',
-    userId: user?.uid,
-    imageURL: 'https://via.placeholder.com/800x600',
-    caption: 'Sample photo caption',
-    createdAt: new Date(),
-    width: 800,
-    height: 600,
-  };
+  const [isEditing, setIsEditing] = useState(false);
+  const [caption, setCaption] = useState('');
 
-  const isOwner = user?.uid === photo.userId;
+  const photoId = route?.params?.photoId;
+
+  useEffect(() => {
+    const fetchPhotoDetails = async () => {
+      if (!photoId) return;
+      try {
+        const response = await getPhotoDetails(photoId);
+        setPhoto(response.data);
+        setCaption(response.data.caption);
+      } catch (err) {
+        setError('Failed to fetch photo details');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPhotoDetails();
+  }, [photoId]);
+
+  const isOwner = user?.uid === photo?.userId;
 
   const handleDelete = () => {
     Alert.alert(
@@ -53,11 +66,11 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
           text: 'Delete',
           style: 'destructive',
           onPress: async () => {
+            if (!photoId) return;
             try {
               setIsDeleting(true);
-              await deletePhoto(photo.id);
-              // Navigate back after deletion
-              // navigation.goBack();
+              await deletePhoto(photoId);
+              navigation.goBack();
             } catch (error: any) {
               Alert.alert('Error', error.message || 'Failed to delete photo');
             } finally {
@@ -86,6 +99,33 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
     // TODO: Implement photo reporting
     Alert.alert('Thank you', 'Your report has been submitted for review.');
   };
+
+  const handleUpdateCaption = async () => {
+    if (!photoId) return;
+    try {
+      await updatePhotoCaption(photoId, caption);
+      setIsEditing(false);
+      setPhoto({ ...photo, caption });
+    } catch (error) {
+      Alert.alert('Error', 'Failed to update caption');
+    }
+  };
+
+  if (loading) {
+    return (
+      <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+        <ActivityIndicator size="large" color="#FFFFFF" />
+      </View>
+    );
+  }
+
+  if (error || !photo) {
+    return (
+      <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+        <Text style={{ color: 'red' }}>{error || 'Photo not found'}</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -135,13 +175,26 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
       </ScrollView>
 
       <View style={styles.infoContainer}>
-        <Text style={styles.caption}>{photo.caption}</Text>
+        {isEditing ? (
+          <View>
+            <TextInput
+              style={styles.captionInput}
+              value={caption}
+              onChangeText={setCaption}
+              autoFocus
+            />
+            <TouchableOpacity style={styles.saveButton} onPress={handleUpdateCaption}>
+              <Text style={styles.saveButtonText}>Save</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <TouchableOpacity onLongPress={() => isOwner && setIsEditing(true)}>
+            <Text style={styles.caption}>{photo.caption}</Text>
+          </TouchableOpacity>
+        )}
         <View style={styles.metadata}>
           <Text style={styles.date}>
-            {photo.createdAt instanceof Date 
-              ? photo.createdAt.toLocaleDateString()
-              : new Date(photo.createdAt).toLocaleDateString()
-            }
+            {new Date(photo.createdAt.seconds * 1000).toLocaleDateString()}
           </Text>
           <Text style={styles.dimensions}>
             {photo.width} × {photo.height}
@@ -225,6 +278,26 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 22,
     marginBottom: 15,
+  },
+  captionInput: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    lineHeight: 22,
+    marginBottom: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: '#FFFFFF',
+  },
+  saveButton: {
+    backgroundColor: '#007BFF',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 15,
+    alignSelf: 'flex-end',
+  },
+  saveButtonText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '600',
   },
   metadata: {
     flexDirection: 'row',

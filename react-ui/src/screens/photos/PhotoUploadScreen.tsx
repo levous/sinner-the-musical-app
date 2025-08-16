@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { launchImageLibrary, launchCamera, MediaType } from 'react-native-image-picker';
 import { useAuth } from '../../store/AuthContext';
-import { usePhoto } from '../../store/PhotoContext';
+import { uploadPhoto } from '../../services/api';
 import { useTheme } from '../../theme/ThemeProvider';
 import { ImageProcessor } from '../../utils/imageUtils';
 
@@ -20,7 +20,6 @@ const { width: screenWidth } = Dimensions.get('window');
 
 const PhotoUploadScreen: React.FC = () => {
   const { } = useAuth();
-  const { uploadPhoto } = usePhoto();
   const theme = useTheme();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [caption, setCaption] = useState('');
@@ -88,11 +87,17 @@ const PhotoUploadScreen: React.FC = () => {
     try {
       setIsUploading(true);
 
-      // Process image for upload
-      await ImageProcessor.processPhotoForUpload(selectedImage);
-      
-      // Upload photo using PhotoContext
-      await uploadPhoto(selectedImage, caption.trim());
+      const processedImage = await ImageProcessor.processPhotoForUpload(selectedImage);
+
+      const formData = new FormData();
+      formData.append('caption', caption.trim());
+      formData.append('photo', {
+        uri: processedImage.uri,
+        name: processedImage.name,
+        type: processedImage.type,
+      });
+
+      await uploadPhoto(formData);
 
       Alert.alert('Success', 'Photo uploaded successfully!', [
         { text: 'OK', onPress: () => resetForm() }

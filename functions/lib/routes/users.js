@@ -35,6 +35,7 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserData = exports.usersRouter = void 0;
 const express = __importStar(require("express"));
+console.log('Loading users.ts');
 const admin = __importStar(require("firebase-admin"));
 const auth_1 = require("../middleware/auth");
 class UserData {

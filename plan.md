@@ -208,38 +208,37 @@ reports/{reportId}
    - [x] User profile creation
 
 4. **Firebase Simulator Support**
-   - [ ] Configure Firebase emulator suite for local development
-   - [ ] Set up Firestore emulator for database operations
-   - [ ] Configure Authentication emulator for auth testing
-   - [ ] Set up Cloud Functions emulator for API development
-   - [ ] Configure Storage emulator for file upload testing
-   - [ ] Create emulator startup scripts and configuration
-   - [ ] Set up different environments (development/production)
-   - [ ] Integration testing with emulated services
-   - [ ] Seed data scripts for consistent testing
-   - [ ] CI/CD pipeline integration with emulators
+   - [x] Configure Firebase emulator suite for local development
+   - [x] Set up Firestore emulator for database operations
+   - [x] Configure Authentication emulator for auth testing
+   - [x] Set up Cloud Functions emulator for API development
+   - [x] Configure Storage emulator for file upload testing
+   - [x] Create emulator startup scripts and configuration
+   - [x] Set up different environments (development/production)
+   - [x] Integration testing with emulated services
+   - [x] Seed data scripts for consistent testing
 
 ### Phase 2: API Backend & Core Features (Weeks 2-3)
 1. **API Backend Development**
-   - [ ] Cloud Functions project setup
-   - [ ] Authentication middleware implementation
-   - [ ] User profile API endpoints
-   - [ ] Photo management API endpoints
-   - [ ] Error handling and validation
+   - [x] Cloud Functions project setup
+   - [x] Authentication middleware implementation
+   - [x] User profile API endpoints
+   - [x] Photo management API endpoints
+   - [x] Error handling and validation
    - [ ] Rate limiting implementation
 
 2. **Client-side API Integration**
-   - [ ] HTTP client service setup (Axios/Fetch)
-   - [ ] Firebase Auth token management
-   - [ ] API service layer for all endpoints
-   - [ ] Error handling for network requests
+   - [x] HTTP client service setup (Axios/Fetch)
+   - [x] Firebase Auth token management
+   - [x] API service layer for all endpoints
+   - [x] Error handling for network requests
 
 3. **User Profile Management (API-driven)**
    - [x] Profile setup/edit screen
    - [x] Profile photo selection (camera/gallery)
    - [x] Image compression and upload
    - [x] Profile viewing
-   - [ ] Integration with profile API endpoints
+   - [x] Integration with profile API endpoints
 
 4. **Photo Wall Feature (API-driven)**
    - [x] Photo upload with caption UI
@@ -247,7 +246,7 @@ reports/{reportId}
    - [x] Photo grid display
    - [x] Photo detail view with zoom
    - [x] Delete own photos UI
-   - [ ] Integration with photo API endpoints
+   - [x] Integration with photo API endpoints
 
 5. **Navigation & State Management**
    - [x] Tab navigation setup

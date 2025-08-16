@@ -42,9 +42,11 @@ const admin = __importStar(require("firebase-admin"));
 const express_1 = __importDefault(require("express"));
 const cors_1 = __importDefault(require("cors"));
 const helmet_1 = __importDefault(require("helmet"));
-const users_1 = require("./routes/users");
 const photos_1 = require("./routes/photos");
+const users_1 = require("./routes/users");
+const test_1 = require("./routes/test");
 const errorHandler_1 = require("./utils/errorHandler");
+console.log('Initializing Firebase Functions...');
 console.log('Initializing Firebase Functions...');
 admin.initializeApp();
 console.log('Firebase Admin initialized.');
@@ -70,8 +72,9 @@ app.get('/health', (req, res) => {
     });
 });
 // API Routes
-app.use('/api/users', users_1.usersRouter);
-app.use('/api/photos', photos_1.photosRouter);
+app.use('/test', test_1.testRouter);
+app.use('/photos', photos_1.photosRouter);
+app.use('/users', users_1.usersRouter);
 // Error handling
 app.use(errorHandler_1.notFoundHandler);
 app.use(errorHandler_1.errorHandler);

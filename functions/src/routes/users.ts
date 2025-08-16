@@ -1,4 +1,5 @@
 import * as express from 'express';
+console.log('Loading users.ts');
 import * as admin from 'firebase-admin';
 import { authenticateUser } from '../middleware/auth';
 import { User } from '../types';

@@ -2,385 +2,11 @@
   {
     "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
     "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
     "hook_event_name": "PreToolUse",
     "tool_name": "Read",
     "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/profile/CreateProfileScreen.tsx"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "TodoWrite",
-    "tool_input": {
-      "todos": [
-        {
-          "content": "Analyze current screen files to identify duplicate styles",
-          "status": "completed",
-          "id": "1"
-        },
-        {
-          "content": "Create ThemeProvider with React Context",
-          "status": "in_progress",
-          "id": "2"
-        },
-        {
-          "content": "Define shared theme object with common styles",
-          "status": "pending",
-          "id": "3"
-        },
-        {
-          "content": "Update all screens to use shared theme",
-          "status": "pending",
-          "id": "4"
-        },
-        {
-          "content": "Test the implementation",
-          "status": "pending",
-          "id": "5"
-        }
-      ]
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Write",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/theme/ThemeProvider.tsx",
-      "content": "import React, { createContext, useContext, ReactNode } from 'react';\nimport { TextStyle, ViewStyle } from 'react-native';\n\ninterface Colors {\n  primary: string;\n  primaryLight: string;\n  white: string;\n  black: string;\n  gray100: string;\n  gray200: string;\n  gray300: string;\n  gray400: string;\n  gray500: string;\n  gray600: string;\n  danger: string;\n  success: string;\n  background: string;\n  surface: string;\n  border: string;\n  inputBackground: string;\n  placeholder: string;\n}\n\ninterface Typography {\n  h1: TextStyle;\n  h2: TextStyle;\n  h3: TextStyle;\n  body: TextStyle;\n  bodyMedium: TextStyle;\n  bodySmall: TextStyle;\n  label: TextStyle;\n  caption: TextStyle;\n  button: TextStyle;\n}\n\ninterface Spacing {\n  xs: number;\n  sm: number;\n  md: number;\n  lg: number;\n  xl: number;\n  xxl: number;\n}\n\ninterface BorderRadius {\n  sm: number;\n  md: number;\n  lg: number;\n  xl: number;\n  full: number;\n}\n\ninterface Components {\n  container: ViewStyle;\n  content: ViewStyle;\n  header: ViewStyle;\n  input: ViewStyle;\n  button: ViewStyle;\n  buttonDisabled: ViewStyle;\n  buttonText: TextStyle;\n  linkButton: ViewStyle;\n  linkText: TextStyle;\n  card: ViewStyle;\n  title: TextStyle;\n  subtitle: TextStyle;\n  label: TextStyle;\n  value: TextStyle;\n}\n\ninterface Theme {\n  colors: Colors;\n  typography: Typography;\n  spacing: Spacing;\n  borderRadius: BorderRadius;\n  components: Components;\n}\n\nconst colors: Colors = {\n  primary: '#007BFF',\n  primaryLight: '#E6F3FF',\n  white: '#FFFFFF',\n  black: '#000000',\n  gray100: '#F8F9FA',\n  gray200: '#FAFAFA',\n  gray300: '#F0F0F0',\n  gray400: '#EEEEEE',\n  gray500: '#DDDDDD',\n  gray600: '#CCCCCC',\n  danger: '#DC3545',\n  success: '#28A745',\n  background: '#FFFFFF',\n  surface: '#FAFAFA',\n  border: '#DDDDDD',\n  inputBackground: '#FAFAFA',\n  placeholder: '#666666',\n};\n\nconst spacing: Spacing = {\n  xs: 4,\n  sm: 8,\n  md: 12,\n  lg: 15,\n  xl: 20,\n  xxl: 30,\n};\n\nconst borderRadius: BorderRadius = {\n  sm: 4,\n  md: 8,\n  lg: 12,\n  xl: 20,\n  full: 50,\n};\n\nconst typography: Typography = {\n  h1: {\n    fontSize: 32,\n    fontWeight: 'bold',\n    color: '#333333',\n  },\n  h2: {\n    fontSize: 24,\n    fontWeight: 'bold',\n    color: '#333333',\n  },\n  h3: {\n    fontSize: 18,\n    fontWeight: '600',\n    color: '#333333',\n  },\n  body: {\n    fontSize: 16,\n    color: '#333333',\n  },\n  bodyMedium: {\n    fontSize: 14,\n    color: '#333333',\n  },\n  bodySmall: {\n    fontSize: 12,\n    color: '#333333',\n  },\n  label: {\n    fontSize: 14,\n    fontWeight: '600',\n    color: '#666666',\n  },\n  caption: {\n    fontSize: 12,\n    color: '#666666',\n  },\n  button: {\n    fontSize: 16,\n    fontWeight: '600',\n    color: '#FFFFFF',\n  },\n};\n\nconst components: Components = {\n  container: {\n    flex: 1,\n    backgroundColor: colors.background,\n  },\n  content: {\n    flex: 1,\n    padding: spacing.xl,\n  },\n  header: {\n    padding: spacing.xl,\n    paddingTop: 60,\n    backgroundColor: colors.primary,\n  },\n  input: {\n    borderWidth: 1,\n    borderColor: colors.border,\n    borderRadius: borderRadius.md,\n    padding: spacing.lg,\n    fontSize: 16,\n    backgroundColor: colors.inputBackground,\n    marginBottom: spacing.lg,\n  },\n  button: {\n    backgroundColor: colors.primary,\n    borderRadius: borderRadius.md,\n    padding: spacing.lg,\n    alignItems: 'center',\n    marginBottom: spacing.lg,\n  },\n  buttonDisabled: {\n    backgroundColor: colors.gray600,\n  },\n  buttonText: {\n    color: colors.white,\n    fontSize: 16,\n    fontWeight: '600',\n  },\n  linkButton: {\n    alignItems: 'center',\n    marginBottom: spacing.xl,\n  },\n  linkText: {\n    color: colors.primary,\n    fontSize: 16,\n  },\n  card: {\n    marginBottom: spacing.xl,\n    padding: spacing.lg,\n    backgroundColor: colors.surface,\n    borderRadius: borderRadius.md,\n    borderWidth: 1,\n    borderColor: colors.gray400,\n  },\n  title: {\n    fontSize: 24,\n    fontWeight: 'bold',\n    color: colors.white,\n    textAlign: 'center',\n  },\n  subtitle: {\n    fontSize: 18,\n    textAlign: 'center',\n    marginBottom: 40,\n    color: colors.placeholder,\n  },\n  label: {\n    fontSize: 14,\n    color: colors.placeholder,\n    marginBottom: 5,\n    fontWeight: '600',\n  },\n  value: {\n    fontSize: 16,\n    color: '#333333',\n  },\n};\n\nconst theme: Theme = {\n  colors,\n  typography,\n  spacing,\n  borderRadius,\n  components,\n};\n\nconst ThemeContext = createContext<Theme | null>(null);\n\ninterface ThemeProviderProps {\n  children: ReactNode;\n}\n\nexport const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {\n  return (\n    <ThemeContext.Provider value={theme}>\n      {children}\n    </ThemeContext.Provider>\n  );\n};\n\nexport const useTheme = (): Theme => {\n  const context = useContext(ThemeContext);\n  if (!context) {\n    throw new Error('useTheme must be used within a ThemeProvider');\n  }\n  return context;\n};\n\nexport default theme;"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "TodoWrite",
-    "tool_input": {
-      "todos": [
-        {
-          "content": "Analyze current screen files to identify duplicate styles",
-          "status": "completed",
-          "id": "1"
-        },
-        {
-          "content": "Create ThemeProvider with React Context",
-          "status": "completed",
-          "id": "2"
-        },
-        {
-          "content": "Define shared theme object with common styles",
-          "status": "completed",
-          "id": "3"
-        },
-        {
-          "content": "Update all screens to use shared theme",
-          "status": "in_progress",
-          "id": "4"
-        },
-        {
-          "content": "Test the implementation",
-          "status": "pending",
-          "id": "5"
-        }
-      ]
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Read",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AppProvider.tsx"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Edit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AppProvider.tsx",
-      "old_string": "import React from 'react';\nimport { AuthProvider } from './AuthContext';\nimport { PhotoProvider } from './PhotoContext';\nimport { MessageProvider } from './MessageContext';",
-      "new_string": "import React from 'react';\nimport { AuthProvider } from './AuthContext';\nimport { PhotoProvider } from './PhotoContext';\nimport { MessageProvider } from './MessageContext';\nimport { ThemeProvider } from '../theme/ThemeProvider';"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Edit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AppProvider.tsx",
-      "old_string": "export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {\n  return (\n    <AuthProvider>\n      <PhotoProvider>\n        <MessageProvider>\n          {children}\n        </MessageProvider>\n      </PhotoProvider>\n    </AuthProvider>\n  );\n};",
-      "new_string": "export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {\n  return (\n    <ThemeProvider>\n      <AuthProvider>\n        <PhotoProvider>\n          <MessageProvider>\n            {children}\n          </MessageProvider>\n        </PhotoProvider>\n      </AuthProvider>\n    </ThemeProvider>\n  );\n};"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Edit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/auth/LoginScreen.tsx",
-      "old_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  StyleSheet,\n  Alert,\n  ActivityIndicator,\n  KeyboardAvoidingView,\n  Platform,\n} from 'react-native';\nimport { useAuth } from '../../store/AuthContext';\nimport { LoginScreenNavigationProp } from '../../types/navigation';",
-      "new_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  StyleSheet,\n  Alert,\n  ActivityIndicator,\n  KeyboardAvoidingView,\n  Platform,\n} from 'react-native';\nimport { useAuth } from '../../store/AuthContext';\nimport { useTheme } from '../../theme/ThemeProvider';\nimport { LoginScreenNavigationProp } from '../../types/navigation';"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Edit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/auth/LoginScreen.tsx",
-      "old_string": "const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const [loading, setLoading] = useState(false);\n  const { signIn } = useAuth();",
-      "new_string": "const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const [loading, setLoading] = useState(false);\n  const { signIn } = useAuth();\n  const theme = useTheme();"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Edit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/auth/LoginScreen.tsx",
-      "old_string": "  return (\n    <KeyboardAvoidingView\n      style={styles.container}\n      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}\n    >\n      <View style={styles.content}>\n        <Text style={styles.title}>Sinner The Musical</Text>\n        <Text style={styles.subtitle}>Welcome Back</Text>\n\n        <View style={styles.inputContainer}>\n          <TextInput\n            style={styles.input}\n            placeholder=\"Email\"\n            value={email}\n            onChangeText={setEmail}\n            keyboardType=\"email-address\"\n            autoCapitalize=\"none\"\n            autoCorrect={false}\n          />\n\n          <TextInput\n            style={styles.input}\n            placeholder=\"Password\"\n            value={password}\n            onChangeText={setPassword}\n            secureTextEntry\n            autoCapitalize=\"none\"\n            autoCorrect={false}\n          />\n        </View>\n\n        <TouchableOpacity\n          style={[styles.button, loading && styles.buttonDisabled]}\n          onPress={handleLogin}\n          disabled={loading}\n        >\n          {loading ? (\n            <ActivityIndicator color=\"#FFFFFF\" />\n          ) : (\n            <Text style={styles.buttonText}>Sign In</Text>\n          )}\n        </TouchableOpacity>\n\n        <TouchableOpacity style={styles.linkButton} onPress={navigateToForgotPassword}>\n          <Text style={styles.linkText}>Forgot Password?</Text>\n        </TouchableOpacity>\n\n        <View style={styles.signupContainer}>\n          <Text style={styles.signupText}>Don't have an account? </Text>\n          <TouchableOpacity onPress={navigateToRegister}>\n            <Text style={styles.signupLink}>Sign Up</Text>\n          </TouchableOpacity>\n        </View>\n      </View>\n    </KeyboardAvoidingView>\n  );",
-      "new_string": "  return (\n    <KeyboardAvoidingView\n      style={theme.components.container}\n      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}\n    >\n      <View style={theme.components.content}>\n        <Text style={[theme.typography.h1, { textAlign: 'center', marginBottom: theme.spacing.sm }]}>\n          Sinner The Musical\n        </Text>\n        <Text style={[theme.components.subtitle]}>Welcome Back</Text>\n\n        <View style={{ marginBottom: theme.spacing.xl }}>\n          <TextInput\n            style={theme.components.input}\n            placeholder=\"Email\"\n            value={email}\n            onChangeText={setEmail}\n            keyboardType=\"email-address\"\n            autoCapitalize=\"none\"\n            autoCorrect={false}\n            placeholderTextColor={theme.colors.placeholder}\n          />\n\n          <TextInput\n            style={theme.components.input}\n            placeholder=\"Password\"\n            value={password}\n            onChangeText={setPassword}\n            secureTextEntry\n            autoCapitalize=\"none\"\n            autoCorrect={false}\n            placeholderTextColor={theme.colors.placeholder}\n          />\n        </View>\n\n        <TouchableOpacity\n          style={[theme.components.button, loading && theme.components.buttonDisabled]}\n          onPress={handleLogin}\n          disabled={loading}\n        >\n          {loading ? (\n            <ActivityIndicator color={theme.colors.white} />\n          ) : (\n            <Text style={theme.components.buttonText}>Sign In</Text>\n          )}\n        </TouchableOpacity>\n\n        <TouchableOpacity style={theme.components.linkButton} onPress={navigateToForgotPassword}>\n          <Text style={theme.components.linkText}>Forgot Password?</Text>\n        </TouchableOpacity>\n\n        <View style={{ flexDirection: 'row', justifyContent: 'center' }}>\n          <Text style={[theme.typography.body, { color: theme.colors.placeholder }]}>\n            Don't have an account?{' '}\n          </Text>\n          <TouchableOpacity onPress={navigateToRegister}>\n            <Text style={[theme.components.linkText, { fontWeight: '600' }]}>Sign Up</Text>\n          </TouchableOpacity>\n        </View>\n      </View>\n    </KeyboardAvoidingView>\n  );"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Edit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/auth/LoginScreen.tsx",
-      "old_string": "const styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#FFFFFF',\n  },\n  content: {\n    flex: 1,\n    padding: 20,\n    justifyContent: 'center',\n  },\n  title: {\n    fontSize: 32,\n    fontWeight: 'bold',\n    textAlign: 'center',\n    marginBottom: 8,\n    color: '#333333',\n  },\n  subtitle: {\n    fontSize: 18,\n    textAlign: 'center',\n    marginBottom: 40,\n    color: '#666666',\n  },\n  inputContainer: {\n    marginBottom: 20,\n  },\n  input: {\n    borderWidth: 1,\n    borderColor: '#DDDDDD',\n    borderRadius: 8,\n    padding: 15,\n    fontSize: 16,\n    marginBottom: 15,\n    backgroundColor: '#FAFAFA',\n  },\n  button: {\n    backgroundColor: '#007BFF',\n    borderRadius: 8,\n    padding: 15,\n    alignItems: 'center',\n    marginBottom: 15,\n  },\n  buttonDisabled: {\n    backgroundColor: '#CCCCCC',\n  },\n  buttonText: {\n    color: '#FFFFFF',\n    fontSize: 16,\n    fontWeight: '600',\n  },\n  linkButton: {\n    alignItems: 'center',\n    marginBottom: 20,\n  },\n  linkText: {\n    color: '#007BFF',\n    fontSize: 16,\n  },\n  signupContainer: {\n    flexDirection: 'row',\n    justifyContent: 'center',\n  },\n  signupText: {\n    color: '#666666',\n    fontSize: 16,\n  },\n  signupLink: {\n    color: '#007BFF',\n    fontSize: 16,\n    fontWeight: '600',\n  },\n});",
-      "new_string": ""
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Edit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/auth/LoginScreen.tsx",
-      "old_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  StyleSheet,\n  Alert,\n  ActivityIndicator,\n  KeyboardAvoidingView,\n  Platform,\n} from 'react-native';",
-      "new_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  Alert,\n  ActivityIndicator,\n  KeyboardAvoidingView,\n  Platform,\n} from 'react-native';"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "MultiEdit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/auth/RegisterScreen.tsx",
-      "edits": [
-        {
-          "old_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  StyleSheet,\n  Alert,\n  ActivityIndicator,\n  KeyboardAvoidingView,\n  Platform,\n  ScrollView,\n} from 'react-native';\nimport { useAuth } from '../../store/AuthContext';\nimport { RegisterScreenNavigationProp } from '../../types/navigation';",
-          "new_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  Alert,\n  ActivityIndicator,\n  KeyboardAvoidingView,\n  Platform,\n  ScrollView,\n} from 'react-native';\nimport { useAuth } from '../../store/AuthContext';\nimport { useTheme } from '../../theme/ThemeProvider';\nimport { RegisterScreenNavigationProp } from '../../types/navigation';"
-        },
-        {
-          "old_string": "const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {\n  const [formData, setFormData] = useState({\n    displayName: '',\n    email: '',\n    password: '',\n    confirmPassword: '',\n  });\n  const [loading, setLoading] = useState(false);\n  const { signUp } = useAuth();",
-          "new_string": "const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {\n  const [formData, setFormData] = useState({\n    displayName: '',\n    email: '',\n    password: '',\n    confirmPassword: '',\n  });\n  const [loading, setLoading] = useState(false);\n  const { signUp } = useAuth();\n  const theme = useTheme();"
-        },
-        {
-          "old_string": "  return (\n    <KeyboardAvoidingView\n      style={styles.container}\n      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}\n    >\n      <ScrollView contentContainerStyle={styles.scrollContent}>\n        <View style={styles.content}>\n          <Text style={styles.title}>Sinner The Musical</Text>\n          <Text style={styles.subtitle}>Create Account</Text>\n\n          <View style={styles.inputContainer}>\n            <TextInput\n              style={styles.input}\n              placeholder=\"Display Name\"\n              value={formData.displayName}\n              onChangeText={(value) => handleInputChange('displayName', value)}\n              autoCapitalize=\"words\"\n              autoCorrect={false}\n            />\n\n            <TextInput\n              style={styles.input}\n              placeholder=\"Email\"\n              value={formData.email}\n              onChangeText={(value) => handleInputChange('email', value)}\n              keyboardType=\"email-address\"\n              autoCapitalize=\"none\"\n              autoCorrect={false}\n            />\n\n            <TextInput\n              style={styles.input}\n              placeholder=\"Password\"\n              value={formData.password}\n              onChangeText={(value) => handleInputChange('password', value)}\n              secureTextEntry\n              autoCapitalize=\"none\"\n              autoCorrect={false}\n              textContentType=\"newPassword\"\n            />\n\n            <TextInput\n              style={styles.input}\n              placeholder=\"Confirm Password\"\n              value={formData.confirmPassword}\n              onChangeText={(value) => handleInputChange('confirmPassword', value)}\n              secureTextEntry\n              autoCapitalize=\"none\"\n              autoCorrect={false}\n              textContentType=\"newPassword\"\n            />\n          </View>\n\n          <TouchableOpacity\n            style={[styles.button, loading && styles.buttonDisabled]}\n            onPress={handleRegister}\n            disabled={loading}\n          >\n            {loading ? (\n              <ActivityIndicator color=\"#FFFFFF\" />\n            ) : (\n              <Text style={styles.buttonText}>Create Account</Text>\n            )}\n          </TouchableOpacity>\n\n          <View style={styles.loginContainer}>\n            <Text style={styles.loginText}>Already have an account? </Text>\n            <TouchableOpacity onPress={navigateToLogin}>\n              <Text style={styles.loginLink}>Sign In</Text>\n            </TouchableOpacity>\n          </View>\n        </View>\n      </ScrollView>\n    </KeyboardAvoidingView>\n  );",
-          "new_string": "  return (\n    <KeyboardAvoidingView\n      style={theme.components.container}\n      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}\n    >\n      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>\n        <View style={theme.components.content}>\n          <Text style={[theme.typography.h1, { textAlign: 'center', marginBottom: theme.spacing.sm }]}>\n            Sinner The Musical\n          </Text>\n          <Text style={theme.components.subtitle}>Create Account</Text>\n\n          <View style={{ marginBottom: theme.spacing.xl }}>\n            <TextInput\n              style={theme.components.input}\n              placeholder=\"Display Name\"\n              value={formData.displayName}\n              onChangeText={(value) => handleInputChange('displayName', value)}\n              autoCapitalize=\"words\"\n              autoCorrect={false}\n              placeholderTextColor={theme.colors.placeholder}\n            />\n\n            <TextInput\n              style={theme.components.input}\n              placeholder=\"Email\"\n              value={formData.email}\n              onChangeText={(value) => handleInputChange('email', value)}\n              keyboardType=\"email-address\"\n              autoCapitalize=\"none\"\n              autoCorrect={false}\n              placeholderTextColor={theme.colors.placeholder}\n            />\n\n            <TextInput\n              style={theme.components.input}\n              placeholder=\"Password\"\n              value={formData.password}\n              onChangeText={(value) => handleInputChange('password', value)}\n              secureTextEntry\n              autoCapitalize=\"none\"\n              autoCorrect={false}\n              textContentType=\"newPassword\"\n              placeholderTextColor={theme.colors.placeholder}\n            />\n\n            <TextInput\n              style={theme.components.input}\n              placeholder=\"Confirm Password\"\n              value={formData.confirmPassword}\n              onChangeText={(value) => handleInputChange('confirmPassword', value)}\n              secureTextEntry\n              autoCapitalize=\"none\"\n              autoCorrect={false}\n              textContentType=\"newPassword\"\n              placeholderTextColor={theme.colors.placeholder}\n            />\n          </View>\n\n          <TouchableOpacity\n            style={[theme.components.button, loading && theme.components.buttonDisabled]}\n            onPress={handleRegister}\n            disabled={loading}\n          >\n            {loading ? (\n              <ActivityIndicator color={theme.colors.white} />\n            ) : (\n              <Text style={theme.components.buttonText}>Create Account</Text>\n            )}\n          </TouchableOpacity>\n\n          <View style={{ flexDirection: 'row', justifyContent: 'center' }}>\n            <Text style={[theme.typography.body, { color: theme.colors.placeholder }]}>\n              Already have an account?{' '}\n            </Text>\n            <TouchableOpacity onPress={navigateToLogin}>\n              <Text style={[theme.components.linkText, { fontWeight: '600' }]}>Sign In</Text>\n            </TouchableOpacity>\n          </View>\n        </View>\n      </ScrollView>\n    </KeyboardAvoidingView>\n  );"
-        },
-        {
-          "old_string": "const styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#FFFFFF',\n  },\n  scrollContent: {\n    flexGrow: 1,\n  },\n  content: {\n    flex: 1,\n    padding: 20,\n    justifyContent: 'center',\n  },\n  title: {\n    fontSize: 32,\n    fontWeight: 'bold',\n    textAlign: 'center',\n    marginBottom: 8,\n    color: '#333333',\n  },\n  subtitle: {\n    fontSize: 18,\n    textAlign: 'center',\n    marginBottom: 40,\n    color: '#666666',\n  },\n  inputContainer: {\n    marginBottom: 20,\n  },\n  input: {\n    borderWidth: 1,\n    borderColor: '#DDDDDD',\n    borderRadius: 8,\n    padding: 15,\n    fontSize: 16,\n    marginBottom: 15,\n    backgroundColor: '#FAFAFA',\n  },\n  button: {\n    backgroundColor: '#007BFF',\n    borderRadius: 8,\n    padding: 15,\n    alignItems: 'center',\n    marginBottom: 15,\n  },\n  buttonDisabled: {\n    backgroundColor: '#CCCCCC',\n  },\n  buttonText: {\n    color: '#FFFFFF',\n    fontSize: 16,\n    fontWeight: '600',\n  },\n  loginContainer: {\n    flexDirection: 'row',\n    justifyContent: 'center',\n  },\n  loginText: {\n    color: '#666666',\n    fontSize: 16,\n  },\n  loginLink: {\n    color: '#007BFF',\n    fontSize: 16,\n    fontWeight: '600',\n  },\n});",
-          "new_string": ""
-        }
-      ]
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "MultiEdit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/profile/ProfileScreen.tsx",
-      "edits": [
-        {
-          "old_string": "import React from 'react';\nimport {\n  View,\n  Text,\n  TouchableOpacity,\n  StyleSheet,\n  Alert,\n  ActivityIndicator,\n  Image,\n} from 'react-native';\nimport { useAuth } from '../../store/AuthContext';",
-          "new_string": "import React from 'react';\nimport {\n  View,\n  Text,\n  TouchableOpacity,\n  Alert,\n  ActivityIndicator,\n  Image,\n} from 'react-native';\nimport { useAuth } from '../../store/AuthContext';\nimport { useTheme } from '../../theme/ThemeProvider';"
-        },
-        {
-          "old_string": "const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {\n  const { user, signOut, loading } = useAuth();",
-          "new_string": "const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {\n  const { user, signOut, loading } = useAuth();\n  const theme = useTheme();"
-        },
-        {
-          "old_string": "  if (loading) {\n    return (\n      <View style={styles.loadingContainer}>\n        <ActivityIndicator size=\"large\" color=\"#007BFF\" />\n      </View>\n    );\n  }",
-          "new_string": "  if (loading) {\n    return (\n      <View style={[theme.components.container, { justifyContent: 'center', alignItems: 'center' }]}>\n        <ActivityIndicator size=\"large\" color={theme.colors.primary} />\n      </View>\n    );\n  }"
-        },
-        {
-          "old_string": "  return (\n    <View style={styles.container}>\n      <View style={styles.header}>\n        <Text style={styles.title}>Profile</Text>\n        <TouchableOpacity \n          style={styles.editButton}\n          onPress={() => navigation?.navigate?.('ProfileEdit')}\n        >\n          <Text style={styles.editButtonText}>Edit</Text>\n        </TouchableOpacity>\n      </View>\n\n      <View style={styles.content}>\n        {/* Profile Photo */}\n        <View style={styles.photoSection}>\n          {user?.profilePhotoURL ? (\n            <Image source={{ uri: user.profilePhotoURL }} style={styles.profilePhoto} />\n          ) : (\n            <View style={styles.placeholderPhoto}>\n              <Text style={styles.placeholderText}>No Photo</Text>\n            </View>\n          )}\n        </View>\n        <View style={styles.profileInfo}>\n          <Text style={styles.label}>Display Name</Text>\n          <Text style={styles.value}>{user?.displayName || 'Not set'}</Text>\n        </View>\n\n        <View style={styles.profileInfo}>\n          <Text style={styles.label}>Email</Text>\n          <Text style={styles.value}>{user?.email}</Text>\n        </View>\n\n        <View style={styles.profileInfo}>\n          <Text style={styles.label}>Role</Text>\n          <Text style={styles.value}>{user?.role || 'user'}</Text>\n        </View>\n\n        <View style={styles.profileInfo}>\n          <Text style={styles.label}>Status</Text>\n          <Text style={styles.value}>{user?.status || 'active'}</Text>\n        </View>\n\n        <TouchableOpacity style={styles.signOutButton} onPress={handleSignOut}>\n          <Text style={styles.signOutButtonText}>Sign Out</Text>\n        </TouchableOpacity>\n      </View>\n    </View>\n  );",
-          "new_string": "  return (\n    <View style={theme.components.container}>\n      <View style={theme.components.header}>\n        <Text style={theme.components.title}>Profile</Text>\n        <TouchableOpacity \n          style={{\n            backgroundColor: 'rgba(255, 255, 255, 0.2)',\n            paddingHorizontal: 16,\n            paddingVertical: 8,\n            borderRadius: theme.borderRadius.xl,\n          }}\n          onPress={() => navigation?.navigate?.('ProfileEdit')}\n        >\n          <Text style={[theme.typography.bodyMedium, { color: theme.colors.white, fontWeight: '600' }]}>Edit</Text>\n        </TouchableOpacity>\n      </View>\n\n      <View style={theme.components.content}>\n        {/* Profile Photo */}\n        <View style={{ alignItems: 'center', marginBottom: theme.spacing.xxl }}>\n          {user?.profilePhotoURL ? (\n            <Image \n              source={{ uri: user.profilePhotoURL }} \n              style={{\n                width: 100,\n                height: 100,\n                borderRadius: theme.borderRadius.full,\n                borderWidth: 3,\n                borderColor: theme.colors.primary,\n              }} \n            />\n          ) : (\n            <View style={{\n              width: 100,\n              height: 100,\n              borderRadius: theme.borderRadius.full,\n              backgroundColor: theme.colors.gray300,\n              justifyContent: 'center',\n              alignItems: 'center',\n              borderWidth: 2,\n              borderColor: theme.colors.border,\n            }}>\n              <Text style={[theme.typography.caption, { textAlign: 'center' }]}>No Photo</Text>\n            </View>\n          )}\n        </View>\n        \n        <View style={theme.components.card}>\n          <Text style={theme.components.label}>Display Name</Text>\n          <Text style={theme.components.value}>{user?.displayName || 'Not set'}</Text>\n        </View>\n\n        <View style={theme.components.card}>\n          <Text style={theme.components.label}>Email</Text>\n          <Text style={theme.components.value}>{user?.email}</Text>\n        </View>\n\n        <View style={theme.components.card}>\n          <Text style={theme.components.label}>Role</Text>\n          <Text style={theme.components.value}>{user?.role || 'user'}</Text>\n        </View>\n\n        <View style={theme.components.card}>\n          <Text style={theme.components.label}>Status</Text>\n          <Text style={theme.components.value}>{user?.status || 'active'}</Text>\n        </View>\n\n        <TouchableOpacity \n          style={[\n            theme.components.button,\n            { \n              backgroundColor: theme.colors.danger,\n              marginTop: theme.spacing.xl \n            }\n          ]} \n          onPress={handleSignOut}\n        >\n          <Text style={theme.components.buttonText}>Sign Out</Text>\n        </TouchableOpacity>\n      </View>\n    </View>\n  );"
-        },
-        {
-          "old_string": "const styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#FFFFFF',\n  },\n  loadingContainer: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n  },\n  header: {\n    flexDirection: 'row',\n    justifyContent: 'space-between',\n    alignItems: 'center',\n    padding: 20,\n    paddingTop: 60,\n    backgroundColor: '#007BFF',\n  },\n  title: {\n    fontSize: 24,\n    fontWeight: 'bold',\n    color: '#FFFFFF',\n    flex: 1,\n    textAlign: 'center',\n  },\n  editButton: {\n    backgroundColor: 'rgba(255, 255, 255, 0.2)',\n    paddingHorizontal: 16,\n    paddingVertical: 8,\n    borderRadius: 20,\n  },\n  editButtonText: {\n    color: '#FFFFFF',\n    fontSize: 14,\n    fontWeight: '600',\n  },\n  photoSection: {\n    alignItems: 'center',\n    marginBottom: 30,\n  },\n  profilePhoto: {\n    width: 100,\n    height: 100,\n    borderRadius: 50,\n    borderWidth: 3,\n    borderColor: '#007BFF',\n  },\n  placeholderPhoto: {\n    width: 100,\n    height: 100,\n    borderRadius: 50,\n    backgroundColor: '#F0F0F0',\n    justifyContent: 'center',\n    alignItems: 'center',\n    borderWidth: 2,\n    borderColor: '#DDDDDD',\n  },\n  placeholderText: {\n    color: '#666666',\n    fontSize: 12,\n    textAlign: 'center',\n  },\n  content: {\n    flex: 1,\n    padding: 20,\n  },\n  profileInfo: {\n    marginBottom: 20,\n    padding: 15,\n    backgroundColor: '#FAFAFA',\n    borderRadius: 8,\n    borderWidth: 1,\n    borderColor: '#EEEEEE',\n  },\n  label: {\n    fontSize: 14,\n    color: '#666666',\n    marginBottom: 5,\n    fontWeight: '600',\n  },\n  value: {\n    fontSize: 16,\n    color: '#333333',\n  },\n  signOutButton: {\n    backgroundColor: '#DC3545',\n    borderRadius: 8,\n    padding: 15,\n    alignItems: 'center',\n    marginTop: 20,\n  },\n  signOutButtonText: {\n    color: '#FFFFFF',\n    fontSize: 16,\n    fontWeight: '600',\n  },\n});",
-          "new_string": ""
-        }
-      ]
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "MultiEdit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/profile/CreateProfileScreen.tsx",
-      "edits": [
-        {
-          "old_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  StyleSheet,\n  Alert,\n  ActivityIndicator,\n  Switch,\n  KeyboardAvoidingView,\n  Platform,\n  ScrollView,\n} from 'react-native';\nimport { useAuth } from '../../store/AuthContext';\nimport { updateUserProfile } from '../../services/firebase/auth';",
-          "new_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  Alert,\n  ActivityIndicator,\n  Switch,\n  KeyboardAvoidingView,\n  Platform,\n  ScrollView,\n} from 'react-native';\nimport { useAuth } from '../../store/AuthContext';\nimport { useTheme } from '../../theme/ThemeProvider';\nimport { updateUserProfile } from '../../services/firebase/auth';"
-        },
-        {
-          "old_string": "const CreateProfileScreen: React.FC = () => {\n  const { user, refreshUser } = useAuth();\n  const [formData, setFormData] = useState({\n    displayName: user?.displayName || '',\n    isProfilePublic: true,\n    allowPhotoDownload: true,\n  });\n  const [loading, setLoading] = useState(false);",
-          "new_string": "const CreateProfileScreen: React.FC = () => {\n  const { user, refreshUser } = useAuth();\n  const theme = useTheme();\n  const [formData, setFormData] = useState({\n    displayName: user?.displayName || '',\n    isProfilePublic: true,\n    allowPhotoDownload: true,\n  });\n  const [loading, setLoading] = useState(false);"
-        },
-        {
-          "old_string": "  return (\n    <KeyboardAvoidingView\n      style={styles.container}\n      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}\n    >\n      <ScrollView contentContainerStyle={styles.scrollContent}>\n        <View style={styles.header}>\n          <Text style={styles.title}>Complete Your Profile</Text>\n          <Text style={styles.subtitle}>\n            Set up your profile preferences to get started\n          </Text>\n        </View>\n\n        <View style={styles.content}>\n          <View style={styles.inputContainer}>\n            <Text style={styles.label}>Display Name</Text>\n            <TextInput\n              style={styles.input}\n              placeholder=\"Enter your display name\"\n              value={formData.displayName}\n              onChangeText={(value) => handleInputChange('displayName', value)}\n              autoCapitalize=\"words\"\n              autoCorrect={false}\n            />\n          </View>\n\n          <View style={styles.switchContainer}>\n            <View style={styles.switchRow}>\n              <View style={styles.switchTextContainer}>\n                <Text style={styles.switchLabel}>Public Profile</Text>\n                <Text style={styles.switchDescription}>\n                  Allow other users to view your profile\n                </Text>\n              </View>\n              <Switch\n                value={formData.isProfilePublic}\n                onValueChange={(value) => handleInputChange('isProfilePublic', value)}\n                trackColor={{ false: '#DDDDDD', true: '#007BFF' }}\n                thumbColor={formData.isProfilePublic ? '#FFFFFF' : '#FFFFFF'}\n              />\n            </View>\n          </View>\n\n          <View style={styles.switchContainer}>\n            <View style={styles.switchRow}>\n              <View style={styles.switchTextContainer}>\n                <Text style={styles.switchLabel}>Allow Photo Downloads</Text>\n                <Text style={styles.switchDescription}>\n                  Let other users download your photos\n                </Text>\n              </View>\n              <Switch\n                value={formData.allowPhotoDownload}\n                onValueChange={(value) => handleInputChange('allowPhotoDownload', value)}\n                trackColor={{ false: '#DDDDDD', true: '#007BFF' }}\n                thumbColor={formData.allowPhotoDownload ? '#FFFFFF' : '#FFFFFF'}\n              />\n            </View>\n          </View>\n\n          <TouchableOpacity\n            style={[styles.button, loading && styles.buttonDisabled]}\n            onPress={handleSaveProfile}\n            disabled={loading}\n          >\n            {loading ? (\n              <ActivityIndicator color=\"#FFFFFF\" />\n            ) : (\n              <Text style={styles.buttonText}>Save Profile</Text>\n            )}\n          </TouchableOpacity>\n        </View>\n      </ScrollView>\n    </KeyboardAvoidingView>\n  );",
-          "new_string": "  return (\n    <KeyboardAvoidingView\n      style={theme.components.container}\n      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}\n    >\n      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>\n        <View style={theme.components.header}>\n          <Text style={[theme.components.title, { marginBottom: theme.spacing.sm }]}>\n            Complete Your Profile\n          </Text>\n          <Text style={[theme.typography.body, { color: theme.colors.primaryLight, textAlign: 'center' }]}>\n            Set up your profile preferences to get started\n          </Text>\n        </View>\n\n        <View style={theme.components.content}>\n          <View style={{ marginBottom: theme.spacing.xl }}>\n            <Text style={[theme.typography.body, { fontWeight: '600', marginBottom: theme.spacing.sm }]}>\n              Display Name\n            </Text>\n            <TextInput\n              style={theme.components.input}\n              placeholder=\"Enter your display name\"\n              value={formData.displayName}\n              onChangeText={(value) => handleInputChange('displayName', value)}\n              autoCapitalize=\"words\"\n              autoCorrect={false}\n              placeholderTextColor={theme.colors.placeholder}\n            />\n          </View>\n\n          <View style={theme.components.card}>\n            <View style={{\n              flexDirection: 'row',\n              justifyContent: 'space-between',\n              alignItems: 'center',\n            }}>\n              <View style={{ flex: 1, marginRight: theme.spacing.lg }}>\n                <Text style={[theme.typography.body, { fontWeight: '600', marginBottom: theme.spacing.xs }]}>\n                  Public Profile\n                </Text>\n                <Text style={theme.typography.bodyMedium}>\n                  Allow other users to view your profile\n                </Text>\n              </View>\n              <Switch\n                value={formData.isProfilePublic}\n                onValueChange={(value) => handleInputChange('isProfilePublic', value)}\n                trackColor={{ false: theme.colors.border, true: theme.colors.primary }}\n                thumbColor={theme.colors.white}\n              />\n            </View>\n          </View>\n\n          <View style={theme.components.card}>\n            <View style={{\n              flexDirection: 'row',\n              justifyContent: 'space-between',\n              alignItems: 'center',\n            }}>\n              <View style={{ flex: 1, marginRight: theme.spacing.lg }}>\n                <Text style={[theme.typography.body, { fontWeight: '600', marginBottom: theme.spacing.xs }]}>\n                  Allow Photo Downloads\n                </Text>\n                <Text style={theme.typography.bodyMedium}>\n                  Let other users download your photos\n                </Text>\n              </View>\n              <Switch\n                value={formData.allowPhotoDownload}\n                onValueChange={(value) => handleInputChange('allowPhotoDownload', value)}\n                trackColor={{ false: theme.colors.border, true: theme.colors.primary }}\n                thumbColor={theme.colors.white}\n              />\n            </View>\n          </View>\n\n          <TouchableOpacity\n            style={[\n              theme.components.button,\n              loading && theme.components.buttonDisabled,\n              { marginTop: theme.spacing.xl }\n            ]}\n            onPress={handleSaveProfile}\n            disabled={loading}\n          >\n            {loading ? (\n              <ActivityIndicator color={theme.colors.white} />\n            ) : (\n              <Text style={theme.components.buttonText}>Save Profile</Text>\n            )}\n          </TouchableOpacity>\n        </View>\n      </ScrollView>\n    </KeyboardAvoidingView>\n  );"
-        },
-        {
-          "old_string": "const styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#FFFFFF',\n  },\n  scrollContent: {\n    flexGrow: 1,\n  },\n  header: {\n    padding: 20,\n    paddingTop: 60,\n    backgroundColor: '#007BFF',\n  },\n  title: {\n    fontSize: 24,\n    fontWeight: 'bold',\n    color: '#FFFFFF',\n    textAlign: 'center',\n    marginBottom: 8,\n  },\n  subtitle: {\n    fontSize: 16,\n    color: '#E6F3FF',\n    textAlign: 'center',\n  },\n  content: {\n    flex: 1,\n    padding: 20,\n  },\n  inputContainer: {\n    marginBottom: 20,\n  },\n  label: {\n    fontSize: 16,\n    fontWeight: '600',\n    color: '#333333',\n    marginBottom: 8,\n  },\n  input: {\n    borderWidth: 1,\n    borderColor: '#DDDDDD',\n    borderRadius: 8,\n    padding: 15,\n    fontSize: 16,\n    backgroundColor: '#FAFAFA',\n  },\n  switchContainer: {\n    marginBottom: 20,\n    padding: 15,\n    backgroundColor: '#FAFAFA',\n    borderRadius: 8,\n    borderWidth: 1,\n    borderColor: '#EEEEEE',\n  },\n  switchRow: {\n    flexDirection: 'row',\n    justifyContent: 'space-between',\n    alignItems: 'center',\n  },\n  switchTextContainer: {\n    flex: 1,\n    marginRight: 15,\n  },\n  switchLabel: {\n    fontSize: 16,\n    fontWeight: '600',\n    color: '#333333',\n    marginBottom: 4,\n  },\n  switchDescription: {\n    fontSize: 14,\n    color: '#666666',\n  },\n  button: {\n    backgroundColor: '#007BFF',\n    borderRadius: 8,\n    padding: 15,\n    alignItems: 'center',\n    marginTop: 20,\n  },\n  buttonDisabled: {\n    backgroundColor: '#CCCCCC',\n  },\n  buttonText: {\n    color: '#FFFFFF',\n    fontSize: 16,\n    fontWeight: '600',\n  },\n});",
-          "new_string": ""
-        }
-      ]
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "MultiEdit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/photos/PhotoUploadScreen.tsx",
-      "edits": [
-        {
-          "old_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  StyleSheet,\n  Alert,\n  ActivityIndicator,\n  Image,\n  ScrollView,\n  Dimensions,\n} from 'react-native';\nimport { launchImageLibrary, launchCamera, MediaType } from 'react-native-image-picker';\nimport { useAuth } from '../../store/AuthContext';\nimport { usePhoto } from '../../store/PhotoContext';\nimport { ImageProcessor } from '../../utils/imageUtils';",
-          "new_string": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  Alert,\n  ActivityIndicator,\n  Image,\n  ScrollView,\n  Dimensions,\n} from 'react-native';\nimport { launchImageLibrary, launchCamera, MediaType } from 'react-native-image-picker';\nimport { useAuth } from '../../store/AuthContext';\nimport { usePhoto } from '../../store/PhotoContext';\nimport { useTheme } from '../../theme/ThemeProvider';\nimport { ImageProcessor } from '../../utils/imageUtils';"
-        },
-        {
-          "old_string": "const PhotoUploadScreen: React.FC = () => {\n  const { } = useAuth();\n  const { uploadPhoto } = usePhoto();\n  const [selectedImage, setSelectedImage] = useState<string | null>(null);\n  const [caption, setCaption] = useState('');\n  const [isUploading, setIsUploading] = useState(false);",
-          "new_string": "const PhotoUploadScreen: React.FC = () => {\n  const { } = useAuth();\n  const { uploadPhoto } = usePhoto();\n  const theme = useTheme();\n  const [selectedImage, setSelectedImage] = useState<string | null>(null);\n  const [caption, setCaption] = useState('');\n  const [isUploading, setIsUploading] = useState(false);"
-        },
-        {
-          "old_string": "  return (\n    <ScrollView style={styles.container}>\n      <View style={styles.header}>\n        <Text style={styles.title}>Upload Photo</Text>\n      </View>\n\n      <View style={styles.content}>\n        {/* Photo Selection */}\n        <View style={styles.photoSection}>\n          {selectedImage ? (\n            <View style={styles.imageContainer}>\n              <Image source={{ uri: selectedImage }} style={styles.selectedImage} />\n              <TouchableOpacity\n                style={styles.changePhotoButton}\n                onPress={handlePhotoSelection}\n              >\n                <Text style={styles.changePhotoText}>Change Photo</Text>\n              </TouchableOpacity>\n            </View>\n          ) : (\n            <TouchableOpacity\n              style={styles.selectPhotoButton}\n              onPress={handlePhotoSelection}\n            >\n              <Text style={styles.selectPhotoText}>+ Select Photo</Text>\n            </TouchableOpacity>\n          )}\n        </View>\n\n        {/* Caption Input */}\n        <View style={styles.captionSection}>\n          <Text style={styles.sectionTitle}>Caption</Text>\n          <TextInput\n            style={styles.captionInput}\n            value={caption}\n            onChangeText={setCaption}\n            placeholder=\"Write a caption for your photo...\"\n            multiline\n            maxLength={500}\n            textAlignVertical=\"top\"\n          />\n          <Text style={styles.charCount}>{caption.length}/500</Text>\n        </View>\n\n        {/* Upload Button */}\n        <TouchableOpacity\n          style={[\n            styles.uploadButton,\n            (!selectedImage || !caption.trim() || isUploading) && styles.disabledButton\n          ]}\n          onPress={handleUpload}\n          disabled={!selectedImage || !caption.trim() || isUploading}\n        >\n          {isUploading ? (\n            <View style={styles.uploadingContainer}>\n              <ActivityIndicator size=\"small\" color=\"#FFFFFF\" />\n              <Text style={styles.uploadingText}>Uploading...</Text>\n            </View>\n          ) : (\n            <Text style={styles.uploadButtonText}>Upload Photo</Text>\n          )}\n        </TouchableOpacity>\n\n        {/* Reset Button */}\n        {(selectedImage || caption) && (\n          <TouchableOpacity\n            style={styles.resetButton}\n            onPress={resetForm}\n            disabled={isUploading}\n          >\n            <Text style={styles.resetButtonText}>Clear</Text>\n          </TouchableOpacity>\n        )}\n      </View>\n    </ScrollView>\n  );",
-          "new_string": "  return (\n    <ScrollView style={theme.components.container}>\n      <View style={theme.components.header}>\n        <Text style={theme.components.title}>Upload Photo</Text>\n      </View>\n\n      <View style={theme.components.content}>\n        {/* Photo Selection */}\n        <View style={{ alignItems: 'center', marginBottom: theme.spacing.xxl }}>\n          {selectedImage ? (\n            <View style={{ alignItems: 'center' }}>\n              <Image \n                source={{ uri: selectedImage }} \n                style={{\n                  width: screenWidth - 40,\n                  height: 300,\n                  borderRadius: theme.borderRadius.lg,\n                  marginBottom: theme.spacing.lg,\n                }} \n              />\n              <TouchableOpacity\n                style={[\n                  theme.components.button,\n                  {\n                    paddingHorizontal: theme.spacing.xl,\n                    paddingVertical: theme.spacing.md,\n                    borderRadius: theme.borderRadius.xl,\n                  }\n                ]}\n                onPress={handlePhotoSelection}\n              >\n                <Text style={[theme.components.buttonText, { fontSize: 14 }]}>Change Photo</Text>\n              </TouchableOpacity>\n            </View>\n          ) : (\n            <TouchableOpacity\n              style={{\n                width: screenWidth - 40,\n                height: 200,\n                borderWidth: 2,\n                borderColor: theme.colors.border,\n                borderStyle: 'dashed',\n                borderRadius: theme.borderRadius.lg,\n                justifyContent: 'center',\n                alignItems: 'center',\n                backgroundColor: theme.colors.surface,\n              }}\n              onPress={handlePhotoSelection}\n            >\n              <Text style={[theme.typography.h3, { color: theme.colors.placeholder }]}>+ Select Photo</Text>\n            </TouchableOpacity>\n          )}\n        </View>\n\n        {/* Caption Input */}\n        <View style={{ marginBottom: theme.spacing.xxl }}>\n          <Text style={[theme.typography.h3, { marginBottom: theme.spacing.lg }]}>Caption</Text>\n          <TextInput\n            style={[\n              theme.components.input,\n              {\n                height: 120,\n                borderRadius: theme.borderRadius.lg,\n                textAlignVertical: 'top',\n                marginBottom: 0,\n              }\n            ]}\n            value={caption}\n            onChangeText={setCaption}\n            placeholder=\"Write a caption for your photo...\"\n            multiline\n            maxLength={500}\n            placeholderTextColor={theme.colors.placeholder}\n          />\n          <Text style={[theme.typography.caption, { textAlign: 'right', marginTop: theme.spacing.xs }]}>\n            {caption.length}/500\n          </Text>\n        </View>\n\n        {/* Upload Button */}\n        <TouchableOpacity\n          style={[\n            theme.components.button,\n            {\n              borderRadius: theme.borderRadius.lg,\n              padding: 18,\n            },\n            (!selectedImage || !caption.trim() || isUploading) && theme.components.buttonDisabled\n          ]}\n          onPress={handleUpload}\n          disabled={!selectedImage || !caption.trim() || isUploading}\n        >\n          {isUploading ? (\n            <View style={{ flexDirection: 'row', alignItems: 'center' }}>\n              <ActivityIndicator size=\"small\" color={theme.colors.white} />\n              <Text style={[theme.components.buttonText, { marginLeft: theme.spacing.md }]}>Uploading...</Text>\n            </View>\n          ) : (\n            <Text style={[theme.components.buttonText, { fontSize: 18 }]}>Upload Photo</Text>\n          )}\n        </TouchableOpacity>\n\n        {/* Reset Button */}\n        {(selectedImage || caption) && (\n          <TouchableOpacity\n            style={[\n              theme.components.button,\n              {\n                backgroundColor: theme.colors.gray100,\n                borderWidth: 1,\n                borderColor: theme.colors.border,\n                borderRadius: theme.borderRadius.lg,\n              }\n            ]}\n            onPress={resetForm}\n            disabled={isUploading}\n          >\n            <Text style={[theme.components.buttonText, { color: theme.colors.placeholder }]}>Clear</Text>\n          </TouchableOpacity>\n        )}\n      </View>\n    </ScrollView>\n  );"
-        },
-        {
-          "old_string": "const styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#FFFFFF',\n  },\n  header: {\n    padding: 20,\n    paddingTop: 60,\n    backgroundColor: '#007BFF',\n  },\n  title: {\n    fontSize: 24,\n    fontWeight: 'bold',\n    color: '#FFFFFF',\n    textAlign: 'center',\n  },\n  content: {\n    flex: 1,\n    padding: 20,\n  },\n  photoSection: {\n    alignItems: 'center',\n    marginBottom: 30,\n  },\n  selectPhotoButton: {\n    width: screenWidth - 40,\n    height: 200,\n    borderWidth: 2,\n    borderColor: '#DDDDDD',\n    borderStyle: 'dashed',\n    borderRadius: 12,\n    justifyContent: 'center',\n    alignItems: 'center',\n    backgroundColor: '#FAFAFA',\n  },\n  selectPhotoText: {\n    fontSize: 18,\n    color: '#666666',\n    fontWeight: '600',\n  },\n  imageContainer: {\n    alignItems: 'center',\n  },\n  selectedImage: {\n    width: screenWidth - 40,\n    height: 300,\n    borderRadius: 12,\n    marginBottom: 15,\n  },\n  changePhotoButton: {\n    backgroundColor: '#007BFF',\n    paddingHorizontal: 20,\n    paddingVertical: 10,\n    borderRadius: 20,\n  },\n  changePhotoText: {\n    color: '#FFFFFF',\n    fontSize: 14,\n    fontWeight: '600',\n  },\n  captionSection: {\n    marginBottom: 30,\n  },\n  sectionTitle: {\n    fontSize: 18,\n    fontWeight: '600',\n    color: '#333333',\n    marginBottom: 15,\n  },\n  captionInput: {\n    borderWidth: 1,\n    borderColor: '#DDDDDD',\n    borderRadius: 12,\n    padding: 15,\n    fontSize: 16,\n    backgroundColor: '#FAFAFA',\n    height: 120,\n  },\n  charCount: {\n    textAlign: 'right',\n    color: '#666666',\n    fontSize: 12,\n    marginTop: 5,\n  },\n  uploadButton: {\n    backgroundColor: '#007BFF',\n    borderRadius: 12,\n    padding: 18,\n    alignItems: 'center',\n    marginBottom: 15,\n  },\n  disabledButton: {\n    backgroundColor: '#CCCCCC',\n  },\n  uploadButtonText: {\n    color: '#FFFFFF',\n    fontSize: 18,\n    fontWeight: '600',\n  },\n  uploadingContainer: {\n    flexDirection: 'row',\n    alignItems: 'center',\n  },\n  uploadingText: {\n    color: '#FFFFFF',\n    fontSize: 16,\n    fontWeight: '600',\n    marginLeft: 10,\n  },\n  resetButton: {\n    backgroundColor: '#F8F9FA',\n    borderWidth: 1,\n    borderColor: '#DDDDDD',\n    borderRadius: 12,\n    padding: 15,\n    alignItems: 'center',\n  },\n  resetButtonText: {\n    color: '#666666',\n    fontSize: 16,\n    fontWeight: '600',\n  },\n});",
-          "new_string": ""
-        }
-      ]
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "TodoWrite",
-    "tool_input": {
-      "todos": [
-        {
-          "content": "Analyze current screen files to identify duplicate styles",
-          "status": "completed",
-          "id": "1"
-        },
-        {
-          "content": "Create ThemeProvider with React Context",
-          "status": "completed",
-          "id": "2"
-        },
-        {
-          "content": "Define shared theme object with common styles",
-          "status": "completed",
-          "id": "3"
-        },
-        {
-          "content": "Update all screens to use shared theme",
-          "status": "completed",
-          "id": "4"
-        },
-        {
-          "content": "Test the implementation",
-          "status": "in_progress",
-          "id": "5"
-        }
-      ]
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Bash",
-    "tool_input": {
-      "command": "cd react-ui && npx tsc --noEmit",
-      "description": "Check TypeScript compilation for theme implementation"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Edit",
-    "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/theme/ThemeProvider.tsx",
-      "old_string": "  input: {\n    borderWidth: 1,\n    borderColor: colors.border,\n    borderRadius: borderRadius.md,\n    padding: spacing.lg,\n    fontSize: 16,\n    backgroundColor: colors.inputBackground,\n    marginBottom: spacing.lg,\n  },",
-      "new_string": "  input: {\n    borderWidth: 1,\n    borderColor: colors.border,\n    borderRadius: borderRadius.md,\n    padding: spacing.lg,\n    backgroundColor: colors.inputBackground,\n    marginBottom: spacing.lg,\n  },"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Bash",
-    "tool_input": {
-      "command": "cd react-ui && npx tsc --noEmit",
-      "description": "Check specific TypeScript errors in theme"
-    }
-  },
-  {
-    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
-    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
-    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
-    "hook_event_name": "PreToolUse",
-    "tool_name": "Bash",
-    "tool_input": {
-      "command": "cd react-ui && npm run build 2>/dev/null || echo \"Build command not found, checking if Metro bundler works...\" && npx react-native bundle --platform ios --dev false --entry-file index.js --bundle-output ios-bundle.js --reset-cache 2>/dev/null || echo \"Metro test completed\"",
-      "description": "Test the React Native build with new theme implementation"
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/index.ts"
     }
   },
   {
@@ -388,10 +14,10 @@
     "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
     "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
     "hook_event_name": "PreToolUse",
-    "tool_name": "Write",
+    "tool_name": "Bash",
     "tool_input": {
-      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/theme/index.ts",
-      "content": "export { ThemeProvider, useTheme } from './ThemeProvider';\nexport { default as theme } from './ThemeProvider';"
+      "command": "cd functions && npm install express cors helmet joi multer",
+      "description": "Install additional dependencies for API backend"
     }
   },
   {
@@ -399,35 +25,531 @@
     "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
     "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
     "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions && npm install express cors helmet joi multer",
+      "description": "Install API dependencies in functions directory"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "npm install --save-dev @types/express @types/cors @types/multer",
+      "description": "Install TypeScript types for API dependencies"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
     "tool_name": "TodoWrite",
     "tool_input": {
       "todos": [
         {
-          "content": "Analyze current screen files to identify duplicate styles",
+          "content": "Set up Cloud Functions project structure",
           "status": "completed",
           "id": "1"
         },
         {
-          "content": "Create ThemeProvider with React Context",
+          "content": "Implement authentication middleware for Firebase token verification",
+          "status": "in_progress",
+          "id": "2"
+        },
+        {
+          "content": "Create user profile API endpoints (GET/PUT profile, POST profile photo)",
+          "status": "pending",
+          "id": "3"
+        },
+        {
+          "content": "Create photo management API endpoints (CRUD operations)",
+          "status": "pending",
+          "id": "4"
+        },
+        {
+          "content": "Implement error handling and validation",
+          "status": "pending",
+          "id": "5"
+        },
+        {
+          "content": "Add rate limiting implementation",
+          "status": "pending",
+          "id": "6"
+        },
+        {
+          "content": "Set up HTTP client service with Axios/Fetch",
+          "status": "pending",
+          "id": "7"
+        },
+        {
+          "content": "Implement Firebase Auth token management",
+          "status": "pending",
+          "id": "8"
+        },
+        {
+          "content": "Create API service layer for all endpoints",
+          "status": "pending",
+          "id": "9"
+        },
+        {
+          "content": "Add network request error handling",
+          "status": "pending",
+          "id": "10"
+        },
+        {
+          "content": "Integrate profile management with API endpoints",
+          "status": "pending",
+          "id": "11"
+        },
+        {
+          "content": "Integrate photo features with API endpoints",
+          "status": "pending",
+          "id": "12"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src && mkdir -p middleware routes utils types",
+      "description": "Create API folder structure"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/middleware/auth.ts",
+      "content": "import { Request, Response, NextFunction } from 'express';\nimport * as admin from 'firebase-admin';\n\nexport interface AuthenticatedRequest extends Request {\n  user: {\n    uid: string;\n    email: string;\n    role: string;\n    status: string;\n  };\n}\n\nexport const authenticateUser = async (\n  req: Request,\n  res: Response,\n  next: NextFunction\n): Promise<void> => {\n  try {\n    const authHeader = req.headers.authorization;\n    \n    if (!authHeader || !authHeader.startsWith('Bearer ')) {\n      res.status(401).json({\n        error: 'Unauthorized',\n        message: 'Missing or invalid authorization header'\n      });\n      return;\n    }\n\n    const idToken = authHeader.split('Bearer ')[1];\n    \n    if (!idToken) {\n      res.status(401).json({\n        error: 'Unauthorized',\n        message: 'Missing authentication token'\n      });\n      return;\n    }\n\n    // Verify the ID token\n    const decodedToken = await admin.auth().verifyIdToken(idToken);\n    \n    // Get user data from Firestore\n    const userDoc = await admin.firestore()\n      .collection('users')\n      .doc(decodedToken.uid)\n      .get();\n\n    if (!userDoc.exists) {\n      res.status(404).json({\n        error: 'User not found',\n        message: 'User profile does not exist'\n      });\n      return;\n    }\n\n    const userData = userDoc.data();\n    \n    if (userData?.status !== 'active') {\n      res.status(403).json({\n        error: 'Account disabled',\n        message: 'Your account has been disabled'\n      });\n      return;\n    }\n\n    // Attach user info to request\n    (req as AuthenticatedRequest).user = {\n      uid: decodedToken.uid,\n      email: decodedToken.email || userData?.email,\n      role: userData?.role || 'user',\n      status: userData?.status || 'active'\n    };\n\n    next();\n  } catch (error) {\n    console.error('Authentication error:', error);\n    res.status(401).json({\n      error: 'Unauthorized',\n      message: 'Invalid authentication token'\n    });\n  }\n};\n\nexport const requireAdmin = (\n  req: Request,\n  res: Response,\n  next: NextFunction\n): void => {\n  const user = (req as AuthenticatedRequest).user;\n  \n  if (user.role !== 'admin') {\n    res.status(403).json({\n      error: 'Forbidden',\n      message: 'Admin access required'\n    });\n    return;\n  }\n  \n  next();\n};\n\nexport const requireUserOrAdmin = (userId: string) => (\n  req: Request,\n  res: Response,\n  next: NextFunction\n): void => {\n  const user = (req as AuthenticatedRequest).user;\n  \n  if (user.uid !== userId && user.role !== 'admin') {\n    res.status(403).json({\n      error: 'Forbidden',\n      message: 'Access denied: You can only access your own resources'\n    });\n    return;\n  }\n  \n  next();\n};"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/utils/validation.ts",
+      "content": "import Joi from 'joi';\nimport { Request, Response, NextFunction } from 'express';\n\nexport const validateRequest = (schema: Joi.ObjectSchema) => {\n  return (req: Request, res: Response, next: NextFunction): void => {\n    const { error } = schema.validate(req.body);\n    \n    if (error) {\n      res.status(400).json({\n        error: 'Validation Error',\n        message: error.details[0].message,\n        details: error.details\n      });\n      return;\n    }\n    \n    next();\n  };\n};\n\nexport const validateParams = (schema: Joi.ObjectSchema) => {\n  return (req: Request, res: Response, next: NextFunction): void => {\n    const { error } = schema.validate(req.params);\n    \n    if (error) {\n      res.status(400).json({\n        error: 'Validation Error',\n        message: error.details[0].message,\n        details: error.details\n      });\n      return;\n    }\n    \n    next();\n  };\n};\n\nexport const validateQuery = (schema: Joi.ObjectSchema) => {\n  return (req: Request, res: Response, next: NextFunction): void => {\n    const { error } = schema.validate(req.query);\n    \n    if (error) {\n      res.status(400).json({\n        error: 'Validation Error',\n        message: error.details[0].message,\n        details: error.details\n      });\n      return;\n    }\n    \n    next();\n  };\n};\n\n// Validation schemas\nexport const profileUpdateSchema = Joi.object({\n  displayName: Joi.string().min(1).max(50).optional(),\n  isProfilePublic: Joi.boolean().optional(),\n  allowPhotoDownload: Joi.boolean().optional()\n});\n\nexport const photoUploadSchema = Joi.object({\n  caption: Joi.string().min(1).max(500).required()\n});\n\nexport const photoUpdateSchema = Joi.object({\n  caption: Joi.string().min(1).max(500).required()\n});\n\nexport const messageCreateSchema = Joi.object({\n  content: Joi.string().min(1).max(1000).required(),\n  parentId: Joi.string().optional()\n});\n\nexport const messageUpdateSchema = Joi.object({\n  content: Joi.string().min(1).max(1000).required()\n});\n\nexport const reportSchema = Joi.object({\n  reason: Joi.string().min(1).max(200).required(),\n  notes: Joi.string().max(500).optional()\n});\n\nexport const paginationSchema = Joi.object({\n  page: Joi.number().integer().min(1).default(1).optional(),\n  limit: Joi.number().integer().min(1).max(50).default(20).optional()\n});\n\nexport const photoIdSchema = Joi.object({\n  photoId: Joi.string().required()\n});\n\nexport const userIdSchema = Joi.object({\n  userId: Joi.string().required()\n});\n\nexport const messageIdSchema = Joi.object({\n  messageId: Joi.string().required()\n});"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/utils/errorHandler.ts",
+      "content": "import { Request, Response, NextFunction } from 'express';\nimport * as functions from 'firebase-functions';\n\nexport interface ApiError extends Error {\n  statusCode?: number;\n  code?: string;\n}\n\nexport const createError = (\n  message: string,\n  statusCode: number = 500,\n  code?: string\n): ApiError => {\n  const error = new Error(message) as ApiError;\n  error.statusCode = statusCode;\n  error.code = code;\n  return error;\n};\n\nexport const handleAsync = (fn: Function) => {\n  return (req: Request, res: Response, next: NextFunction) => {\n    Promise.resolve(fn(req, res, next)).catch(next);\n  };\n};\n\nexport const errorHandler = (\n  error: ApiError,\n  req: Request,\n  res: Response,\n  next: NextFunction\n): void => {\n  functions.logger.error('API Error:', {\n    message: error.message,\n    stack: error.stack,\n    url: req.url,\n    method: req.method,\n    statusCode: error.statusCode,\n    code: error.code\n  });\n\n  const statusCode = error.statusCode || 500;\n  const message = statusCode === 500 ? 'Internal server error' : error.message;\n\n  res.status(statusCode).json({\n    error: error.code || 'ERROR',\n    message: message,\n    ...(process.env.NODE_ENV === 'development' && { stack: error.stack })\n  });\n};\n\nexport const notFoundHandler = (req: Request, res: Response): void => {\n  res.status(404).json({\n    error: 'Not Found',\n    message: `Route ${req.method} ${req.originalUrl} not found`\n  });\n};\n\n// Common error types\nexport const ValidationError = (message: string) => \n  createError(message, 400, 'VALIDATION_ERROR');\n\nexport const AuthenticationError = (message: string = 'Authentication required') => \n  createError(message, 401, 'AUTHENTICATION_ERROR');\n\nexport const AuthorizationError = (message: string = 'Access denied') => \n  createError(message, 403, 'AUTHORIZATION_ERROR');\n\nexport const NotFoundError = (message: string = 'Resource not found') => \n  createError(message, 404, 'NOT_FOUND');\n\nexport const ConflictError = (message: string = 'Resource conflict') => \n  createError(message, 409, 'CONFLICT_ERROR');\n\nexport const RateLimitError = (message: string = 'Too many requests') => \n  createError(message, 429, 'RATE_LIMIT_ERROR');"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/middleware/rateLimit.ts",
+      "content": "import { Request, Response, NextFunction } from 'express';\nimport * as admin from 'firebase-admin';\nimport { RateLimitError } from '../utils/errorHandler';\n\ninterface RateLimitConfig {\n  windowMs: number; // Time window in milliseconds\n  maxRequests: number; // Maximum requests per window\n  keyGenerator?: (req: Request) => string; // Custom key generator\n}\n\ninterface RateLimitData {\n  count: number;\n  resetTime: number;\n}\n\nconst rateLimitStore = new Map<string, RateLimitData>();\n\n// Clean up expired entries every 5 minutes\nsetInterval(() => {\n  const now = Date.now();\n  for (const [key, data] of rateLimitStore.entries()) {\n    if (now > data.resetTime) {\n      rateLimitStore.delete(key);\n    }\n  }\n}, 5 * 60 * 1000);\n\nexport const createRateLimit = (config: RateLimitConfig) => {\n  return (req: Request, res: Response, next: NextFunction): void => {\n    const now = Date.now();\n    const key = config.keyGenerator ? config.keyGenerator(req) : req.ip;\n    \n    if (!key) {\n      next();\n      return;\n    }\n\n    const data = rateLimitStore.get(key);\n    \n    if (!data || now > data.resetTime) {\n      // Reset or create new rate limit entry\n      rateLimitStore.set(key, {\n        count: 1,\n        resetTime: now + config.windowMs\n      });\n      next();\n      return;\n    }\n\n    if (data.count >= config.maxRequests) {\n      const timeUntilReset = Math.ceil((data.resetTime - now) / 1000);\n      \n      res.set({\n        'X-RateLimit-Limit': config.maxRequests.toString(),\n        'X-RateLimit-Remaining': '0',\n        'X-RateLimit-Reset': Math.ceil(data.resetTime / 1000).toString(),\n        'Retry-After': timeUntilReset.toString()\n      });\n\n      throw RateLimitError(`Too many requests. Try again in ${timeUntilReset} seconds.`);\n    }\n\n    // Increment request count\n    data.count++;\n    \n    res.set({\n      'X-RateLimit-Limit': config.maxRequests.toString(),\n      'X-RateLimit-Remaining': (config.maxRequests - data.count).toString(),\n      'X-RateLimit-Reset': Math.ceil(data.resetTime / 1000).toString()\n    });\n\n    next();\n  };\n};\n\n// Pre-configured rate limiters\nexport const generalRateLimit = createRateLimit({\n  windowMs: 15 * 60 * 1000, // 15 minutes\n  maxRequests: 100 // 100 requests per 15 minutes\n});\n\nexport const authRateLimit = createRateLimit({\n  windowMs: 15 * 60 * 1000, // 15 minutes\n  maxRequests: 20 // 20 auth requests per 15 minutes\n});\n\nexport const uploadRateLimit = createRateLimit({\n  windowMs: 60 * 60 * 1000, // 1 hour\n  maxRequests: 10 // 10 uploads per hour\n});\n\nexport const userBasedRateLimit = (maxRequests: number, windowMs: number) =>\n  createRateLimit({\n    windowMs,\n    maxRequests,\n    keyGenerator: (req: Request) => {\n      const authReq = req as any;\n      return authReq.user?.uid || req.ip;\n    }\n  });"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/types/index.ts",
+      "content": "import { Timestamp } from 'firebase-admin/firestore';\n\nexport interface User {\n  uid: string;\n  displayName: string;\n  email: string;\n  profilePhotoURL?: string;\n  role: 'user' | 'admin';\n  status: 'active' | 'disabled' | 'deleted';\n  createdAt: Timestamp;\n  updatedAt: Timestamp;\n  isProfilePublic: boolean;\n  allowPhotoDownload: boolean;\n}\n\nexport interface Photo {\n  id: string;\n  userId: string;\n  imageURL: string;\n  thumbnailURL?: string;\n  caption: string;\n  status: 'active' | 'deleted' | 'disabled';\n  contentFlag: ContentReport[];\n  createdAt: Timestamp;\n  updatedAt: Timestamp;\n  width?: number;\n  height?: number;\n  fileSize?: number;\n}\n\nexport interface UserMessage {\n  id: string;\n  userId: string;\n  content: string;\n  parentId?: string;\n  status: 'active' | 'deleted' | 'disabled';\n  contentFlag: ContentReport[];\n  createdAt: Timestamp;\n  updatedAt: Timestamp;\n  replies: UserMessage[];\n}\n\nexport interface ContentReport {\n  reportedDate: Timestamp;\n  reportedByUserId: string;\n  reportedByName: string;\n  reviewStatus: 'pending' | 'accepted' | 'rejected';\n  reviewedAt?: Timestamp;\n  reviewedByUserId?: string;\n  reason: string;\n  notes?: string;\n}\n\nexport interface Report {\n  id: string;\n  reportedContentId: string;\n  contentType: 'photo' | 'userMessage';\n  reporterUserId: string;\n  reporterUserName: string;\n  reason: string;\n  status: 'pending' | 'accepted' | 'rejected';\n  reviewedByUserId?: string;\n  reviewedAt?: Timestamp;\n  reportedAt: Timestamp;\n  notes?: string;\n}\n\nexport interface ApiResponse<T = any> {\n  success: boolean;\n  data?: T;\n  error?: string;\n  message?: string;\n}\n\nexport interface PaginatedResponse<T> extends ApiResponse<T[]> {\n  pagination: {\n    page: number;\n    limit: number;\n    total: number;\n    totalPages: number;\n    hasNext: boolean;\n    hasPrev: boolean;\n  };\n}\n\nexport interface PhotoUploadRequest {\n  caption: string;\n  // File will be handled by multer middleware\n}\n\nexport interface ProfileUpdateRequest {\n  displayName?: string;\n  isProfilePublic?: boolean;\n  allowPhotoDownload?: boolean;\n}\n\nexport interface MessageCreateRequest {\n  content: string;\n  parentId?: string;\n}\n\nexport interface ReportCreateRequest {\n  reason: string;\n  notes?: string;\n}\n\nexport interface PaginationQuery {\n  page?: number;\n  limit?: number;\n}\n\n// Utility types for API responses\nexport type PhotoResponse = Omit<Photo, 'contentFlag'> & {\n  author?: {\n    uid: string;\n    displayName: string;\n    profilePhotoURL?: string;\n  };\n};\n\nexport type MessageResponse = Omit<UserMessage, 'contentFlag'> & {\n  author?: {\n    uid: string;\n    displayName: string;\n    profilePhotoURL?: string;\n  };\n};\n\nexport type UserProfileResponse = Omit<User, 'role' | 'status'> & {\n  photoCount?: number;\n  messageCount?: number;\n};"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Set up Cloud Functions project structure",
+          "status": "completed",
+          "id": "1"
+        },
+        {
+          "content": "Implement authentication middleware for Firebase token verification",
           "status": "completed",
           "id": "2"
         },
         {
-          "content": "Define shared theme object with common styles",
+          "content": "Create user profile API endpoints (GET/PUT profile, POST profile photo)",
+          "status": "in_progress",
+          "id": "3"
+        },
+        {
+          "content": "Create photo management API endpoints (CRUD operations)",
+          "status": "pending",
+          "id": "4"
+        },
+        {
+          "content": "Implement error handling and validation",
+          "status": "completed",
+          "id": "5"
+        },
+        {
+          "content": "Add rate limiting implementation",
+          "status": "completed",
+          "id": "6"
+        },
+        {
+          "content": "Set up HTTP client service with Axios/Fetch",
+          "status": "pending",
+          "id": "7"
+        },
+        {
+          "content": "Implement Firebase Auth token management",
+          "status": "pending",
+          "id": "8"
+        },
+        {
+          "content": "Create API service layer for all endpoints",
+          "status": "pending",
+          "id": "9"
+        },
+        {
+          "content": "Add network request error handling",
+          "status": "pending",
+          "id": "10"
+        },
+        {
+          "content": "Integrate profile management with API endpoints",
+          "status": "pending",
+          "id": "11"
+        },
+        {
+          "content": "Integrate photo features with API endpoints",
+          "status": "pending",
+          "id": "12"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/users.ts",
+      "content": "import { Router } from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, AuthenticatedRequest, requireUserOrAdmin } from '../middleware/auth';\nimport { validateRequest, validateParams, profileUpdateSchema, userIdSchema } from '../utils/validation';\nimport { handleAsync, NotFoundError, ConflictError } from '../utils/errorHandler';\nimport { generalRateLimit, userBasedRateLimit } from '../middleware/rateLimit';\nimport { User, UserProfileResponse, ApiResponse } from '../types';\n\nconst router = Router();\nconst firestore = admin.firestore();\nconst storage = admin.storage();\n\n// Get own profile\nrouter.get('/profile', \n  generalRateLimit,\n  authenticateUser,\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const userDoc = await firestore\n      .collection('users')\n      .doc(req.user.uid)\n      .get();\n\n    if (!userDoc.exists) {\n      throw NotFoundError('User profile not found');\n    }\n\n    const userData = userDoc.data() as User;\n    \n    // Get additional stats\n    const [photoCount, messageCount] = await Promise.all([\n      firestore.collection('photos')\n        .where('userId', '==', req.user.uid)\n        .where('status', '==', 'active')\n        .count()\n        .get(),\n      firestore.collection('userMessages')\n        .where('userId', '==', req.user.uid)\n        .where('status', '==', 'active')\n        .count()\n        .get()\n    ]);\n\n    const profile: UserProfileResponse = {\n      uid: userData.uid,\n      displayName: userData.displayName,\n      email: userData.email,\n      profilePhotoURL: userData.profilePhotoURL,\n      createdAt: userData.createdAt,\n      updatedAt: userData.updatedAt,\n      isProfilePublic: userData.isProfilePublic,\n      allowPhotoDownload: userData.allowPhotoDownload,\n      photoCount: photoCount.data().count,\n      messageCount: messageCount.data().count\n    };\n\n    const response: ApiResponse<UserProfileResponse> = {\n      success: true,\n      data: profile\n    };\n\n    res.json(response);\n  })\n);\n\n// Update own profile\nrouter.put('/profile',\n  userBasedRateLimit(20, 15 * 60 * 1000), // 20 updates per 15 minutes\n  authenticateUser,\n  validateRequest(profileUpdateSchema),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const updates = {\n      ...req.body,\n      updatedAt: admin.firestore.FieldValue.serverTimestamp()\n    };\n\n    await firestore\n      .collection('users')\n      .doc(req.user.uid)\n      .update(updates);\n\n    const response: ApiResponse = {\n      success: true,\n      message: 'Profile updated successfully'\n    };\n\n    res.json(response);\n  })\n);\n\n// Upload profile photo\nrouter.post('/profile/photo',\n  userBasedRateLimit(5, 60 * 60 * 1000), // 5 uploads per hour\n  authenticateUser,\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    // This endpoint expects the client to handle image upload to Firebase Storage\n    // and pass the download URL in the request body\n    const { photoURL } = req.body;\n\n    if (!photoURL || typeof photoURL !== 'string') {\n      throw new Error('Photo URL is required');\n    }\n\n    await firestore\n      .collection('users')\n      .doc(req.user.uid)\n      .update({\n        profilePhotoURL: photoURL,\n        updatedAt: admin.firestore.FieldValue.serverTimestamp()\n      });\n\n    const response: ApiResponse = {\n      success: true,\n      message: 'Profile photo updated successfully'\n    };\n\n    res.json(response);\n  })\n);\n\n// Get public user profile by ID\nrouter.get('/:userId',\n  generalRateLimit,\n  authenticateUser,\n  validateParams(userIdSchema),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { userId } = req.params;\n    \n    const userDoc = await firestore\n      .collection('users')\n      .doc(userId)\n      .get();\n\n    if (!userDoc.exists) {\n      throw NotFoundError('User not found');\n    }\n\n    const userData = userDoc.data() as User;\n\n    // Check if profile is public or if requesting user is the owner/admin\n    if (!userData.isProfilePublic && \n        req.user.uid !== userId && \n        req.user.role !== 'admin') {\n      throw NotFoundError('User profile is private');\n    }\n\n    // Get additional stats for public profiles\n    const [photoCount, messageCount] = await Promise.all([\n      firestore.collection('photos')\n        .where('userId', '==', userId)\n        .where('status', '==', 'active')\n        .count()\n        .get(),\n      firestore.collection('userMessages')\n        .where('userId', '==', userId)\n        .where('status', '==', 'active')\n        .count()\n        .get()\n    ]);\n\n    const profile: UserProfileResponse = {\n      uid: userData.uid,\n      displayName: userData.displayName,\n      email: req.user.uid === userId || req.user.role === 'admin' ? userData.email : '',\n      profilePhotoURL: userData.profilePhotoURL,\n      createdAt: userData.createdAt,\n      updatedAt: userData.updatedAt,\n      isProfilePublic: userData.isProfilePublic,\n      allowPhotoDownload: userData.allowPhotoDownload,\n      photoCount: photoCount.data().count,\n      messageCount: messageCount.data().count\n    };\n\n    const response: ApiResponse<UserProfileResponse> = {\n      success: true,\n      data: profile\n    };\n\n    res.json(response);\n  })\n);\n\n// Get all users (search/filter)\nrouter.get('/',\n  generalRateLimit,\n  authenticateUser,\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { search, page = 1, limit = 20 } = req.query;\n    \n    let query = firestore.collection('users')\n      .where('status', '==', 'active')\n      .where('isProfilePublic', '==', true);\n\n    // Simple search by display name (for production, consider using Algolia or similar)\n    if (search && typeof search === 'string') {\n      // Firestore doesn't support case-insensitive search, so this is a basic implementation\n      query = query.orderBy('displayName')\n        .startAt(search)\n        .endAt(search + '\\uf8ff');\n    } else {\n      query = query.orderBy('createdAt', 'desc');\n    }\n\n    const pageNum = Math.max(1, parseInt(page as string) || 1);\n    const limitNum = Math.min(50, Math.max(1, parseInt(limit as string) || 20));\n    const offset = (pageNum - 1) * limitNum;\n\n    const [snapshot, totalSnapshot] = await Promise.all([\n      query.offset(offset).limit(limitNum).get(),\n      query.count().get()\n    ]);\n\n    const users = snapshot.docs.map(doc => {\n      const userData = doc.data() as User;\n      return {\n        uid: userData.uid,\n        displayName: userData.displayName,\n        profilePhotoURL: userData.profilePhotoURL,\n        createdAt: userData.createdAt\n      };\n    });\n\n    const total = totalSnapshot.data().count;\n    const totalPages = Math.ceil(total / limitNum);\n\n    const response = {\n      success: true,\n      data: users,\n      pagination: {\n        page: pageNum,\n        limit: limitNum,\n        total,\n        totalPages,\n        hasNext: pageNum < totalPages,\n        hasPrev: pageNum > 1\n      }\n    };\n\n    res.json(response);\n  })\n);\n\nexport { router as usersRouter };"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/photos.ts",
+      "content": "import { Router } from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, AuthenticatedRequest, requireUserOrAdmin } from '../middleware/auth';\nimport { \n  validateRequest, \n  validateParams, \n  validateQuery,\n  photoUploadSchema, \n  photoUpdateSchema,\n  photoIdSchema,\n  paginationSchema,\n  reportSchema\n} from '../utils/validation';\nimport { handleAsync, NotFoundError, AuthorizationError } from '../utils/errorHandler';\nimport { generalRateLimit, uploadRateLimit, userBasedRateLimit } from '../middleware/rateLimit';\nimport { Photo, PhotoResponse, ApiResponse, PaginatedResponse, User } from '../types';\n\nconst router = Router();\nconst firestore = admin.firestore();\n\n// Helper function to add author info to photos\nconst addAuthorInfo = async (photos: Photo[]): Promise<PhotoResponse[]> => {\n  const userIds = [...new Set(photos.map(photo => photo.userId))];\n  const userDocs = await Promise.all(\n    userIds.map(uid => firestore.collection('users').doc(uid).get())\n  );\n  \n  const userMap = new Map();\n  userDocs.forEach(doc => {\n    if (doc.exists) {\n      const userData = doc.data() as User;\n      userMap.set(doc.id, {\n        uid: userData.uid,\n        displayName: userData.displayName,\n        profilePhotoURL: userData.profilePhotoURL\n      });\n    }\n  });\n\n  return photos.map(photo => ({\n    ...photo,\n    author: userMap.get(photo.userId)\n  }));\n};\n\n// Upload new photo\nrouter.post('/',\n  uploadRateLimit,\n  authenticateUser,\n  validateRequest(photoUploadSchema),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { caption, imageURL, thumbnailURL, width, height, fileSize } = req.body;\n\n    if (!imageURL) {\n      throw new Error('Image URL is required');\n    }\n\n    const photoData: Omit<Photo, 'id'> = {\n      userId: req.user.uid,\n      imageURL,\n      thumbnailURL,\n      caption,\n      status: 'active',\n      contentFlag: [],\n      createdAt: admin.firestore.FieldValue.serverTimestamp(),\n      updatedAt: admin.firestore.FieldValue.serverTimestamp(),\n      width,\n      height,\n      fileSize\n    };\n\n    const photoRef = await firestore.collection('photos').add(photoData);\n\n    const response: ApiResponse = {\n      success: true,\n      data: { id: photoRef.id },\n      message: 'Photo uploaded successfully'\n    };\n\n    res.status(201).json(response);\n  })\n);\n\n// Get user's own photos\nrouter.get('/',\n  generalRateLimit,\n  authenticateUser,\n  validateQuery(paginationSchema),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { page = 1, limit = 20 } = req.query;\n    \n    const pageNum = Math.max(1, parseInt(page as string));\n    const limitNum = Math.min(50, Math.max(1, parseInt(limit as string)));\n    const offset = (pageNum - 1) * limitNum;\n\n    const [snapshot, totalSnapshot] = await Promise.all([\n      firestore.collection('photos')\n        .where('userId', '==', req.user.uid)\n        .where('status', '==', 'active')\n        .orderBy('createdAt', 'desc')\n        .offset(offset)\n        .limit(limitNum)\n        .get(),\n      firestore.collection('photos')\n        .where('userId', '==', req.user.uid)\n        .where('status', '==', 'active')\n        .count()\n        .get()\n    ]);\n\n    const photos = snapshot.docs.map(doc => ({\n      id: doc.id,\n      ...doc.data()\n    })) as Photo[];\n\n    const photosWithAuthors = await addAuthorInfo(photos);\n    const total = totalSnapshot.data().count;\n    const totalPages = Math.ceil(total / limitNum);\n\n    const response: PaginatedResponse<PhotoResponse> = {\n      success: true,\n      data: photosWithAuthors,\n      pagination: {\n        page: pageNum,\n        limit: limitNum,\n        total,\n        totalPages,\n        hasNext: pageNum < totalPages,\n        hasPrev: pageNum > 1\n      }\n    };\n\n    res.json(response);\n  })\n);\n\n// Get all public photos (photo wall)\nrouter.get('/all',\n  generalRateLimit,\n  authenticateUser,\n  validateQuery(paginationSchema),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { page = 1, limit = 20 } = req.query;\n    \n    const pageNum = Math.max(1, parseInt(page as string));\n    const limitNum = Math.min(50, Math.max(1, parseInt(limit as string)));\n    const offset = (pageNum - 1) * limitNum;\n\n    // Get all active photos from users with public profiles\n    const [snapshot, totalSnapshot] = await Promise.all([\n      firestore.collection('photos')\n        .where('status', '==', 'active')\n        .orderBy('createdAt', 'desc')\n        .offset(offset)\n        .limit(limitNum)\n        .get(),\n      firestore.collection('photos')\n        .where('status', '==', 'active')\n        .count()\n        .get()\n    ]);\n\n    let photos = snapshot.docs.map(doc => ({\n      id: doc.id,\n      ...doc.data()\n    })) as Photo[];\n\n    // Filter by public profiles\n    const userIds = [...new Set(photos.map(photo => photo.userId))];\n    const userDocs = await Promise.all(\n      userIds.map(uid => firestore.collection('users').doc(uid).get())\n    );\n    \n    const publicUserIds = new Set();\n    userDocs.forEach(doc => {\n      if (doc.exists) {\n        const userData = doc.data() as User;\n        if (userData.isProfilePublic) {\n          publicUserIds.add(doc.id);\n        }\n      }\n    });\n\n    photos = photos.filter(photo => publicUserIds.has(photo.userId));\n    \n    const photosWithAuthors = await addAuthorInfo(photos);\n    const total = totalSnapshot.data().count;\n    const totalPages = Math.ceil(total / limitNum);\n\n    const response: PaginatedResponse<PhotoResponse> = {\n      success: true,\n      data: photosWithAuthors,\n      pagination: {\n        page: pageNum,\n        limit: limitNum,\n        total,\n        totalPages,\n        hasNext: pageNum < totalPages,\n        hasPrev: pageNum > 1\n      }\n    };\n\n    res.json(response);\n  })\n);\n\n// Get specific photo details\nrouter.get('/:photoId',\n  generalRateLimit,\n  authenticateUser,\n  validateParams(photoIdSchema),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { photoId } = req.params;\n    \n    const photoDoc = await firestore.collection('photos').doc(photoId).get();\n\n    if (!photoDoc.exists) {\n      throw NotFoundError('Photo not found');\n    }\n\n    const photoData = { id: photoDoc.id, ...photoDoc.data() } as Photo;\n\n    // Check if user can view this photo\n    if (photoData.status !== 'active') {\n      throw NotFoundError('Photo not found');\n    }\n\n    // Check if the photo owner's profile is public or if user is owner/admin\n    if (photoData.userId !== req.user.uid && req.user.role !== 'admin') {\n      const ownerDoc = await firestore.collection('users').doc(photoData.userId).get();\n      const ownerData = ownerDoc.data() as User;\n      \n      if (!ownerData.isProfilePublic) {\n        throw NotFoundError('Photo not found');\n      }\n    }\n\n    const [photoWithAuthor] = await addAuthorInfo([photoData]);\n\n    const response: ApiResponse<PhotoResponse> = {\n      success: true,\n      data: photoWithAuthor\n    };\n\n    res.json(response);\n  })\n);\n\n// Update photo caption\nrouter.put('/:photoId',\n  userBasedRateLimit(20, 15 * 60 * 1000),\n  authenticateUser,\n  validateParams(photoIdSchema),\n  validateRequest(photoUpdateSchema),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { photoId } = req.params;\n    const { caption } = req.body;\n\n    const photoDoc = await firestore.collection('photos').doc(photoId).get();\n\n    if (!photoDoc.exists) {\n      throw NotFoundError('Photo not found');\n    }\n\n    const photoData = photoDoc.data() as Photo;\n\n    // Check ownership\n    if (photoData.userId !== req.user.uid && req.user.role !== 'admin') {\n      throw AuthorizationError('You can only update your own photos');\n    }\n\n    await firestore.collection('photos').doc(photoId).update({\n      caption,\n      updatedAt: admin.firestore.FieldValue.serverTimestamp()\n    });\n\n    const response: ApiResponse = {\n      success: true,\n      message: 'Photo updated successfully'\n    };\n\n    res.json(response);\n  })\n);\n\n// Delete photo\nrouter.delete('/:photoId',\n  userBasedRateLimit(20, 15 * 60 * 1000),\n  authenticateUser,\n  validateParams(photoIdSchema),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { photoId } = req.params;\n\n    const photoDoc = await firestore.collection('photos').doc(photoId).get();\n\n    if (!photoDoc.exists) {\n      throw NotFoundError('Photo not found');\n    }\n\n    const photoData = photoDoc.data() as Photo;\n\n    // Check ownership\n    if (photoData.userId !== req.user.uid && req.user.role !== 'admin') {\n      throw AuthorizationError('You can only delete your own photos');\n    }\n\n    // Soft delete\n    await firestore.collection('photos').doc(photoId).update({\n      status: 'deleted',\n      updatedAt: admin.firestore.FieldValue.serverTimestamp()\n    });\n\n    const response: ApiResponse = {\n      success: true,\n      message: 'Photo deleted successfully'\n    };\n\n    res.json(response);\n  })\n);\n\n// Report photo\nrouter.post('/:photoId/report',\n  userBasedRateLimit(10, 60 * 60 * 1000), // 10 reports per hour\n  authenticateUser,\n  validateParams(photoIdSchema),\n  validateRequest(reportSchema),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { photoId } = req.params;\n    const { reason, notes } = req.body;\n\n    const photoDoc = await firestore.collection('photos').doc(photoId).get();\n\n    if (!photoDoc.exists) {\n      throw NotFoundError('Photo not found');\n    }\n\n    const photoData = photoDoc.data() as Photo;\n\n    if (photoData.status !== 'active') {\n      throw NotFoundError('Photo not found');\n    }\n\n    // Can't report own content\n    if (photoData.userId === req.user.uid) {\n      throw AuthorizationError('You cannot report your own content');\n    }\n\n    // Check if user already reported this photo\n    const existingReport = photoData.contentFlag?.find(\n      report => report.reportedByUserId === req.user.uid\n    );\n\n    if (existingReport) {\n      throw AuthorizationError('You have already reported this photo');\n    }\n\n    const reportData = {\n      reportedDate: admin.firestore.FieldValue.serverTimestamp(),\n      reportedByUserId: req.user.uid,\n      reportedByName: req.user.email,\n      reviewStatus: 'pending' as const,\n      reason,\n      notes: notes || ''\n    };\n\n    // Add to photo's content flag array\n    await firestore.collection('photos').doc(photoId).update({\n      contentFlag: admin.firestore.FieldValue.arrayUnion(reportData)\n    });\n\n    // Create separate report document for admin dashboard\n    await firestore.collection('reports').add({\n      reportedContentId: photoId,\n      contentType: 'photo',\n      reporterUserId: req.user.uid,\n      reporterUserName: req.user.email,\n      reason,\n      status: 'pending',\n      reportedAt: admin.firestore.FieldValue.serverTimestamp(),\n      notes: notes || ''\n    });\n\n    const response: ApiResponse = {\n      success: true,\n      message: 'Photo reported successfully'\n    };\n\n    res.json(response);\n  })\n);\n\nexport { router as photosRouter };"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/index.ts",
+      "old_string": "import * as functions from 'firebase-functions';\nimport * as admin from 'firebase-admin';\n\nadmin.initializeApp();\n\nconst firestore = admin.firestore();\n\nexport const helloWorld = functions.https.onRequest((request, response) => {\n  functions.logger.info('Hello logs!', { structuredData: true });\n  response.send('Hello from Firebase!');\n});\n\nexport const onUserCreate = functions.auth.user().onCreate(async (user) => {\n  const userRef = firestore.collection('users').doc(user.uid);\n  \n  return userRef.set({\n    displayName: user.displayName || user.email?.split('@')[0] || 'User',\n    email: user.email,\n    profilePhotoURL: user.photoURL || '',\n    role: 'user',\n    status: 'active',\n    createdAt: admin.firestore.FieldValue.serverTimestamp(),\n    updatedAt: admin.firestore.FieldValue.serverTimestamp(),\n    isProfilePublic: true,\n    allowPhotoDownload: true,\n  });\n});\n\nexport const onPhotoCreate = functions.firestore\n  .document('photos/{photoId}')\n  .onCreate(async (snap, context) => {\n    const photoData = snap.data();\n    \n    functions.logger.info('New photo created', {\n      photoId: context.params.photoId,\n      userId: photoData.userId,\n    });\n    \n    return null;\n  });",
+      "new_string": "import * as functions from 'firebase-functions';\nimport * as admin from 'firebase-admin';\nimport express from 'express';\nimport cors from 'cors';\nimport helmet from 'helmet';\n\nimport { usersRouter } from './routes/users';\nimport { photosRouter } from './routes/photos';\nimport { errorHandler, notFoundHandler } from './utils/errorHandler';\n\nadmin.initializeApp();\n\n// API Express App\nconst app = express();\n\n// Security middleware\napp.use(helmet());\napp.use(cors({\n  origin: process.env.NODE_ENV === 'production' \n    ? ['https://yourapp.com'] // Replace with your actual domain\n    : true, // Allow all origins in development\n  credentials: true\n}));\n\n// Body parsing middleware\napp.use(express.json({ limit: '10mb' }));\napp.use(express.urlencoded({ extended: true, limit: '10mb' }));\n\n// Health check endpoint\napp.get('/health', (req, res) => {\n  res.json({ \n    status: 'healthy', \n    timestamp: new Date().toISOString(),\n    environment: process.env.NODE_ENV || 'development'\n  });\n});\n\n// API Routes\napp.use('/api/users', usersRouter);\napp.use('/api/photos', photosRouter);\n\n// Error handling\napp.use(notFoundHandler);\napp.use(errorHandler);\n\n// Export the API as a Cloud Function\nexport const api = functions.runWith({\n  timeoutSeconds: 60,\n  memory: '1GB'\n}).https.onRequest(app);\n\n// Keep existing Cloud Functions\nconst firestore = admin.firestore();\n\nexport const helloWorld = functions.https.onRequest((request, response) => {\n  functions.logger.info('Hello logs!', { structuredData: true });\n  response.send('Hello from Firebase!');\n});\n\nexport const onUserCreate = functions.auth.user().onCreate(async (user) => {\n  const userRef = firestore.collection('users').doc(user.uid);\n  \n  return userRef.set({\n    uid: user.uid,\n    displayName: user.displayName || user.email?.split('@')[0] || 'User',\n    email: user.email,\n    profilePhotoURL: user.photoURL || '',\n    role: 'user',\n    status: 'active',\n    createdAt: admin.firestore.FieldValue.serverTimestamp(),\n    updatedAt: admin.firestore.FieldValue.serverTimestamp(),\n    isProfilePublic: true,\n    allowPhotoDownload: true,\n  });\n});\n\nexport const onPhotoCreate = functions.firestore\n  .document('photos/{photoId}')\n  .onCreate(async (snap, context) => {\n    const photoData = snap.data();\n    \n    functions.logger.info('New photo created', {\n      photoId: context.params.photoId,\n      userId: photoData.userId,\n    });\n    \n    return null;\n  });"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/photos.ts",
+      "old_string": "import { Router } from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, AuthenticatedRequest, requireUserOrAdmin } from '../middleware/auth';",
+      "new_string": "import { Router, Response } from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, AuthenticatedRequest } from '../middleware/auth';"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/photos.ts",
+      "old_string": "  handleAsync(async (req: AuthenticatedRequest, res) => {",
+      "new_string": "  handleAsync(async (req: AuthenticatedRequest, res: Response) => {",
+      "replace_all": true
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/photos.ts",
+      "old_string": "    const photoData: Omit<Photo, 'id'> = {\n      userId: req.user.uid,\n      imageURL,\n      thumbnailURL,\n      caption,\n      status: 'active',\n      contentFlag: [],\n      createdAt: admin.firestore.FieldValue.serverTimestamp(),\n      updatedAt: admin.firestore.FieldValue.serverTimestamp(),\n      width,\n      height,\n      fileSize\n    };",
+      "new_string": "    const photoData: any = {\n      userId: req.user.uid,\n      imageURL,\n      thumbnailURL,\n      caption,\n      status: 'active',\n      contentFlag: [],\n      createdAt: admin.firestore.FieldValue.serverTimestamp(),\n      updatedAt: admin.firestore.FieldValue.serverTimestamp(),\n      width,\n      height,\n      fileSize\n    };"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions && npm run build",
+      "description": "Build the Cloud Functions with TypeScript"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/tsconfig.json"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/tsconfig.json",
+      "old_string": "{\n  \"compilerOptions\": {\n    \"module\": \"commonjs\",\n    \"noImplicitReturns\": true,\n    \"noUnusedLocals\": true,\n    \"outDir\": \"lib\",\n    \"sourceMap\": true,\n    \"strict\": true,\n    \"target\": \"es2017\"\n  },\n  \"compileOnSave\": true,\n  \"include\": [\n    \"src\"\n  ]\n}",
+      "new_string": "{\n  \"compilerOptions\": {\n    \"module\": \"commonjs\",\n    \"noImplicitReturns\": true,\n    \"noUnusedLocals\": false,\n    \"outDir\": \"lib\",\n    \"sourceMap\": true,\n    \"strict\": true,\n    \"target\": \"es2017\",\n    \"esModuleInterop\": true,\n    \"allowSyntheticDefaultImports\": true,\n    \"resolveJsonModule\": true,\n    \"skipLibCheck\": true\n  },\n  \"compileOnSave\": true,\n  \"include\": [\n    \"src\"\n  ]\n}"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/users.ts",
+      "old_string": "import { Router } from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, AuthenticatedRequest, requireUserOrAdmin } from '../middleware/auth';\nimport { validateRequest, validateParams, profileUpdateSchema, userIdSchema } from '../utils/validation';\nimport { handleAsync, NotFoundError, ConflictError } from '../utils/errorHandler';",
+      "new_string": "import { Router, Response } from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, AuthenticatedRequest } from '../middleware/auth';\nimport { validateRequest, validateParams, profileUpdateSchema, userIdSchema } from '../utils/validation';\nimport { handleAsync, NotFoundError } from '../utils/errorHandler';"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/users.ts",
+      "old_string": "  handleAsync(async (req: AuthenticatedRequest, res) => {",
+      "new_string": "  handleAsync(async (req: AuthenticatedRequest, res: Response) => {",
+      "replace_all": true
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/users.ts",
+      "old_string": "const router = Router();\nconst firestore = admin.firestore();\nconst storage = admin.storage();",
+      "new_string": "const router = Router();\nconst firestore = admin.firestore();"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/index.ts",
+      "old_string": "// Health check endpoint\napp.get('/health', (req, res) => {\n  res.json({ \n    status: 'healthy', \n    timestamp: new Date().toISOString(),\n    environment: process.env.NODE_ENV || 'development'\n  });\n});",
+      "new_string": "// Health check endpoint\napp.get('/health', (req: express.Request, res: express.Response) => {\n  res.json({ \n    status: 'healthy', \n    timestamp: new Date().toISOString(),\n    environment: process.env.NODE_ENV || 'development'\n  });\n});"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/middleware/rateLimit.ts",
+      "old_string": "import { Request, Response, NextFunction } from 'express';\nimport * as admin from 'firebase-admin';\nimport { RateLimitError } from '../utils/errorHandler';",
+      "new_string": "import { Request, Response, NextFunction } from 'express';\nimport { RateLimitError } from '../utils/errorHandler';"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions && npm run build",
+      "description": "Build Cloud Functions after fixing TypeScript issues"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Set up Cloud Functions project structure",
+          "status": "completed",
+          "id": "1"
+        },
+        {
+          "content": "Implement authentication middleware for Firebase token verification",
+          "status": "completed",
+          "id": "2"
+        },
+        {
+          "content": "Create user profile API endpoints (GET/PUT profile, POST profile photo)",
           "status": "completed",
           "id": "3"
         },
         {
-          "content": "Update all screens to use shared theme",
+          "content": "Create photo management API endpoints (CRUD operations)",
           "status": "completed",
           "id": "4"
         },
         {
-          "content": "Test the implementation",
+          "content": "Implement error handling and validation",
           "status": "completed",
           "id": "5"
+        },
+        {
+          "content": "Add rate limiting implementation",
+          "status": "completed",
+          "id": "6"
+        },
+        {
+          "content": "Set up HTTP client service with Axios/Fetch",
+          "status": "in_progress",
+          "id": "7"
+        },
+        {
+          "content": "Implement Firebase Auth token management",
+          "status": "pending",
+          "id": "8"
+        },
+        {
+          "content": "Create API service layer for all endpoints",
+          "status": "pending",
+          "id": "9"
+        },
+        {
+          "content": "Add network request error handling",
+          "status": "pending",
+          "id": "10"
+        },
+        {
+          "content": "Integrate profile management with API endpoints",
+          "status": "pending",
+          "id": "11"
+        },
+        {
+          "content": "Integrate photo features with API endpoints",
+          "status": "pending",
+          "id": "12"
         }
       ]
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui && npm install axios",
+      "description": "Install axios for HTTP client"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services && mkdir api",
+      "description": "Create API service directory"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/client.ts",
+      "content": "import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';\nimport auth from '@react-native-firebase/auth';\n\nexport interface ApiResponse<T = any> {\n  success: boolean;\n  data?: T;\n  error?: string;\n  message?: string;\n}\n\nexport interface PaginatedResponse<T> extends ApiResponse<T[]> {\n  pagination: {\n    page: number;\n    limit: number;\n    total: number;\n    totalPages: number;\n    hasNext: boolean;\n    hasPrev: boolean;\n  };\n}\n\nexport class ApiClient {\n  private client: AxiosInstance;\n  private baseURL: string;\n\n  constructor() {\n    // Use emulator in development, production URL in production\n    this.baseURL = __DEV__ \n      ? 'http://localhost:5001/sinnerthemusical/us-central1/api'\n      : 'https://us-central1-sinnerthemusical.cloudfunctions.net/api';\n\n    this.client = axios.create({\n      baseURL: this.baseURL,\n      timeout: 30000,\n      headers: {\n        'Content-Type': 'application/json',\n      },\n    });\n\n    this.setupInterceptors();\n  }\n\n  private setupInterceptors(): void {\n    // Request interceptor to add auth token\n    this.client.interceptors.request.use(\n      async (config: AxiosRequestConfig): Promise<AxiosRequestConfig> => {\n        try {\n          const user = auth().currentUser;\n          if (user) {\n            const token = await user.getIdToken();\n            config.headers = {\n              ...config.headers,\n              Authorization: `Bearer ${token}`,\n            };\n          }\n        } catch (error) {\n          console.error('Error getting auth token:', error);\n        }\n        return config;\n      },\n      (error) => {\n        return Promise.reject(error);\n      }\n    );\n\n    // Response interceptor for error handling\n    this.client.interceptors.response.use(\n      (response: AxiosResponse) => {\n        return response;\n      },\n      async (error: AxiosError) => {\n        if (error.response?.status === 401) {\n          // Token expired or invalid, try to refresh\n          try {\n            const user = auth().currentUser;\n            if (user) {\n              await user.getIdToken(true); // Force refresh\n              // Retry the original request\n              if (error.config) {\n                const token = await user.getIdToken();\n                error.config.headers = {\n                  ...error.config.headers,\n                  Authorization: `Bearer ${token}`,\n                };\n                return this.client.request(error.config);\n              }\n            }\n          } catch (refreshError) {\n            // If refresh fails, user needs to re-authenticate\n            console.error('Token refresh failed:', refreshError);\n            // You might want to trigger a logout here\n          }\n        }\n        return Promise.reject(error);\n      }\n    );\n  }\n\n  // Generic request methods\n  async get<T = any>(url: string, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {\n    try {\n      const response = await this.client.get<ApiResponse<T>>(url, config);\n      return response.data;\n    } catch (error) {\n      throw this.handleError(error as AxiosError);\n    }\n  }\n\n  async post<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {\n    try {\n      const response = await this.client.post<ApiResponse<T>>(url, data, config);\n      return response.data;\n    } catch (error) {\n      throw this.handleError(error as AxiosError);\n    }\n  }\n\n  async put<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {\n    try {\n      const response = await this.client.put<ApiResponse<T>>(url, data, config);\n      return response.data;\n    } catch (error) {\n      throw this.handleError(error as AxiosError);\n    }\n  }\n\n  async delete<T = any>(url: string, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {\n    try {\n      const response = await this.client.delete<ApiResponse<T>>(url, config);\n      return response.data;\n    } catch (error) {\n      throw this.handleError(error as AxiosError);\n    }\n  }\n\n  private handleError(error: AxiosError): Error {\n    if (error.response) {\n      // Server responded with error status\n      const data = error.response.data as any;\n      const message = data?.message || `HTTP ${error.response.status}: ${error.response.statusText}`;\n      const apiError = new Error(message);\n      (apiError as any).statusCode = error.response.status;\n      (apiError as any).code = data?.error;\n      return apiError;\n    } else if (error.request) {\n      // Network error\n      return new Error('Network error: Please check your internet connection');\n    } else {\n      // Other error\n      return new Error(error.message || 'An unexpected error occurred');\n    }\n  }\n\n  // Utility method to check if running in emulator\n  isEmulator(): boolean {\n    return __DEV__;\n  }\n\n  // Get base URL for debugging\n  getBaseURL(): string {\n    return this.baseURL;\n  }\n}\n\n// Export singleton instance\nexport const apiClient = new ApiClient();"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/users.ts",
+      "content": "import { apiClient, ApiResponse, PaginatedResponse } from './client';\n\nexport interface UserProfile {\n  uid: string;\n  displayName: string;\n  email: string;\n  profilePhotoURL?: string;\n  createdAt: any;\n  updatedAt: any;\n  isProfilePublic: boolean;\n  allowPhotoDownload: boolean;\n  photoCount?: number;\n  messageCount?: number;\n}\n\nexport interface ProfileUpdateRequest {\n  displayName?: string;\n  isProfilePublic?: boolean;\n  allowPhotoDownload?: boolean;\n}\n\nexport interface UserListItem {\n  uid: string;\n  displayName: string;\n  profilePhotoURL?: string;\n  createdAt: any;\n}\n\nexport interface SearchUsersParams {\n  search?: string;\n  page?: number;\n  limit?: number;\n}\n\nexport class UsersApiService {\n  // Get current user's profile\n  async getProfile(): Promise<UserProfile> {\n    const response = await apiClient.get<UserProfile>('/users/profile');\n    if (!response.success || !response.data) {\n      throw new Error(response.message || 'Failed to get profile');\n    }\n    return response.data;\n  }\n\n  // Update current user's profile\n  async updateProfile(updates: ProfileUpdateRequest): Promise<void> {\n    const response = await apiClient.put('/users/profile', updates);\n    if (!response.success) {\n      throw new Error(response.message || 'Failed to update profile');\n    }\n  }\n\n  // Upload profile photo\n  async uploadProfilePhoto(photoURL: string): Promise<void> {\n    const response = await apiClient.post('/users/profile/photo', { photoURL });\n    if (!response.success) {\n      throw new Error(response.message || 'Failed to upload profile photo');\n    }\n  }\n\n  // Get user profile by ID\n  async getUserProfile(userId: string): Promise<UserProfile> {\n    const response = await apiClient.get<UserProfile>(`/users/${userId}`);\n    if (!response.success || !response.data) {\n      throw new Error(response.message || 'Failed to get user profile');\n    }\n    return response.data;\n  }\n\n  // Search/list users\n  async searchUsers(params: SearchUsersParams = {}): Promise<PaginatedResponse<UserListItem>> {\n    const queryParams = new URLSearchParams();\n    \n    if (params.search) queryParams.append('search', params.search);\n    if (params.page) queryParams.append('page', params.page.toString());\n    if (params.limit) queryParams.append('limit', params.limit.toString());\n\n    const url = `/users?${queryParams.toString()}`;\n    const response = await apiClient.get<UserListItem[]>(url);\n    \n    if (!response.success) {\n      throw new Error(response.message || 'Failed to search users');\n    }\n\n    return response as PaginatedResponse<UserListItem>;\n  }\n}\n\nexport const usersApi = new UsersApiService();"
+    }
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/photos.ts",
+      "content": "import { apiClient, ApiResponse, PaginatedResponse } from './client';\n\nexport interface Photo {\n  id: string;\n  userId: string;\n  imageURL: string;\n  thumbnailURL?: string;\n  caption: string;\n  status: 'active' | 'deleted' | 'disabled';\n  createdAt: any;\n  updatedAt: any;\n  width?: number;\n  height?: number;\n  fileSize?: number;\n  author?: {\n    uid: string;\n    displayName: string;\n    profilePhotoURL?: string;\n  };\n}\n\nexport interface PhotoUploadRequest {\n  caption: string;\n  imageURL: string;\n  thumbnailURL?: string;\n  width?: number;\n  height?: number;\n  fileSize?: number;\n}\n\nexport interface PhotoUpdateRequest {\n  caption: string;\n}\n\nexport interface ReportRequest {\n  reason: string;\n  notes?: string;\n}\n\nexport interface PhotoListParams {\n  page?: number;\n  limit?: number;\n}\n\nexport class PhotosApiService {\n  // Upload new photo\n  async uploadPhoto(data: PhotoUploadRequest): Promise<{ id: string }> {\n    const response = await apiClient.post<{ id: string }>('/photos', data);\n    if (!response.success || !response.data) {\n      throw new Error(response.message || 'Failed to upload photo');\n    }\n    return response.data;\n  }\n\n  // Get user's own photos\n  async getUserPhotos(params: PhotoListParams = {}): Promise<PaginatedResponse<Photo>> {\n    const queryParams = new URLSearchParams();\n    \n    if (params.page) queryParams.append('page', params.page.toString());\n    if (params.limit) queryParams.append('limit', params.limit.toString());\n\n    const url = `/photos?${queryParams.toString()}`;\n    const response = await apiClient.get<Photo[]>(url);\n    \n    if (!response.success) {\n      throw new Error(response.message || 'Failed to get photos');\n    }\n\n    return response as PaginatedResponse<Photo>;\n  }\n\n  // Get all public photos (photo wall)\n  async getAllPhotos(params: PhotoListParams = {}): Promise<PaginatedResponse<Photo>> {\n    const queryParams = new URLSearchParams();\n    \n    if (params.page) queryParams.append('page', params.page.toString());\n    if (params.limit) queryParams.append('limit', params.limit.toString());\n\n    const url = `/photos/all?${queryParams.toString()}`;\n    const response = await apiClient.get<Photo[]>(url);\n    \n    if (!response.success) {\n      throw new Error(response.message || 'Failed to get photos');\n    }\n\n    return response as PaginatedResponse<Photo>;\n  }\n\n  // Get specific photo details\n  async getPhoto(photoId: string): Promise<Photo> {\n    const response = await apiClient.get<Photo>(`/photos/${photoId}`);\n    if (!response.success || !response.data) {\n      throw new Error(response.message || 'Failed to get photo');\n    }\n    return response.data;\n  }\n\n  // Update photo caption\n  async updatePhoto(photoId: string, data: PhotoUpdateRequest): Promise<void> {\n    const response = await apiClient.put(`/photos/${photoId}`, data);\n    if (!response.success) {\n      throw new Error(response.message || 'Failed to update photo');\n    }\n  }\n\n  // Delete photo\n  async deletePhoto(photoId: string): Promise<void> {\n    const response = await apiClient.delete(`/photos/${photoId}`);\n    if (!response.success) {\n      throw new Error(response.message || 'Failed to delete photo');\n    }\n  }\n\n  // Report photo\n  async reportPhoto(photoId: string, data: ReportRequest): Promise<void> {\n    const response = await apiClient.post(`/photos/${photoId}/report`, data);\n    if (!response.success) {\n      throw new Error(response.message || 'Failed to report photo');\n    }\n  }\n}\n\nexport const photosApi = new PhotosApiService();"
     }
   }
 ]

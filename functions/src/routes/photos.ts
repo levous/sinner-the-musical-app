@@ -1,4 +1,5 @@
 import { Router, Response } from 'express';
+console.log('Loading photos.ts');
 import * as admin from 'firebase-admin';
 import { authenticateUser, AuthenticatedRequest } from '../middleware/auth';
 import { 

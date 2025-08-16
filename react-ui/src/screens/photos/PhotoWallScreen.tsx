@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,9 +7,11 @@ import {
   FlatList,
   Image,
   Dimensions,
+  ActivityIndicator,
 } from 'react-native';
 import { useAuth } from '../../store/AuthContext';
-import { usePhoto } from '../../store/PhotoContext';
+import { getUserPhotos } from '../../services/api';
+import { Photo } from '../../types';
 
 const { width: screenWidth } = Dimensions.get('window');
 const photoSize = (screenWidth - 60) / 2; // 2 columns with padding
@@ -20,13 +22,26 @@ interface PhotoWallScreenProps {
 
 const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
   const { user } = useAuth();
-  const { userPhotos, loadUserPhotos } = usePhoto();
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const fetchPhotos = async () => {
+      try {
+        const response = await getUserPhotos();
+        setPhotos(response.data);
+      } catch (err) {
+        setError('Failed to fetch photos');
+      } finally {
+        setLoading(false);
+      }
+    };
+
     if (user?.uid) {
-      loadUserPhotos(user.uid);
+      fetchPhotos();
     }
-  }, [user?.uid, loadUserPhotos]);
+  }, [user?.uid]);
 
   const handleAddPhoto = () => {
     navigation?.navigate?.('PhotoUpload');
@@ -36,10 +51,10 @@ const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
     navigation?.navigate?.('PhotoDetail', { photoId, photo });
   };
 
-  const renderPhoto = ({ item }: { item: any }) => (
+  const renderPhoto = ({ item }: { item: Photo }) => (
     <TouchableOpacity
       style={styles.photoItem}
-      onPress={() => handlePhotoPress(item.id, item)}
+      onPress={() => handlePhotoPress(item.photoId, item)}
     >
       <Image source={{ uri: item.thumbnailURL }} style={styles.photoImage} />
       {item.caption && (
@@ -50,6 +65,22 @@ const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
     </TouchableOpacity>
   );
 
+  if (loading) {
+    return (
+      <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+        <ActivityIndicator size="large" color="#007BFF" />
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+        <Text style={{ color: 'red' }}>{error}</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -59,7 +90,7 @@ const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
         </TouchableOpacity>
       </View>
       
-      {userPhotos.length === 0 ? (
+      {photos.length === 0 ? (
         <View style={styles.emptyContainer}>
           <Text style={styles.emptyText}>No photos yet</Text>
           <Text style={styles.emptySubtext}>
@@ -68,9 +99,9 @@ const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
         </View>
       ) : (
         <FlatList
-          data={userPhotos}
+          data={photos}
           renderItem={renderPhoto}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => item.photoId}
           numColumns={2}
           contentContainerStyle={styles.photoGrid}
           columnWrapperStyle={styles.photoRow}

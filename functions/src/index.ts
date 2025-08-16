@@ -3,11 +3,12 @@ import * as admin from 'firebase-admin';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-
-import { usersRouter } from './routes/users';
 import { photosRouter } from './routes/photos';
+import { usersRouter } from './routes/users';
+import { testRouter } from './routes/test';
 import { errorHandler, notFoundHandler } from './utils/errorHandler';
 
+console.log('Initializing Firebase Functions...');
 console.log('Initializing Firebase Functions...');
 admin.initializeApp();
 console.log('Firebase Admin initialized.');
@@ -38,8 +39,10 @@ app.get('/health', (req: express.Request, res: express.Response) => {
 });
 
 // API Routes
-app.use('/api/users', usersRouter);
-app.use('/api/photos', photosRouter);
+
+app.use('/test', testRouter);
+app.use('/photos', photosRouter);
+app.use('/users', usersRouter);
 
 // Error handling
 app.use(notFoundHandler);

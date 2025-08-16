@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -9,14 +9,34 @@ import {
 } from 'react-native';
 import { useAuth } from '../../store/AuthContext';
 import { useTheme } from '../../theme/ThemeProvider';
+import { getUserProfile } from '../../services/api';
+import { User } from '../../types';
 
 interface ProfileScreenProps {
   navigation?: any; // Will be properly typed when stack navigation is implemented
 }
 
 const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
-  const { user, signOut, loading } = useAuth();
+  const { user, signOut } = useAuth();
   const theme = useTheme();
+  const [profile, setProfile] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await getUserProfile();
+        setProfile(response.data);
+      } catch (err) {
+        setError('Failed to fetch profile');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, []);
 
   const handleSignOut = async () => {
     Alert.alert(
@@ -47,6 +67,14 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
     );
   }
 
+  if (error) {
+    return (
+      <View style={[theme.components.container, { justifyContent: 'center', alignItems: 'center' }]}>
+        <Text style={{ color: theme.colors.danger }}>{error}</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={theme.components.container}>
       <View style={theme.components.header}>
@@ -58,7 +86,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
             paddingVertical: 8,
             borderRadius: theme.borderRadius.xl,
           }}
-          onPress={() => navigation?.navigate?.('ProfileEdit')}
+          onPress={() => navigation?.navigate?.('ProfileEdit', { profile })}
         >
           <Text style={[theme.typography.bodyMedium, { color: theme.colors.white, fontWeight: '600' }]}>Edit</Text>
         </TouchableOpacity>
@@ -67,9 +95,9 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
       <View style={theme.components.content}>
         {/* Profile Photo */}
         <View style={{ alignItems: 'center', marginBottom: theme.spacing.xxl }}>
-          {user?.profilePhotoURL ? (
+          {profile?.profilePhotoURL ? (
             <Image 
-              source={{ uri: user.profilePhotoURL }} 
+              source={{ uri: profile.profilePhotoURL }} 
               style={{
                 width: 100,
                 height: 100,
@@ -96,22 +124,22 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
         
         <View style={theme.components.card}>
           <Text style={theme.components.label}>Display Name</Text>
-          <Text style={theme.components.value}>{user?.displayName || 'Not set'}</Text>
+          <Text style={theme.components.value}>{profile?.displayName || 'Not set'}</Text>
         </View>
 
         <View style={theme.components.card}>
           <Text style={theme.components.label}>Email</Text>
-          <Text style={theme.components.value}>{user?.email}</Text>
+          <Text style={theme.components.value}>{profile?.email}</Text>
         </View>
 
         <View style={theme.components.card}>
           <Text style={theme.components.label}>Role</Text>
-          <Text style={theme.components.value}>{user?.role || 'user'}</Text>
+          <Text style={theme.components.value}>{profile?.role || 'user'}</Text>
         </View>
 
         <View style={theme.components.card}>
           <Text style={theme.components.label}>Status</Text>
-          <Text style={theme.components.value}>{user?.status || 'active'}</Text>
+          <Text style={theme.components.value}>{profile?.status || 'active'}</Text>
         </View>
 
         <TouchableOpacity 
