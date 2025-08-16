@@ -45,9 +45,6 @@ const addAuthorInfo = async (photos: Photo[]): Promise<PhotoResponse[]> => {
   }));
 };
 
-router.get('/test', (req, res) => {
-  res.json({ message: 'Photos route is working!' });
-});
 // Upload new photo
 router.post('/',
   uploadRateLimit,

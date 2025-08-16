@@ -1,4 +1,5 @@
 import { auth_instance, firestore_instance } from './config';
+import { collection, query, where, getDocs } from '@react-native-firebase/firestore';
 import { User } from '../../types';
 
 export const signInWithEmail = async (email: string, password: string) => {
@@ -67,6 +68,7 @@ export const getCurrentUser = () => {
 
 export const getUserProfile = async (uid: string): Promise<User | null> => {
   try {
+
     const userDoc = await firestore_instance.collection('users').doc(uid).get();
     if (userDoc.exists) {
       const data = userDoc.data();

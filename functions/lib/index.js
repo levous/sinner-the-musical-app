@@ -46,11 +46,8 @@ const photos_1 = require("./routes/photos");
 const users_1 = require("./routes/users");
 const test_1 = require("./routes/test");
 const errorHandler_1 = require("./utils/errorHandler");
-console.log('Initializing Firebase Functions...');
-console.log('Initializing Firebase Functions...');
 admin.initializeApp();
-console.log('Firebase Admin initialized.');
-// API Express App
+// API Express App (routed to "/api")
 const app = (0, express_1.default)();
 // Security middleware
 app.use((0, helmet_1.default)());
@@ -71,7 +68,7 @@ app.get('/health', (req, res) => {
         environment: process.env.NODE_ENV || 'development'
     });
 });
-// API Routes
+// API Routes (route from base "/api")
 app.use('/test', test_1.testRouter);
 app.use('/photos', photos_1.photosRouter);
 app.use('/users', users_1.usersRouter);

@@ -8,12 +8,10 @@ import { usersRouter } from './routes/users';
 import { testRouter } from './routes/test';
 import { errorHandler, notFoundHandler } from './utils/errorHandler';
 
-console.log('Initializing Firebase Functions...');
-console.log('Initializing Firebase Functions...');
-admin.initializeApp();
-console.log('Firebase Admin initialized.');
 
-// API Express App
+admin.initializeApp();
+
+// API Express App (routed to "/api")
 const app = express();
 
 // Security middleware
@@ -38,8 +36,7 @@ app.get('/health', (req: express.Request, res: express.Response) => {
   });
 });
 
-// API Routes
-
+// API Routes (route from base "/api")
 app.use('/test', testRouter);
 app.use('/photos', photosRouter);
 app.use('/users', usersRouter);

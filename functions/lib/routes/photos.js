@@ -62,9 +62,6 @@ const addAuthorInfo = async (photos) => {
     });
     return photos.map(photo => (Object.assign(Object.assign({}, photo), { author: userMap.get(photo.userId) })));
 };
-router.get('/test', (req, res) => {
-    res.json({ message: 'Photos route is working!' });
-});
 // Upload new photo
 router.post('/', rateLimit_1.uploadRateLimit, auth_1.authenticateUser, (0, validation_1.validateRequest)(validation_1.photoUploadSchema), (0, errorHandler_1.handleAsync)(async (req, res) => {
     const firestore = admin.firestore();

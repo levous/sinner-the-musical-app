@@ -1,6 +1,6 @@
 import firebase from '@react-native-firebase/app';
 import getAuth, { FirebaseAuthTypes } from '@react-native-firebase/auth';
-import firestore, { FirebaseFirestoreTypes } from '@react-native-firebase/firestore';
+import { FirebaseFirestoreTypes, getFirestore } from '@react-native-firebase/firestore';
 import storage from '@react-native-firebase/storage';
 
 // Emulator configuration
@@ -17,7 +17,7 @@ if (USE_EMULATOR) {
     getAuth().useEmulator(`http://${EMULATOR_HOST}:9099`);
     
     // Firestore emulator  
-    firestore().useEmulator(EMULATOR_HOST, 8080);
+    getFirestore().useEmulator(EMULATOR_HOST, 8080);
     
     // Storage emulator
     storage().useEmulator(EMULATOR_HOST, 9199);
@@ -28,9 +28,8 @@ if (USE_EMULATOR) {
     console.log(`📦 Storage: ${EMULATOR_HOST}:9199`);
   }
 }
-
+  
 // Lazy initialization functions
-export const getFirestore = () => firestore();
 export const getStorage = () => storage();
 
 // Legacy exports with lazy initialization
@@ -50,7 +49,7 @@ export const auth_instance = new Proxy({} as any, {
 export const firestore_instance = new Proxy({} as any, {
   get: (target, prop) => {
     if (!_firestoreInstance) {
-      _firestoreInstance = firestore();
+      _firestoreInstance = getFirestore();
     }
     return _firestoreInstance[prop];
   }

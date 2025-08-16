@@ -551,5 +551,113 @@
       "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/photos.ts",
       "content": "import { apiClient, ApiResponse, PaginatedResponse } from './client';\n\nexport interface Photo {\n  id: string;\n  userId: string;\n  imageURL: string;\n  thumbnailURL?: string;\n  caption: string;\n  status: 'active' | 'deleted' | 'disabled';\n  createdAt: any;\n  updatedAt: any;\n  width?: number;\n  height?: number;\n  fileSize?: number;\n  author?: {\n    uid: string;\n    displayName: string;\n    profilePhotoURL?: string;\n  };\n}\n\nexport interface PhotoUploadRequest {\n  caption: string;\n  imageURL: string;\n  thumbnailURL?: string;\n  width?: number;\n  height?: number;\n  fileSize?: number;\n}\n\nexport interface PhotoUpdateRequest {\n  caption: string;\n}\n\nexport interface ReportRequest {\n  reason: string;\n  notes?: string;\n}\n\nexport interface PhotoListParams {\n  page?: number;\n  limit?: number;\n}\n\nexport class PhotosApiService {\n  // Upload new photo\n  async uploadPhoto(data: PhotoUploadRequest): Promise<{ id: string }> {\n    const response = await apiClient.post<{ id: string }>('/photos', data);\n    if (!response.success || !response.data) {\n      throw new Error(response.message || 'Failed to upload photo');\n    }\n    return response.data;\n  }\n\n  // Get user's own photos\n  async getUserPhotos(params: PhotoListParams = {}): Promise<PaginatedResponse<Photo>> {\n    const queryParams = new URLSearchParams();\n    \n    if (params.page) queryParams.append('page', params.page.toString());\n    if (params.limit) queryParams.append('limit', params.limit.toString());\n\n    const url = `/photos?${queryParams.toString()}`;\n    const response = await apiClient.get<Photo[]>(url);\n    \n    if (!response.success) {\n      throw new Error(response.message || 'Failed to get photos');\n    }\n\n    return response as PaginatedResponse<Photo>;\n  }\n\n  // Get all public photos (photo wall)\n  async getAllPhotos(params: PhotoListParams = {}): Promise<PaginatedResponse<Photo>> {\n    const queryParams = new URLSearchParams();\n    \n    if (params.page) queryParams.append('page', params.page.toString());\n    if (params.limit) queryParams.append('limit', params.limit.toString());\n\n    const url = `/photos/all?${queryParams.toString()}`;\n    const response = await apiClient.get<Photo[]>(url);\n    \n    if (!response.success) {\n      throw new Error(response.message || 'Failed to get photos');\n    }\n\n    return response as PaginatedResponse<Photo>;\n  }\n\n  // Get specific photo details\n  async getPhoto(photoId: string): Promise<Photo> {\n    const response = await apiClient.get<Photo>(`/photos/${photoId}`);\n    if (!response.success || !response.data) {\n      throw new Error(response.message || 'Failed to get photo');\n    }\n    return response.data;\n  }\n\n  // Update photo caption\n  async updatePhoto(photoId: string, data: PhotoUpdateRequest): Promise<void> {\n    const response = await apiClient.put(`/photos/${photoId}`, data);\n    if (!response.success) {\n      throw new Error(response.message || 'Failed to update photo');\n    }\n  }\n\n  // Delete photo\n  async deletePhoto(photoId: string): Promise<void> {\n    const response = await apiClient.delete(`/photos/${photoId}`);\n    if (!response.success) {\n      throw new Error(response.message || 'Failed to delete photo');\n    }\n  }\n\n  // Report photo\n  async reportPhoto(photoId: string, data: ReportRequest): Promise<void> {\n    const response = await apiClient.post(`/photos/${photoId}/report`, data);\n    if (!response.success) {\n      throw new Error(response.message || 'Failed to report photo');\n    }\n  }\n}\n\nexport const photosApi = new PhotosApiService();"
     }
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Add 7 additional users to testUsers array",
+          "status": "pending",
+          "id": "add-users"
+        },
+        {
+          "content": "Add 100 additional photos to testPhotos array",
+          "status": "pending",
+          "id": "add-photos"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Add 7 additional users to testUsers array",
+          "status": "in_progress",
+          "id": "add-users"
+        },
+        {
+          "content": "Add 100 additional photos to testPhotos array",
+          "status": "pending",
+          "id": "add-photos"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/scripts/seed-data.js",
+      "old_string": "const testUsers = [\n  {\n    uid: 'test-user-1',\n    email: 'user1@test.com',\n    password: 'password123',\n    displayName: 'Test User One',\n    role: 'user'\n  },\n  {\n    uid: 'test-user-2', \n    email: 'user2@test.com',\n    password: 'password123',\n    displayName: 'Test User Twoey',\n    role: 'user'\n  },\n  {\n    uid: 'test-admin',\n    email: 'admin@test.com',\n    password: 'admin123',\n    displayName: 'Test Admin',\n    role: 'admin'\n  }\n];",
+      "new_string": "const testUsers = [\n  {\n    uid: 'test-user-1',\n    email: 'user1@test.com',\n    password: 'password123',\n    displayName: 'Test User One',\n    role: 'user'\n  },\n  {\n    uid: 'test-user-2', \n    email: 'user2@test.com',\n    password: 'password123',\n    displayName: 'Test User Twoey',\n    role: 'user'\n  },\n  {\n    uid: 'test-admin',\n    email: 'admin@test.com',\n    password: 'admin123',\n    displayName: 'Test Admin',\n    role: 'admin'\n  },\n  {\n    uid: 'test-user-3',\n    email: 'user3@test.com',\n    password: 'password123',\n    displayName: 'Emma Rodriguez',\n    role: 'user'\n  },\n  {\n    uid: 'test-user-4',\n    email: 'user4@test.com',\n    password: 'password123',\n    displayName: 'Marcus Thompson',\n    role: 'user'\n  },\n  {\n    uid: 'test-user-5',\n    email: 'user5@test.com',\n    password: 'password123',\n    displayName: 'Sofia Chen',\n    role: 'user'\n  },\n  {\n    uid: 'test-user-6',\n    email: 'user6@test.com',\n    password: 'password123',\n    displayName: 'David Johnson',\n    role: 'user'\n  },\n  {\n    uid: 'test-user-7',\n    email: 'user7@test.com',\n    password: 'password123',\n    displayName: 'Aria Williams',\n    role: 'user'\n  },\n  {\n    uid: 'test-user-8',\n    email: 'user8@test.com',\n    password: 'password123',\n    displayName: 'Jake Martinez',\n    role: 'user'\n  },\n  {\n    uid: 'test-user-9',\n    email: 'user9@test.com',\n    password: 'password123',\n    displayName: 'Luna Park',\n    role: 'user'\n  }\n];"
+    }
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Add 7 additional users to testUsers array",
+          "status": "completed",
+          "id": "add-users"
+        },
+        {
+          "content": "Add 100 additional photos to testPhotos array",
+          "status": "in_progress",
+          "id": "add-photos"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/scripts/seed-data.js",
+      "old_string": "const testPhotos = [\n  {\n    id: 'photo-1',\n    userId: 'test-user-1',\n    imageURL: 'https://picsum.photos/800/600?random=1',\n    thumbnailURL: 'https://picsum.photos/300/200?random=1',\n    caption: 'Beautiful sunset from the concert',\n    status: 'active',\n    width: 800,\n    height: 600,\n    fileSize: 245760,\n    createdAt: new Date('2024-01-15T10:00:00Z'),\n    updatedAt: new Date('2024-01-15T10:00:00Z')\n  },\n  {\n    id: 'photo-2',\n    userId: 'test-user-2',\n    imageURL: 'https://picsum.photos/800/600?random=2',\n    thumbnailURL: 'https://picsum.photos/300/200?random=2',\n    caption: 'Behind the scenes rehearsal photo',\n    status: 'active',\n    width: 800,\n    height: 600,\n    fileSize: 198432,\n    createdAt: new Date('2024-01-16T14:30:00Z'),\n    updatedAt: new Date('2024-01-16T14:30:00Z')\n  },\n  {\n    id: 'photo-3',\n    userId: 'test-user-1',\n    imageURL: 'https://picsum.photos/800/600?random=3',\n    thumbnailURL: 'https://picsum.photos/300/200?random=3',\n    caption: 'Cast and crew after opening night!',\n    status: 'active',\n    width: 800,\n    height: 600,\n    fileSize: 312567,\n    createdAt: new Date('2024-01-17T20:15:00Z'),\n    updatedAt: new Date('2024-01-17T20:15:00Z')\n  }\n];",
+      "new_string": "const testPhotos = [];\n\n// Generate photos for existing users\nconst userIds = ['test-user-1', 'test-user-2', 'test-admin', 'test-user-3', 'test-user-4', 'test-user-5', 'test-user-6', 'test-user-7', 'test-user-8', 'test-user-9'];\nconst captions = [\n  'Beautiful sunset from the concert',\n  'Behind the scenes rehearsal photo',\n  'Cast and crew after opening night!',\n  'Backstage moments before the show',\n  'Amazing performance tonight',\n  'Rehearsal in progress',\n  'Getting ready for the big night',\n  'Costume fitting session',\n  'Final dress rehearsal',\n  'Opening night celebration',\n  'Post-show gathering',\n  'Sound check in progress',\n  'Lighting test for the show',\n  'Cast bonding time',\n  'Director giving notes',\n  'Makeup artist at work',\n  'Set construction progress',\n  'Orchestra pit setup',\n  'Audience filling in',\n  'Curtain call moment',\n  'Props being prepared',\n  'Dance rehearsal session',\n  'Vocal warm-ups',\n  'Stage manager coordinating',\n  'Box office busy night',\n  'Program signing session',\n  'Meet and greet with fans',\n  'Theatre lobby before show',\n  'Dressing room preparations',\n  'Technical rehearsal',\n  'Creative team meeting',\n  'Choreography practice',\n  'Music director at piano',\n  'Costume department working',\n  'Set painting in progress',\n  'Cast reading through script',\n  'Blocking rehearsal',\n  'Photo call session',\n  'Media interviews',\n  'VIP reception',\n  'Student matinee performance',\n  'Workshop with young actors',\n  'Community outreach event',\n  'Fundraising gala',\n  'Awards ceremony',\n  'Cast recording session',\n  'Documentary filming',\n  'Behind the scenes tour',\n  'Late night rehearsal',\n  'Early morning call time'\n];\n\nfor (let i = 1; i <= 103; i++) {\n  const randomUserId = userIds[Math.floor(Math.random() * userIds.length)];\n  const randomCaption = captions[Math.floor(Math.random() * captions.length)];\n  const randomDate = new Date(2024, Math.floor(Math.random() * 12), Math.floor(Math.random() * 28) + 1, Math.floor(Math.random() * 24), Math.floor(Math.random() * 60));\n  const randomFileSize = Math.floor(Math.random() * 500000) + 100000;\n  \n  testPhotos.push({\n    id: `photo-${i}`,\n    userId: randomUserId,\n    imageURL: `https://picsum.photos/800/600?random=${i}`,\n    thumbnailURL: `https://picsum.photos/300/200?random=${i}`,\n    caption: randomCaption,\n    status: 'active',\n    width: 800,\n    height: 600,\n    fileSize: randomFileSize,\n    createdAt: randomDate,\n    updatedAt: randomDate\n  });\n}"
+    }
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Add 7 additional users to testUsers array",
+          "status": "completed",
+          "id": "add-users"
+        },
+        {
+          "content": "Add 100 additional photos to testPhotos array",
+          "status": "completed",
+          "id": "add-photos"
+        }
+      ]
+    }
   }
 ]

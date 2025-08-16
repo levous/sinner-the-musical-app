@@ -41,50 +41,135 @@ const testUsers = [
     password: 'admin123',
     displayName: 'Test Admin',
     role: 'admin'
+  },
+  {
+    uid: 'test-user-3',
+    email: 'user3@test.com',
+    password: 'password123',
+    displayName: 'Emma Rodriguez',
+    role: 'user'
+  },
+  {
+    uid: 'test-user-4',
+    email: 'user4@test.com',
+    password: 'password123',
+    displayName: 'Marcus Thompson',
+    role: 'user'
+  },
+  {
+    uid: 'test-user-5',
+    email: 'user5@test.com',
+    password: 'password123',
+    displayName: 'Sofia Chen',
+    role: 'user'
+  },
+  {
+    uid: 'test-user-6',
+    email: 'user6@test.com',
+    password: 'password123',
+    displayName: 'David Johnson',
+    role: 'user'
+  },
+  {
+    uid: 'test-user-7',
+    email: 'user7@test.com',
+    password: 'password123',
+    displayName: 'Aria Williams',
+    role: 'user'
+  },
+  {
+    uid: 'test-user-8',
+    email: 'user8@test.com',
+    password: 'password123',
+    displayName: 'Jake Martinez',
+    role: 'user'
+  },
+  {
+    uid: 'test-user-9',
+    email: 'user9@test.com',
+    password: 'password123',
+    displayName: 'Luna Park',
+    role: 'user'
   }
 ];
 
-const testPhotos = [
-  {
-    id: 'photo-1',
-    userId: 'test-user-1',
-    imageURL: 'https://picsum.photos/800/600?random=1',
-    thumbnailURL: 'https://picsum.photos/300/200?random=1',
-    caption: 'Beautiful sunset from the concert',
-    status: 'active',
-    width: 800,
-    height: 600,
-    fileSize: 245760,
-    createdAt: new Date('2024-01-15T10:00:00Z'),
-    updatedAt: new Date('2024-01-15T10:00:00Z')
-  },
-  {
-    id: 'photo-2',
-    userId: 'test-user-2',
-    imageURL: 'https://picsum.photos/800/600?random=2',
-    thumbnailURL: 'https://picsum.photos/300/200?random=2',
-    caption: 'Behind the scenes rehearsal photo',
-    status: 'active',
-    width: 800,
-    height: 600,
-    fileSize: 198432,
-    createdAt: new Date('2024-01-16T14:30:00Z'),
-    updatedAt: new Date('2024-01-16T14:30:00Z')
-  },
-  {
-    id: 'photo-3',
-    userId: 'test-user-1',
-    imageURL: 'https://picsum.photos/800/600?random=3',
-    thumbnailURL: 'https://picsum.photos/300/200?random=3',
-    caption: 'Cast and crew after opening night!',
-    status: 'active',
-    width: 800,
-    height: 600,
-    fileSize: 312567,
-    createdAt: new Date('2024-01-17T20:15:00Z'),
-    updatedAt: new Date('2024-01-17T20:15:00Z')
-  }
+const testPhotos = [];
+
+// Generate photos for existing users
+const userIds = ['test-user-1', 'test-user-2', 'test-admin', 'test-user-3', 'test-user-4', 'test-user-5', 'test-user-6', 'test-user-7', 'test-user-8', 'test-user-9'];
+const captions = [
+  'Beautiful sunset from the concert',
+  'Behind the scenes rehearsal photo',
+  'Cast and crew after opening night!',
+  'Backstage moments before the show',
+  'Amazing performance tonight',
+  'Rehearsal in progress',
+  'Getting ready for the big night',
+  'Costume fitting session',
+  'Final dress rehearsal',
+  'Opening night celebration',
+  'Post-show gathering',
+  'Sound check in progress',
+  'Lighting test for the show',
+  'Cast bonding time',
+  'Director giving notes',
+  'Makeup artist at work',
+  'Set construction progress',
+  'Orchestra pit setup',
+  'Audience filling in',
+  'Curtain call moment',
+  'Props being prepared',
+  'Dance rehearsal session',
+  'Vocal warm-ups',
+  'Stage manager coordinating',
+  'Box office busy night',
+  'Program signing session',
+  'Meet and greet with fans',
+  'Theatre lobby before show',
+  'Dressing room preparations',
+  'Technical rehearsal',
+  'Creative team meeting',
+  'Choreography practice',
+  'Music director at piano',
+  'Costume department working',
+  'Set painting in progress',
+  'Cast reading through script',
+  'Blocking rehearsal',
+  'Photo call session',
+  'Media interviews',
+  'VIP reception',
+  'Student matinee performance',
+  'Workshop with young actors',
+  'Community outreach event',
+  'Fundraising gala',
+  'Awards ceremony',
+  'Cast recording session',
+  'Documentary filming',
+  'Behind the scenes tour',
+  'Late night rehearsal',
+  'Early morning call time'
 ];
+
+for (let i = 1; i <= 103; i++) {
+  const randomUserId = userIds[Math.floor(Math.random() * userIds.length)];
+  const randomCaption = captions[Math.floor(Math.random() * captions.length)];
+  const randomDate = new Date(2024, Math.floor(Math.random() * 12), Math.floor(Math.random() * 28) + 1, Math.floor(Math.random() * 24), Math.floor(Math.random() * 60));
+  const randomFileSize = Math.floor(Math.random() * 500000) + 100000;
+  
+  testPhotos.push({
+    id: `photo-${i}`,
+    userId: randomUserId,
+    imageURL: `https://picsum.photos/800/600?random=${i}`,
+    thumbnailURL: `https://picsum.photos/300/200?random=${i}`,
+    caption: randomCaption,
+    status: 'active',
+    width: 800,
+    height: 600,
+    fileSize: randomFileSize,
+    createdAt: randomDate,
+    updatedAt: randomDate
+  });
+}
 
 const testMessages = [
   {
