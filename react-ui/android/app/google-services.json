@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "271456767359",
+    "project_id": "sinnerthemusical",
+    "storage_bucket": "sinnerthemusical.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:271456767359:android:5c4b292cf1787660db1e4a",
+        "android_client_info": {
+          "package_name": "com.sinnerthemusicalapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "271456767359-dgjmhcvm7feammm5n2190cuksha2fhon.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABiDIy-pQc0AhR5xGjRuy3kwSNog4s6SM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "271456767359-dgjmhcvm7feammm5n2190cuksha2fhon.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

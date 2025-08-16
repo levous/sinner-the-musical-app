@@ -1,0 +1,10 @@
+[
+  {
+    "session_id": "531ef73a-b367-495a-8339-f86d6cb3019b",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/531ef73a-b367-495a-8339-f86d6cb3019b.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/SinnerTheMusicalApp/ios",
+    "hook_event_name": "PreCompact",
+    "trigger": "auto",
+    "custom_instructions": null
+  }
+]

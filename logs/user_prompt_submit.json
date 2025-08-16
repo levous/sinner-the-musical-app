@@ -1,0 +1,37 @@
+[
+  {
+    "session_id": "3b47ec2f-fb17-4be6-909e-2a2f09a71e92",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/3b47ec2f-fb17-4be6-909e-2a2f09a71e92.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "using @plan.md implement phase 1"
+  },
+  {
+    "session_id": "531ef73a-b367-495a-8339-f86d6cb3019b",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/531ef73a-b367-495a-8339-f86d6cb3019b.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "using @plan.md implement phase 1"
+  },
+  {
+    "session_id": "531ef73a-b367-495a-8339-f86d6cb3019b",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/531ef73a-b367-495a-8339-f86d6cb3019b.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "using @plan.md finish implement phase 1"
+  },
+  {
+    "session_id": "531ef73a-b367-495a-8339-f86d6cb3019b",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/531ef73a-b367-495a-8339-f86d6cb3019b.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "launch the web app"
+  },
+  {
+    "session_id": "531ef73a-b367-495a-8339-f86d6cb3019b",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/531ef73a-b367-495a-8339-f86d6cb3019b.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/SinnerTheMusicalApp/ios",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "update @react-ui/SinnerTheMusicalApp/src/services/firebase/config.ts to use values from .env to pupulate firebaseConfig and create the .env in the react-ui directory"
+  }
+]
