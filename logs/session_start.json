@@ -12,5 +12,33 @@
     "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/SinnerTheMusicalApp/ios",
     "hook_event_name": "SessionStart",
     "source": "compact"
+  },
+  {
+    "session_id": "fffb5364-09c0-4c61-88f5-eecebd6c8e1b",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/fffb5364-09c0-4c61-88f5-eecebd6c8e1b.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "SessionStart",
+    "source": "startup"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "SessionStart",
+    "source": "startup"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "SessionStart",
+    "source": "resume"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "SessionStart",
+    "source": "compact"
   }
 ]

@@ -10,6 +10,8 @@ import RegisterScreen from '../screens/auth/RegisterScreen';
 import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import EmailVerificationScreen from '../screens/auth/EmailVerificationScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
+import PhotoWallScreen from '../screens/photos/PhotoWallScreen';
+import MessageForumScreen from '../screens/messages/MessageForumScreen';
 
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
 
@@ -38,6 +40,20 @@ const MainTabs = () => {
         tabBarInactiveTintColor: '#666666',
       }}
     >
+      <Tab.Screen 
+        name="PhotoWall" 
+        component={PhotoWallScreen}
+        options={{
+          tabBarLabel: 'Photos',
+        }}
+      />
+      <Tab.Screen 
+        name="Forum" 
+        component={MessageForumScreen}
+        options={{
+          tabBarLabel: 'Forum',
+        }}
+      />
       <Tab.Screen 
         name="Profile" 
         component={ProfileScreen}

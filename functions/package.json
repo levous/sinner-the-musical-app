@@ -10,7 +10,11 @@
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "test": "jest"
+    "test": "jest",
+    "test:integration": "cd ../react-ui && npm run test:integration",
+    "emulators": "../scripts/start-emulators.sh",
+    "seed": "node ../scripts/seed-data.js",
+    "test:emulators": "../scripts/test-with-emulators.sh"
   },
   "engines": {
     "node": "18"

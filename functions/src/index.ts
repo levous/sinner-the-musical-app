@@ -3,13 +3,15 @@ import * as admin from 'firebase-admin';
 
 admin.initializeApp();
 
+const firestore = admin.firestore();
+
 export const helloWorld = functions.https.onRequest((request, response) => {
   functions.logger.info('Hello logs!', { structuredData: true });
   response.send('Hello from Firebase!');
 });
 
 export const onUserCreate = functions.auth.user().onCreate(async (user) => {
-  const userRef = admin.firestore().collection('users').doc(user.uid);
+  const userRef = firestore.collection('users').doc(user.uid);
   
   return userRef.set({
     displayName: user.displayName || user.email?.split('@')[0] || 'User',

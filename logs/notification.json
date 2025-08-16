@@ -54,5 +54,75 @@
     "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/SinnerTheMusicalApp/ios",
     "hook_event_name": "Notification",
     "message": "Claude needs your permission to use Bash"
+  },
+  {
+    "session_id": "fffb5364-09c0-4c61-88f5-eecebd6c8e1b",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/fffb5364-09c0-4c61-88f5-eecebd6c8e1b.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission to use Update"
+  },
+  {
+    "session_id": "fffb5364-09c0-4c61-88f5-eecebd6c8e1b",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/fffb5364-09c0-4c61-88f5-eecebd6c8e1b.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission to use Update"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission to use Bash"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "Notification",
+    "message": "Claude is waiting for your input"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "Notification",
+    "message": "Claude is waiting for your input"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "Notification",
+    "message": "Claude is waiting for your input"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission to use Bash"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission to use Bash"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission to use Bash"
+  },
+  {
+    "session_id": "7f93bbf6-8b71-422a-b50c-c479dd5309ed",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/7f93bbf6-8b71-422a-b50c-c479dd5309ed.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "Notification",
+    "message": "Claude is waiting for your input"
   }
 ]

@@ -1,7 +1,33 @@
 import firebase from '@react-native-firebase/app';
 import getAuth, { FirebaseAuthTypes } from '@react-native-firebase/auth';
 import firestore, { FirebaseFirestoreTypes } from '@react-native-firebase/firestore';
-import storage, { FirebaseStorageTypes } from '@react-native-firebase/storage';
+import storage from '@react-native-firebase/storage';
+
+// Emulator configuration
+const USE_EMULATOR = __DEV__ && process.env.USE_EMULATOR !== 'false';
+const EMULATOR_HOST = '127.0.0.1'; // Use 127.0.0.1 for React Native
+
+// Connect to emulators in development
+if (USE_EMULATOR) {
+  // Only connect to emulators once
+  if (!firebase.app().options.projectId?.includes('demo-')) {
+    console.log('🔥 Connecting to Firebase Emulators...');
+    
+    // Auth emulator
+    getAuth().useEmulator(`http://${EMULATOR_HOST}:9099`);
+    
+    // Firestore emulator  
+    firestore().useEmulator(EMULATOR_HOST, 8080);
+    
+    // Storage emulator
+    storage().useEmulator(EMULATOR_HOST, 9199);
+    
+    console.log('✅ Firebase Emulators connected');
+    console.log(`🔒 Auth: http://${EMULATOR_HOST}:9099`);
+    console.log(`🗄️  Firestore: ${EMULATOR_HOST}:8080`);
+    console.log(`📦 Storage: ${EMULATOR_HOST}:9199`);
+  }
+}
 
 // Lazy initialization functions
 export const getFirestore = () => firestore();

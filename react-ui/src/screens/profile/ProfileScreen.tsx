@@ -6,10 +6,15 @@ import {
   StyleSheet,
   Alert,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import { useAuth } from '../../store/AuthContext';
 
-const ProfileScreen: React.FC = () => {
+interface ProfileScreenProps {
+  navigation?: any; // Will be properly typed when stack navigation is implemented
+}
+
+const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
   const { user, signOut, loading } = useAuth();
 
   const handleSignOut = async () => {
@@ -45,9 +50,25 @@ const ProfileScreen: React.FC = () => {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Profile</Text>
+        <TouchableOpacity 
+          style={styles.editButton}
+          onPress={() => navigation?.navigate?.('ProfileEdit')}
+        >
+          <Text style={styles.editButtonText}>Edit</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.content}>
+        {/* Profile Photo */}
+        <View style={styles.photoSection}>
+          {user?.profilePhotoURL ? (
+            <Image source={{ uri: user.profilePhotoURL }} style={styles.profilePhoto} />
+          ) : (
+            <View style={styles.placeholderPhoto}>
+              <Text style={styles.placeholderText}>No Photo</Text>
+            </View>
+          )}
+        </View>
         <View style={styles.profileInfo}>
           <Text style={styles.label}>Display Name</Text>
           <Text style={styles.value}>{user?.displayName || 'Not set'}</Text>
@@ -87,6 +108,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     padding: 20,
     paddingTop: 60,
     backgroundColor: '#007BFF',
@@ -95,6 +119,44 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     color: '#FFFFFF',
+    flex: 1,
+    textAlign: 'center',
+  },
+  editButton: {
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+  },
+  editButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  photoSection: {
+    alignItems: 'center',
+    marginBottom: 30,
+  },
+  profilePhoto: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    borderWidth: 3,
+    borderColor: '#007BFF',
+  },
+  placeholderPhoto: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    backgroundColor: '#F0F0F0',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#DDDDDD',
+  },
+  placeholderText: {
+    color: '#666666',
+    fontSize: 12,
     textAlign: 'center',
   },
   content: {

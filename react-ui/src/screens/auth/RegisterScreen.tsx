@@ -12,8 +12,13 @@ import {
   ScrollView,
 } from 'react-native';
 import { useAuth } from '../../store/AuthContext';
+import { RegisterScreenNavigationProp } from '../../types/navigation';
 
-const RegisterScreen: React.FC = () => {
+interface RegisterScreenProps {
+  navigation: RegisterScreenNavigationProp;
+}
+
+const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
   const [formData, setFormData] = useState({
     displayName: '',
     email: '',
@@ -71,7 +76,7 @@ const RegisterScreen: React.FC = () => {
   };
 
   const navigateToLogin = () => {
-    // Navigation will be implemented with React Navigation
+    navigation.navigate('Login');
   };
 
   return (
@@ -112,6 +117,7 @@ const RegisterScreen: React.FC = () => {
               secureTextEntry
               autoCapitalize="none"
               autoCorrect={false}
+              textContentType="newPassword"
             />
 
             <TextInput
@@ -122,6 +128,7 @@ const RegisterScreen: React.FC = () => {
               secureTextEntry
               autoCapitalize="none"
               autoCorrect={false}
+              textContentType="newPassword"
             />
           </View>
 

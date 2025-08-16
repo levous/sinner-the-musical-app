@@ -117,7 +117,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   useEffect(() => {
-    const unsubscribe = auth_instance.onAuthStateChanged(async (firebaseUser) => {
+    const unsubscribe = auth_instance.onAuthStateChanged(async (firebaseUser: any) => {
       setLoading(true);
       if (firebaseUser) {
         try {

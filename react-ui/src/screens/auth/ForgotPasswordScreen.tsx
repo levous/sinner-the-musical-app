@@ -11,8 +11,13 @@ import {
   Platform,
 } from 'react-native';
 import { useAuth } from '../../store/AuthContext';
+import { ForgotPasswordScreenNavigationProp } from '../../types/navigation';
 
-const ForgotPasswordScreen: React.FC = () => {
+interface ForgotPasswordScreenProps {
+  navigation: ForgotPasswordScreenNavigationProp;
+}
+
+const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
@@ -47,7 +52,7 @@ const ForgotPasswordScreen: React.FC = () => {
   };
 
   const navigateToLogin = () => {
-    // Navigation will be implemented with React Navigation
+    navigation.navigate('Login');
   };
 
   return (

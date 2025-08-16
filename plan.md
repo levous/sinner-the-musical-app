@@ -3,14 +3,23 @@
 ## App Overview
 A cross-platform social photo sharing app with Firebase backend, supporting iOS and Android deployment. Features user authentication, photo sharing, messaging forum with one-level threading, content moderation, and role-based admin controls.
 
+**Architecture**: Client-side authentication with server-side API for all feature behavior.
+- **Authentication**: Client-side Firebase Auth (email/password, social login)
+- **API Backend**: Firebase Functions providing JSON REST API endpoints
+- **Data Flow**: Clients authenticate with Firebase, then pass OAuth tokens to API for all operations
+- **Feature Management**: All photo and message operations handled through API endpoints
+
 ## Architecture & Technology Stack
 
 ### Core Technologies
 - **Frontend**: React Native CLI
-- **Backend**: Firebase (Auth, Firestore, Storage, Cloud Functions)
+- **Authentication**: Firebase Auth (client-side only)
+- **API Backend**: Firebase Cloud Functions (JSON REST API)
+- **Database**: Firestore (accessed via API only)
+- **Storage**: Firebase Storage (accessed via API only)
 - **State Management**: React Context
 - **Navigation**: React Navigation v6
-- **UI Framework**: React Native Elements or NativeBase
+- **HTTP Client**: Axios or Fetch for API communication
 - **Image Handling**: react-native-image-picker, react-native-image-resizer
 - **Push Notifications**: Firebase Cloud Messaging
 
@@ -19,6 +28,69 @@ A cross-platform social photo sharing app with Firebase backend, supporting iOS 
 - **iOS**: Xcode build and App Store submission
 - **Android**: Android Studio/Gradle build and Google Play submission
 - **Distribution**: App Store, Google Play
+
+## API Architecture Design
+
+### Authentication Flow
+1. **Client-side Authentication**: Users authenticate with Firebase Auth
+2. **Token Management**: Client obtains Firebase ID token
+3. **API Authorization**: All API requests include Firebase ID token in Authorization header
+4. **Server-side Verification**: Cloud Functions verify token and extract user information
+
+### API Endpoints Structure
+
+#### Photo Management API
+```
+POST   /api/photos              - Upload new photo with caption
+GET    /api/photos              - Get user's photos (paginated)
+GET    /api/photos/all          - Get all public photos (paginated, sorted by date descending)
+GET    /api/photos/{photoId}    - Get specific photo details
+PUT    /api/photos/{photoId}    - Update photo caption
+DELETE /api/photos/{photoId}    - Delete user's photo
+POST   /api/photos/{photoId}/report - Report inappropriate photo
+```
+
+#### Message Forum API
+```
+POST   /api/messages            - Create new message
+GET    /api/messages            - Get all messages (paginated, threaded, sorted by date descending)
+GET    /api/messages/{messageId} - Get specific message with replies
+PUT    /api/messages/{messageId} - Update own message
+DELETE /api/messages/{messageId} - Delete own message
+POST   /api/messages/{messageId}/reply - Reply to message (one level only)
+POST   /api/messages/{messageId}/report - Report inappropriate message
+```
+
+#### User Profile API
+```
+GET    /api/users/profile       - Get own profile
+PUT    /api/users/profile       - Update own profile
+POST   /api/users/profile/photo - Upload profile photo
+GET    /api/users/{userId}      - Get public user profile
+GET    /api/users               - Get all users (search/filter)
+```
+
+#### Admin API (Admin role required)
+```
+GET    /api/admin/reports       - Get pending content reports
+POST   /api/admin/reports/{reportId}/review - Review content report
+GET    /api/admin/users         - Admin user management
+PUT    /api/admin/users/{userId}/status - Enable/disable user
+DELETE /api/admin/content/{contentId} - Remove content
+```
+
+### Request/Response Format
+- **Authentication**: Bearer token in Authorization header
+- **Content-Type**: application/json for all requests
+- **Error Handling**: Consistent error response format with status codes
+- **Data Validation**: Server-side validation for all inputs
+
+### Security Implementation
+- Firebase Admin SDK for token verification
+- Role-based access control (RBAC)
+- Input validation and sanitization
+- Rate limiting per user/IP
+- Content filtering and moderation
 
 ## Database Schema Design
 
@@ -135,57 +207,101 @@ reports/{reportId}
    - [x] Protected route navigation
    - [x] User profile creation
 
-### Phase 2: Core User Features (Weeks 2-3)
-1. **User Profile Management**
-   - [ ] Profile setup/edit screen
-   - [ ] Profile photo selection (camera/gallery)
-   - [ ] Image compression and upload
-   - [ ] Profile viewing
+4. **Firebase Simulator Support**
+   - [ ] Configure Firebase emulator suite for local development
+   - [ ] Set up Firestore emulator for database operations
+   - [ ] Configure Authentication emulator for auth testing
+   - [ ] Set up Cloud Functions emulator for API development
+   - [ ] Configure Storage emulator for file upload testing
+   - [ ] Create emulator startup scripts and configuration
+   - [ ] Set up different environments (development/production)
+   - [ ] Integration testing with emulated services
+   - [ ] Seed data scripts for consistent testing
+   - [ ] CI/CD pipeline integration with emulators
 
-2. **Photo Wall Feature**
-   - [ ] Photo upload with caption
-   - [ ] User's personal photo wall
-   - [ ] Photo grid display
-   - [ ] Photo detail view with zoom
-   - [ ] Delete own photos
+### Phase 2: API Backend & Core Features (Weeks 2-3)
+1. **API Backend Development**
+   - [ ] Cloud Functions project setup
+   - [ ] Authentication middleware implementation
+   - [ ] User profile API endpoints
+   - [ ] Photo management API endpoints
+   - [ ] Error handling and validation
+   - [ ] Rate limiting implementation
 
-3. **Navigation & State Management**
-   - [ ] Tab navigation setup
-   - [ ] React Context store configuration
-   - [ ] Error handling middleware
+2. **Client-side API Integration**
+   - [ ] HTTP client service setup (Axios/Fetch)
+   - [ ] Firebase Auth token management
+   - [ ] API service layer for all endpoints
+   - [ ] Error handling for network requests
 
-### Phase 3: Social Features (Weeks 4-5)
-1. **UserMessages Forum**
-   - [ ] Create new message posts
-   - [ ] Thread view with one-level replies only
-   - [ ] Reply functionality (single level)
-   - [ ] Message editing/deletion (own messages)
-   - [ ] Real-time updates with Firebase listeners
+3. **User Profile Management (API-driven)**
+   - [x] Profile setup/edit screen
+   - [x] Profile photo selection (camera/gallery)
+   - [x] Image compression and upload
+   - [x] Profile viewing
+   - [ ] Integration with profile API endpoints
 
-2. **Social Discovery**
-   - [ ] All users list with search
-   - [ ] User profile viewing
-   - [ ] Combined photo wall (all users)
-   - [ ] Photo filtering and sorting
+4. **Photo Wall Feature (API-driven)**
+   - [x] Photo upload with caption UI
+   - [x] User's personal photo wall UI
+   - [x] Photo grid display
+   - [x] Photo detail view with zoom
+   - [x] Delete own photos UI
+   - [ ] Integration with photo API endpoints
 
-3. **Content Reporting**
-   - [ ] Report photo functionality
-   - [ ] Report userMessage functionality
-   - [ ] Report submission form
-   - [ ] User feedback after reporting
+5. **Navigation & State Management**
+   - [x] Tab navigation setup
+   - [x] React Context store configuration
+   - [x] Error handling middleware
+   - [x] Navigation implementation
 
-### Phase 4: Admin Features (Week 6)
-1. **Admin Dashboard**
-   - [ ] Admin role checking middleware
-   - [ ] Reported content queue
-   - [ ] Content review interface
+### Phase 3: Social Features (API-driven) (Weeks 4-5)
+1. **Message Forum API Development**
+   - [ ] Message CRUD API endpoints
+   - [ ] Reply functionality (one-level threading)
+   - [ ] Message reporting API endpoints
+   - [ ] Real-time message updates (websockets/polling)
+
+2. **Message Forum Client Integration**
+   - [ ] Message creation UI with API integration
+   - [ ] Thread view with one-level replies
+   - [ ] Reply functionality UI
+   - [ ] Message editing/deletion with API calls
+   - [ ] Real-time updates implementation
+
+3. **Social Discovery (API-driven)**
+   - [ ] User discovery API endpoints
+   - [ ] All users list with search (API integration)
+   - [ ] User profile viewing (API integration)
+   - [ ] Combined photo wall API (all users)
+   - [ ] Photo filtering and sorting (API-driven)
+
+4. **Content Reporting (API-driven)**
+   - [ ] Report submission API endpoints
+   - [ ] Report photo functionality with API
+   - [ ] Report message functionality with API
+   - [ ] User feedback system after reporting
+
+### Phase 4: Admin Features (API-driven) (Week 6)
+1. **Admin API Development**
+   - [ ] Admin authentication middleware
+   - [ ] Content moderation API endpoints
+   - [ ] User management API endpoints
+   - [ ] Report review API endpoints
+   - [ ] Admin activity logging API
+
+2. **Admin Dashboard (API-driven)**
+   - [ ] Admin role checking on client
+   - [ ] Reported content queue (API integration)
+   - [ ] Content review interface with API calls
    - [ ] Bulk actions for content management
+   - [ ] User management interface
 
-2. **Moderation Tools**
-   - [ ] Accept/reject reports
-   - [ ] Remove content functionality
-   - [ ] User content history view
-   - [ ] Admin activity logging
+3. **Moderation Tools (API-driven)**
+   - [ ] Accept/reject reports via API
+   - [ ] Remove content functionality via API
+   - [ ] User content history view (API-driven)
+   - [ ] Admin activity dashboard
 
 ### Phase 5: Advanced Features & Optimization (Weeks 7-8)
 1. **Performance Optimization**
@@ -218,49 +334,64 @@ reports/{reportId}
 
 ## Security & Privacy Considerations
 
-### Firebase Security Rules
+### Firebase Security Rules (API-Only Access)
 ```javascript
-// Firestore Security Rules
+// Firestore Security Rules - All access restricted to Cloud Functions only
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Users can only read/write their own profile
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-      allow read: if request.auth != null; // Public profiles
+    // All collections are only accessible via Cloud Functions
+    // Clients must use API endpoints for all operations
+    match /{document=**} {
+      allow read, write: if false; // Deny all direct client access
     }
-    
-    // Photos are readable by all authenticated users (only active)
-    match /photos/{photoId} {
-      allow read: if request.auth != null && resource.data.status == 'active';
-      allow create, update, delete: if request.auth != null && 
-        request.auth.uid == resource.data.userId;
-    }
-    
-    // UserMessages forum permissions (only active)
-    match /userMessages/{messageId} {
-      allow read: if request.auth != null && resource.data.status == 'active';
-      allow create: if request.auth != null;
-      allow update, delete: if request.auth != null && 
-        request.auth.uid == resource.data.userId;
-    }
-    
-    // Admin-only access to reports
-    match /reports/{reportId} {
-      allow read, write: if request.auth != null && 
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
-      allow create: if request.auth != null;
+  }
+}
+
+// Firebase Storage Rules - API-only access
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false; // Deny all direct client access
     }
   }
 }
 ```
 
-### Cloud Functions for Backend Logic
-- Content moderation automation
-- Image processing and thumbnail generation
-- Push notification triggers
-- Analytics and usage tracking
-- Batch operations for admin actions
+### Cloud Functions Security Implementation
+```typescript
+// Example middleware for token verification
+async function authenticateUser(req: Request): Promise<UserRecord> {
+  const authHeader = req.headers.authorization;
+  if (!authHeader?.startsWith('Bearer ')) {
+    throw new Error('Unauthorized: Missing or invalid authorization header');
+  }
+  
+  const idToken = authHeader.split('Bearer ')[1];
+  const decodedToken = await admin.auth().verifyIdToken(idToken);
+  const userRecord = await admin.auth().getUser(decodedToken.uid);
+  
+  return userRecord;
+}
+
+// Role-based access control
+function requireAdmin(userRecord: UserRecord): void {
+  // Check user role from Firestore user document
+  if (userRecord.customClaims?.role !== 'admin') {
+    throw new Error('Forbidden: Admin access required');
+  }
+}
+```
+
+### API Security Features
+- **Authentication**: Firebase ID token verification for all endpoints
+- **Authorization**: Role-based access control (user/admin)
+- **Input Validation**: Server-side validation using Joi or similar
+- **Rate Limiting**: Per-user and per-IP rate limiting
+- **Content Filtering**: Automated content moderation
+- **Error Handling**: Secure error responses (no data leakage)
+- **Logging**: Comprehensive audit logging for all operations
 
 ## Project Structure
 
@@ -291,9 +422,9 @@ This structure organizes the React Native frontend into a dedicated `./react-ui/
 │   │   │   └── admin/
 │   │   ├── navigation/
 │   │   ├── services/
-│   │   │   ├── firebase/
-│   │   │   ├── api/
-│   │   │   └── storage/
+│   │   │   ├── firebase/        # Auth only (no direct Firestore/Storage)
+│   │   │   ├── api/            # HTTP client for all API calls
+│   │   │   └── auth/           # Token management
 │   │   ├── store/
 │   │   │   ├── slices/
 │   │   │   └── middleware/
@@ -319,7 +450,145 @@ This structure organizes the React Native frontend into a dedicated `./react-ui/
 ├── firestore.rules           # Firestore security rules
 ├── storage.rules             # Firebase Storage rules
 ├── firebase.json             # Firebase project config
-└── .firebaserc              # Firebase project aliases
+├── .firebaserc              # Firebase project aliases
+├── firebase-emulator.json    # Emulator configuration
+└── scripts/
+    ├── start-emulators.sh   # Emulator startup script
+    └── seed-data.js         # Test data seeding
+```
+
+## Firebase Emulator Configuration
+
+### Emulator Suite Setup
+
+The Firebase Emulator Suite provides local development environment for all Firebase services, enabling offline development and testing without affecting production data.
+
+#### Firebase.json Configuration
+```json
+{
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "storage": {
+      "port": 9199
+    },
+    "functions": {
+      "port": 5001
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
+    "singleProjectMode": true
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log"
+      ]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  }
+}
+```
+
+#### Development Scripts
+```bash
+# scripts/start-emulators.sh
+#!/bin/bash
+echo "Starting Firebase Emulators..."
+firebase emulators:start --import=./emulator-data --export-on-exit
+
+# Alternative for CI/CD
+firebase emulators:exec --import=./emulator-data "npm test"
+```
+
+#### Environment Configuration
+```typescript
+// src/services/firebase/config.ts
+const isEmulator = __DEV__ && process.env.USE_EMULATOR === 'true';
+
+if (isEmulator) {
+  // Connect to emulators
+  auth().useEmulator('http://localhost:9099');
+  firestore().useEmulator('localhost', 8080);
+  storage().useEmulator('localhost', 9199);
+}
+```
+
+#### Seed Data Configuration
+```javascript
+// scripts/seed-data.js
+const admin = require('firebase-admin');
+
+// Initialize with emulator
+process.env.FIRESTORE_EMULATOR_HOST = 'localhost:8080';
+process.env.FIREBASE_AUTH_EMULATOR_HOST = 'localhost:9099';
+
+admin.initializeApp({ projectId: 'demo-project' });
+
+async function seedData() {
+  // Create test users
+  const testUsers = [
+    { uid: 'test-user-1', email: 'user1@test.com', displayName: 'Test User 1' },
+    { uid: 'test-admin', email: 'admin@test.com', displayName: 'Test Admin' }
+  ];
+
+  // Create test photos and messages
+  // ... seed implementation
+}
+```
+
+#### Client-side Emulator Connection
+```typescript
+// Development environment detection
+const connectToEmulators = () => {
+  if (__DEV__ && !auth().app.options.projectId?.startsWith('demo-')) {
+    // Only connect to emulators in development
+    auth().useEmulator('http://localhost:9099');
+    firestore().useEmulator('localhost', 8080);
+    storage().useEmulator('localhost', 9199);
+  }
+};
+```
+
+### Emulator Benefits
+
+#### Development Advantages
+- **Offline Development**: Work without internet connection
+- **Fast Iteration**: No network latency for database operations
+- **Cost-Free Testing**: No charges for emulator usage
+- **Data Isolation**: Separate development data from production
+- **Consistent State**: Reproducible test scenarios
+
+#### Testing Benefits
+- **Integration Testing**: Test full API flows locally
+- **Security Rules Testing**: Validate Firestore rules without production impact
+- **Performance Testing**: Measure function execution times
+- **Error Scenario Testing**: Simulate network failures and edge cases
+
+#### CI/CD Integration
+```yaml
+# .github/workflows/test.yml
+- name: Start Firebase Emulators
+  run: |
+    npm install -g firebase-tools
+    firebase emulators:exec --import=./test-data "npm run test:integration"
 ```
 
 ## Key Development Best Practices
@@ -365,12 +634,36 @@ This structure organizes the React Native frontend into a dedicated `./react-ui/
 - [ ] Age rating classification
 - [ ] Content policy compliance
 
+## Current Implementation Status
+
+### ✅ Completed (Phase 1-2 Frontend)
+- **Authentication Flow**: Complete client-side Firebase Auth implementation
+- **Navigation System**: Full navigation between all screens with TypeScript types
+- **UI Components**: All screens implemented (Profile, Photo Wall, Photo Upload, Photo Detail, Messages, Admin)
+- **State Management**: React Context setup for all features
+- **Error Handling**: Comprehensive error boundaries and utilities
+- **Image Processing**: Photo compression and upload utilities
+
+### 🚧 Next Steps (API Backend Integration)
+**Priority 1: Cloud Functions API Setup**
+1. Initialize Firebase Cloud Functions project
+2. Implement authentication middleware
+3. Create photo management API endpoints
+4. Create user profile API endpoints
+5. Set up proper error handling and validation
+
+**Priority 2: Client-side API Integration**
+1. Replace current Context implementations with API calls
+2. Implement HTTP client service layer
+3. Add proper loading states and error handling
+4. Test all user flows with real API backend
+
 ## Estimated Timeline: 10 weeks
-- **Weeks 1**: Setup & Authentication
-- **Weeks 2-3**: Core Features
-- **Weeks 4-5**: Social Features
-- **Week 6**: Admin Features
-- **Weeks 7-8**: Advanced Features
+- **Week 1**: ✅ Setup & Authentication (Complete)
+- **Weeks 2-3**: ✅ Frontend UI + 🚧 API Backend Development
+- **Weeks 4-5**: Social Features (API-driven)
+- **Week 6**: Admin Features (API-driven)
+- **Weeks 7-8**: Advanced Features & Optimization
 - **Weeks 9-10**: Testing & Deployment
 
 ## Budget Considerations
