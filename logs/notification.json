@@ -124,5 +124,19 @@
     "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
     "hook_event_name": "Notification",
     "message": "Claude is waiting for your input"
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission to use Update"
+  },
+  {
+    "session_id": "4ce9622e-c36d-4ff3-8fed-c60eab624af9",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/4ce9622e-c36d-4ff3-8fed-c60eab624af9.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui",
+    "hook_event_name": "Notification",
+    "message": "Claude is waiting for your input"
   }
 ]

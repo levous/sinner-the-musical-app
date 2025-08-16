@@ -2,6 +2,7 @@ import React from 'react';
 import { AuthProvider } from './AuthContext';
 import { PhotoProvider } from './PhotoContext';
 import { MessageProvider } from './MessageContext';
+import { ThemeProvider } from '../theme/ThemeProvider';
 
 interface AppProviderProps {
   children: React.ReactNode;
@@ -9,12 +10,14 @@ interface AppProviderProps {
 
 export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   return (
-    <AuthProvider>
-      <PhotoProvider>
-        <MessageProvider>
-          {children}
-        </MessageProvider>
-      </PhotoProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <PhotoProvider>
+          <MessageProvider>
+            {children}
+          </MessageProvider>
+        </PhotoProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 };

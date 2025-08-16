@@ -4,7 +4,6 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
   Alert,
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -12,6 +11,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { useAuth } from '../../store/AuthContext';
+import { useTheme } from '../../theme/ThemeProvider';
 import { RegisterScreenNavigationProp } from '../../types/navigation';
 
 interface RegisterScreenProps {
@@ -27,6 +27,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
   });
   const [loading, setLoading] = useState(false);
   const { signUp } = useAuth();
+  const theme = useTheme();
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -81,36 +82,40 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={theme.components.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.content}>
-          <Text style={styles.title}>Sinner The Musical</Text>
-          <Text style={styles.subtitle}>Create Account</Text>
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <View style={theme.components.content}>
+          <Text style={[theme.typography.h1, { textAlign: 'center', marginBottom: theme.spacing.sm }]}>
+            Sinner The Musical
+          </Text>
+          <Text style={theme.components.subtitle}>Create Account</Text>
 
-          <View style={styles.inputContainer}>
+          <View style={{ marginBottom: theme.spacing.xl }}>
             <TextInput
-              style={styles.input}
+              style={theme.components.input}
               placeholder="Display Name"
               value={formData.displayName}
               onChangeText={(value) => handleInputChange('displayName', value)}
               autoCapitalize="words"
               autoCorrect={false}
+              placeholderTextColor={theme.colors.placeholder}
             />
 
             <TextInput
-              style={styles.input}
+              style={theme.components.input}
               placeholder="Email"
               value={formData.email}
               onChangeText={(value) => handleInputChange('email', value)}
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
+              placeholderTextColor={theme.colors.placeholder}
             />
 
             <TextInput
-              style={styles.input}
+              style={theme.components.input}
               placeholder="Password"
               value={formData.password}
               onChangeText={(value) => handleInputChange('password', value)}
@@ -118,10 +123,11 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
               autoCapitalize="none"
               autoCorrect={false}
               textContentType="newPassword"
+              placeholderTextColor={theme.colors.placeholder}
             />
 
             <TextInput
-              style={styles.input}
+              style={theme.components.input}
               placeholder="Confirm Password"
               value={formData.confirmPassword}
               onChangeText={(value) => handleInputChange('confirmPassword', value)}
@@ -129,25 +135,28 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
               autoCapitalize="none"
               autoCorrect={false}
               textContentType="newPassword"
+              placeholderTextColor={theme.colors.placeholder}
             />
           </View>
 
           <TouchableOpacity
-            style={[styles.button, loading && styles.buttonDisabled]}
+            style={[theme.components.button, loading && theme.components.buttonDisabled]}
             onPress={handleRegister}
             disabled={loading}
           >
             {loading ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={theme.colors.white} />
             ) : (
-              <Text style={styles.buttonText}>Create Account</Text>
+              <Text style={theme.components.buttonText}>Create Account</Text>
             )}
           </TouchableOpacity>
 
-          <View style={styles.loginContainer}>
-            <Text style={styles.loginText}>Already have an account? </Text>
+          <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+            <Text style={[theme.typography.body, { color: theme.colors.placeholder }]}>
+              Already have an account?{' '}
+            </Text>
             <TouchableOpacity onPress={navigateToLogin}>
-              <Text style={styles.loginLink}>Sign In</Text>
+              <Text style={[theme.components.linkText, { fontWeight: '600' }]}>Sign In</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -156,72 +165,5 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
-  scrollContent: {
-    flexGrow: 1,
-  },
-  content: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginBottom: 8,
-    color: '#333333',
-  },
-  subtitle: {
-    fontSize: 18,
-    textAlign: 'center',
-    marginBottom: 40,
-    color: '#666666',
-  },
-  inputContainer: {
-    marginBottom: 20,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#DDDDDD',
-    borderRadius: 8,
-    padding: 15,
-    fontSize: 16,
-    marginBottom: 15,
-    backgroundColor: '#FAFAFA',
-  },
-  button: {
-    backgroundColor: '#007BFF',
-    borderRadius: 8,
-    padding: 15,
-    alignItems: 'center',
-    marginBottom: 15,
-  },
-  buttonDisabled: {
-    backgroundColor: '#CCCCCC',
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  loginContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-  loginText: {
-    color: '#666666',
-    fontSize: 16,
-  },
-  loginLink: {
-    color: '#007BFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-});
 
 export default RegisterScreen;

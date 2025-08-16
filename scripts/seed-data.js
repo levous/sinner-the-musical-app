@@ -32,7 +32,7 @@ const testUsers = [
     uid: 'test-user-2', 
     email: 'user2@test.com',
     password: 'password123',
-    displayName: 'Test User Two',
+    displayName: 'Test User Twoey',
     role: 'user'
   },
   {
@@ -111,6 +111,16 @@ const testMessages = [
     id: 'message-3',
     userId: 'test-admin',
     content: 'Welcome to the Sinner The Musical community forum! Please keep all discussions respectful and on-topic.',
+    parentId: null,
+    status: 'active',
+    createdAt: new Date('2024-01-08T12:00:00Z'),
+    updatedAt: new Date('2024-01-08T12:00:00Z'),
+    replies: []
+  },
+  {
+    id: 'message-4',
+    userId: 'test-user-2',
+    content: 'This show needs to go global.',
     parentId: null,
     status: 'active',
     createdAt: new Date('2024-01-08T12:00:00Z'),

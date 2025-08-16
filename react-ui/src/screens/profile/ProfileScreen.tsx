@@ -3,12 +3,12 @@ import {
   View,
   Text,
   TouchableOpacity,
-  StyleSheet,
   Alert,
   ActivityIndicator,
   Image,
 } from 'react-native';
 import { useAuth } from '../../store/AuthContext';
+import { useTheme } from '../../theme/ThemeProvider';
 
 interface ProfileScreenProps {
   navigation?: any; // Will be properly typed when stack navigation is implemented
@@ -16,6 +16,7 @@ interface ProfileScreenProps {
 
 const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
   const { user, signOut, loading } = useAuth();
+  const theme = useTheme();
 
   const handleSignOut = async () => {
     Alert.alert(
@@ -40,159 +41,95 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
 
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#007BFF" />
+      <View style={[theme.components.container, { justifyContent: 'center', alignItems: 'center' }]}>
+        <ActivityIndicator size="large" color={theme.colors.primary} />
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Profile</Text>
+    <View style={theme.components.container}>
+      <View style={theme.components.header}>
+        <Text style={theme.components.title}>Profile</Text>
         <TouchableOpacity 
-          style={styles.editButton}
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.2)',
+            paddingHorizontal: 16,
+            paddingVertical: 8,
+            borderRadius: theme.borderRadius.xl,
+          }}
           onPress={() => navigation?.navigate?.('ProfileEdit')}
         >
-          <Text style={styles.editButtonText}>Edit</Text>
+          <Text style={[theme.typography.bodyMedium, { color: theme.colors.white, fontWeight: '600' }]}>Edit</Text>
         </TouchableOpacity>
       </View>
 
-      <View style={styles.content}>
+      <View style={theme.components.content}>
         {/* Profile Photo */}
-        <View style={styles.photoSection}>
+        <View style={{ alignItems: 'center', marginBottom: theme.spacing.xxl }}>
           {user?.profilePhotoURL ? (
-            <Image source={{ uri: user.profilePhotoURL }} style={styles.profilePhoto} />
+            <Image 
+              source={{ uri: user.profilePhotoURL }} 
+              style={{
+                width: 100,
+                height: 100,
+                borderRadius: theme.borderRadius.full,
+                borderWidth: 3,
+                borderColor: theme.colors.primary,
+              }} 
+            />
           ) : (
-            <View style={styles.placeholderPhoto}>
-              <Text style={styles.placeholderText}>No Photo</Text>
+            <View style={{
+              width: 100,
+              height: 100,
+              borderRadius: theme.borderRadius.full,
+              backgroundColor: theme.colors.gray300,
+              justifyContent: 'center',
+              alignItems: 'center',
+              borderWidth: 2,
+              borderColor: theme.colors.border,
+            }}>
+              <Text style={[theme.typography.caption, { textAlign: 'center' }]}>No Photo</Text>
             </View>
           )}
         </View>
-        <View style={styles.profileInfo}>
-          <Text style={styles.label}>Display Name</Text>
-          <Text style={styles.value}>{user?.displayName || 'Not set'}</Text>
+        
+        <View style={theme.components.card}>
+          <Text style={theme.components.label}>Display Name</Text>
+          <Text style={theme.components.value}>{user?.displayName || 'Not set'}</Text>
         </View>
 
-        <View style={styles.profileInfo}>
-          <Text style={styles.label}>Email</Text>
-          <Text style={styles.value}>{user?.email}</Text>
+        <View style={theme.components.card}>
+          <Text style={theme.components.label}>Email</Text>
+          <Text style={theme.components.value}>{user?.email}</Text>
         </View>
 
-        <View style={styles.profileInfo}>
-          <Text style={styles.label}>Role</Text>
-          <Text style={styles.value}>{user?.role || 'user'}</Text>
+        <View style={theme.components.card}>
+          <Text style={theme.components.label}>Role</Text>
+          <Text style={theme.components.value}>{user?.role || 'user'}</Text>
         </View>
 
-        <View style={styles.profileInfo}>
-          <Text style={styles.label}>Status</Text>
-          <Text style={styles.value}>{user?.status || 'active'}</Text>
+        <View style={theme.components.card}>
+          <Text style={theme.components.label}>Status</Text>
+          <Text style={theme.components.value}>{user?.status || 'active'}</Text>
         </View>
 
-        <TouchableOpacity style={styles.signOutButton} onPress={handleSignOut}>
-          <Text style={styles.signOutButtonText}>Sign Out</Text>
+        <TouchableOpacity 
+          style={[
+            theme.components.button,
+            { 
+              backgroundColor: theme.colors.danger,
+              marginTop: theme.spacing.xl 
+            }
+          ]} 
+          onPress={handleSignOut}
+        >
+          <Text style={theme.components.buttonText}>Sign Out</Text>
         </TouchableOpacity>
       </View>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 20,
-    paddingTop: 60,
-    backgroundColor: '#007BFF',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    flex: 1,
-    textAlign: 'center',
-  },
-  editButton: {
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-  },
-  editButtonText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  photoSection: {
-    alignItems: 'center',
-    marginBottom: 30,
-  },
-  profilePhoto: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    borderWidth: 3,
-    borderColor: '#007BFF',
-  },
-  placeholderPhoto: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: '#F0F0F0',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 2,
-    borderColor: '#DDDDDD',
-  },
-  placeholderText: {
-    color: '#666666',
-    fontSize: 12,
-    textAlign: 'center',
-  },
-  content: {
-    flex: 1,
-    padding: 20,
-  },
-  profileInfo: {
-    marginBottom: 20,
-    padding: 15,
-    backgroundColor: '#FAFAFA',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#EEEEEE',
-  },
-  label: {
-    fontSize: 14,
-    color: '#666666',
-    marginBottom: 5,
-    fontWeight: '600',
-  },
-  value: {
-    fontSize: 16,
-    color: '#333333',
-  },
-  signOutButton: {
-    backgroundColor: '#DC3545',
-    borderRadius: 8,
-    padding: 15,
-    alignItems: 'center',
-    marginTop: 20,
-  },
-  signOutButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-});
 
 export default ProfileScreen;
