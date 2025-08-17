@@ -45,6 +45,7 @@ const helmet_1 = __importDefault(require("helmet"));
 const photos_1 = require("./routes/photos");
 const users_1 = require("./routes/users");
 const test_1 = require("./routes/test");
+const messages_1 = __importDefault(require("./routes/messages"));
 const errorHandler_1 = require("./utils/errorHandler");
 admin.initializeApp();
 // API Express App (routed to "/api")
@@ -72,6 +73,7 @@ app.get('/health', (req, res) => {
 app.use('/test', test_1.testRouter);
 app.use('/photos', photos_1.photosRouter);
 app.use('/users', users_1.usersRouter);
+app.use('/messages', messages_1.default);
 // Error handling
 app.use(errorHandler_1.notFoundHandler);
 app.use(errorHandler_1.errorHandler);

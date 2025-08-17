@@ -268,30 +268,76 @@ reports/{reportId}
 
 ### Phase 3: Social Features (API-driven) (Weeks 4-5)
 1. **Message Forum API Development**
-   - [ ] Message CRUD API endpoints
-   - [ ] Reply functionality (one-level threading)
-   - [ ] Message reporting API endpoints
-   - [ ] Real-time message updates (websockets/polling)
+   - [x] Create MessageService business logic layer
+     - [x] Message CRUD operations
+     - [x] One-level reply threading system
+     - [x] Message validation and sanitization
+     - [x] Message reporting functionality
+   - [x] Create message types and interfaces
+     - [x] UserMessage interface with reply support
+     - [x] Message input/output DTOs
+     - [x] Pagination interfaces for messages
+   - [x] Implement message API routes
+     - [x] POST /messages - Create new message
+     - [x] GET /messages - Get all messages with pagination
+     - [x] GET /messages/:messageId - Get specific message with replies
+     - [x] PUT /messages/:messageId - Update message (author only)
+     - [x] DELETE /messages/:messageId - Delete message (author only)
+     - [x] POST /messages/:messageId/reply - Reply to message
+     - [x] POST /messages/:messageId/report - Report message
+   - [x] Add message validation schemas
+     - [x] Message creation validation
+     - [x] Reply creation validation
+     - [x] Message update validation
+     - [x] Report validation for messages
 
 2. **Message Forum Client Integration**
-   - [ ] Message creation UI with API integration
-   - [ ] Thread view with one-level replies
-   - [ ] Reply functionality UI
-   - [ ] Message editing/deletion with API calls
-   - [ ] Real-time updates implementation
+   - [ ] Create message forum screen structure
+     - [ ] MessageForumScreen component
+     - [ ] MessageCard component for individual messages
+     - [ ] ReplyCard component for replies
+     - [ ] MessageComposer component for new messages
+   - [ ] Implement message API client
+     - [ ] Message CRUD API calls in services/api/messages.ts
+     - [ ] Error handling for message operations
+     - [ ] Optimistic updates for better UX
+   - [ ] Add message forum navigation
+     - [ ] Add Messages tab to bottom navigation
+     - [ ] Message detail screen for thread view
+     - [ ] Reply composition screen
+   - [ ] Implement message features
+     - [ ] Message creation with validation
+     - [ ] Reply functionality with thread view
+     - [ ] Message editing (author only)
+     - [ ] Message deletion with confirmation
+     - [ ] Message reporting functionality
+     - [ ] Pull-to-refresh for message list
+     - [ ] Infinite scroll for message pagination
 
-3. **Social Discovery (API-driven)**
-   - [ ] User discovery API endpoints
-   - [ ] All users list with search (API integration)
-   - [ ] User profile viewing (API integration)
-   - [ ] Combined photo wall API (all users)
-   - [ ] Photo filtering and sorting (API-driven)
+3. **User Discovery API Development**
+   - [x] Create UserDiscoveryService
+     - [x] Get all users with search functionality
+     - [x] User profile access control
+     - [x] Privacy-aware user listing
+   - [x] Implement user discovery routes
+     - [x] GET /users - Get all users with search and pagination
+     - [x] GET /users/search?q={query} - Search users by name/email
+     - [x] GET /users/:userId/profile - Get public user profile
+   - [ ] User discovery client integration
+     - [ ] Create UserDiscoveryScreen
+     - [ ] UserCard component for user list
+     - [ ] User search functionality
+     - [ ] Navigation to user profiles
+     - [ ] Integration with existing ProfileScreen
 
-4. **Content Reporting (API-driven)**
-   - [ ] Report submission API endpoints
-   - [ ] Report photo functionality with API
-   - [ ] Report message functionality with API
-   - [ ] User feedback system after reporting
+4. **Enhanced Content Reporting**
+   - [ ] Extend existing photo reporting
+     - [ ] Add user feedback after reporting
+     - [ ] Report status tracking
+   - [x] Message reporting (handled in Message Forum API)
+   - [ ] Report management for users
+     - [ ] View own submitted reports
+     - [ ] Report status updates
 
 ### Phase 4: Admin Features (API-driven) (Week 6)
 1. **Admin API Development**

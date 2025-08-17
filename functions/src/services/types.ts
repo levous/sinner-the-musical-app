@@ -1,5 +1,5 @@
 import { UserRecord } from 'firebase-admin/auth';
-import { User, Photo, ApiResponse, PaginatedResponse } from '../types';
+import { User, Photo, UserMessage, ApiResponse, PaginatedResponse } from '../types';
 
 // Service Error Types
 export class ServiceError extends Error {
@@ -105,6 +105,8 @@ export interface IUserService {
   getUserProfile(user: UserRecord): Promise<User>;
   updateUserProfile(user: UserRecord, updates: UpdateUserProfileInput): Promise<void>;
   getPublicProfile(userId: string): Promise<User>;
+  getAllUsers(pagination: PaginationInput, searchQuery?: string): Promise<PaginatedResponse<User>>;
+  searchUsers(searchQuery: string, pagination: PaginationInput): Promise<PaginatedResponse<User>>;
 }
 
 export interface IPhotoService {
@@ -117,4 +119,27 @@ export interface IPhotoService {
   updatePhoto(photoId: string, user: UserRecord, updates: PhotoUpdateInput): Promise<ApiResponse>;
   deletePhoto(photoId: string, user: UserRecord): Promise<ApiResponse>;
   reportPhoto(photoId: string, user: UserRecord, reason: string, notes: string | null): Promise<ApiResponse>;
+}
+
+// Message Service Types
+export interface MessageCreateInput {
+  content: string;
+}
+
+export interface MessageUpdateInput {
+  content: string;
+}
+
+export interface MessageReplyInput {
+  content: string;
+}
+
+export interface IMessageService {
+  createMessage(user: UserRecord, input: MessageCreateInput): Promise<ApiResponse<{ id: string }>>;
+  getAllMessages(user: UserRecord | null, pagination: PaginationInput): Promise<PaginatedResponse<UserMessage>>;
+  getMessageById(messageId: string, user: UserRecord | null): Promise<ApiResponse<UserMessage>>;
+  updateMessage(messageId: string, user: UserRecord, updates: MessageUpdateInput): Promise<ApiResponse>;
+  deleteMessage(messageId: string, user: UserRecord): Promise<ApiResponse>;
+  replyToMessage(parentMessageId: string, user: UserRecord, input: MessageReplyInput): Promise<ApiResponse<{ id: string }>>;
+  reportMessage(messageId: string, user: UserRecord, reason: string, notes: string): Promise<ApiResponse>;
 }

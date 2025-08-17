@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.reportSchema = exports.paginationSchema = exports.photoIdSchema = exports.photoUpdateSchema = exports.photoFileUploadSchema = exports.photoUploadSchema = exports.validateQuery = exports.validateParams = exports.validateRequest = void 0;
+exports.messageIdSchema = exports.messageReplySchema = exports.messageUpdateSchema = exports.messageCreateSchema = exports.reportSchema = exports.paginationSchema = exports.photoIdSchema = exports.photoUpdateSchema = exports.photoFileUploadSchema = exports.photoUploadSchema = exports.validateQuery = exports.validateParams = exports.validateRequest = void 0;
 const Joi = __importStar(require("joi"));
 const validateRequest = (schema) => {
     return (req, res, next) => {
@@ -89,5 +89,18 @@ exports.paginationSchema = Joi.object({
 exports.reportSchema = Joi.object({
     reason: Joi.string().required(),
     notes: Joi.string(),
+});
+// Message validation schemas
+exports.messageCreateSchema = Joi.object({
+    content: Joi.string().trim().min(1).max(1000).required(),
+});
+exports.messageUpdateSchema = Joi.object({
+    content: Joi.string().trim().min(1).max(1000).required(),
+});
+exports.messageReplySchema = Joi.object({
+    content: Joi.string().trim().min(1).max(1000).required(),
+});
+exports.messageIdSchema = Joi.object({
+    messageId: Joi.string().required(),
 });
 //# sourceMappingURL=validation.js.map

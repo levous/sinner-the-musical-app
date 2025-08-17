@@ -3,11 +3,13 @@ import { UserRecord } from 'firebase-admin/auth';
 import { 
   IUserService, 
   UpdateUserProfileInput,
+  PaginationInput,
   NotFoundError,
   AuthorizationError,
   ServiceError
 } from './types';
-import { User } from '../types';
+import { User, PaginatedResponse } from '../types';
+import { convertTimestamps } from '../utils/firebaseUtils';
 
 export class UserService implements IUserService {
   
@@ -97,6 +99,144 @@ export class UserService implements IUserService {
       }
       console.error('Error fetching user by UID:', error);
       throw new ServiceError('Failed to fetch user', 500);
+    }
+  }
+
+  async getAllUsers(pagination: PaginationInput, searchQuery?: string): Promise<PaginatedResponse<User>> {
+    try {
+      const db = admin.firestore();
+      const { page = 1, limit = 20 } = pagination;
+      
+      const pageNum = Math.max(1, page);
+      const limitNum = Math.min(50, Math.max(1, limit));
+      const offset = (pageNum - 1) * limitNum;
+
+      let query = db.collection('users')
+        .where('status', '==', 'active')
+        .where('isProfilePublic', '==', true);
+
+      // Apply search filter if provided
+      if (searchQuery && searchQuery.trim().length > 0) {
+        const searchTerm = searchQuery.trim().toLowerCase();
+        // Note: This is a simple search. For better search functionality, 
+        // consider using Algolia or similar search service
+        query = query.where('displayName', '>=', searchTerm)
+                    .where('displayName', '<=', searchTerm + '\uf8ff');
+      }
+
+      const [snapshot, totalSnapshot] = await Promise.all([
+        query
+          .orderBy('displayName')
+          .offset(offset)
+          .limit(limitNum)
+          .get(),
+        query.count().get()
+      ]);
+
+      const users = snapshot.docs.map(doc => ({
+        uid: doc.id,
+        ...convertTimestamps(doc.data())
+      })) as User[];
+
+      const total = totalSnapshot.data().count;
+      const totalPages = Math.ceil(total / limitNum);
+
+      return {
+        success: true,
+        data: users,
+        pagination: {
+          page: pageNum,
+          limit: limitNum,
+          total,
+          totalPages,
+          hasNext: pageNum < totalPages,
+          hasPrev: pageNum > 1
+        }
+      };
+    } catch (error) {
+      console.error('Error fetching all users:', error);
+      throw new ServiceError('Failed to fetch users', 500);
+    }
+  }
+
+  async searchUsers(searchQuery: string, pagination: PaginationInput): Promise<PaginatedResponse<User>> {
+    try {
+      if (!searchQuery || searchQuery.trim().length === 0) {
+        return this.getAllUsers(pagination);
+      }
+
+      const db = admin.firestore();
+      const { page = 1, limit = 20 } = pagination;
+      
+      const pageNum = Math.max(1, page);
+      const limitNum = Math.min(50, Math.max(1, limit));
+      const offset = (pageNum - 1) * limitNum;
+
+      const searchTerm = searchQuery.trim().toLowerCase();
+
+      // Search by display name and email
+      const [displayNameSnapshot, emailSnapshot] = await Promise.all([
+        db.collection('users')
+          .where('status', '==', 'active')
+          .where('isProfilePublic', '==', true)
+          .where('displayName', '>=', searchTerm)
+          .where('displayName', '<=', searchTerm + '\uf8ff')
+          .orderBy('displayName')
+          .limit(limitNum)
+          .get(),
+        db.collection('users')
+          .where('status', '==', 'active')
+          .where('isProfilePublic', '==', true)
+          .where('email', '>=', searchTerm)
+          .where('email', '<=', searchTerm + '\uf8ff')
+          .orderBy('email')
+          .limit(limitNum)
+          .get()
+      ]);
+
+      // Combine results and remove duplicates
+      const userMap = new Map();
+      
+      displayNameSnapshot.docs.forEach(doc => {
+        const userData = {
+          uid: doc.id,
+          ...convertTimestamps(doc.data())
+        } as User;
+        userMap.set(doc.id, userData);
+      });
+
+      emailSnapshot.docs.forEach(doc => {
+        if (!userMap.has(doc.id)) {
+          const userData = {
+            uid: doc.id,
+            ...convertTimestamps(doc.data())
+          } as User;
+          userMap.set(doc.id, userData);
+        }
+      });
+
+      const users = Array.from(userMap.values())
+        .sort((a, b) => a.displayName.localeCompare(b.displayName))
+        .slice(offset, offset + limitNum);
+
+      const total = userMap.size;
+      const totalPages = Math.ceil(total / limitNum);
+
+      return {
+        success: true,
+        data: users,
+        pagination: {
+          page: pageNum,
+          limit: limitNum,
+          total,
+          totalPages,
+          hasNext: pageNum < totalPages,
+          hasPrev: pageNum > 1
+        }
+      };
+    } catch (error) {
+      console.error('Error searching users:', error);
+      throw new ServiceError('Failed to search users', 500);
     }
   }
 }

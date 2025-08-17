@@ -38,6 +38,8 @@ export interface UserMessage {
   createdAt: Date;
   updatedAt: Date;
   replies: UserMessage[];
+  // commented for now because we're only supporting two levels of depth
+  // ancestorIds: string[]; // Optional: IDs of all ancestor messages for easier threading and retrieval
 }
 
 export interface ContentReport {

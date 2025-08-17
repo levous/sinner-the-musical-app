@@ -173,48 +173,232 @@ for (let i = 1; i <= 103; i++) {
   });
 }
 
-const testMessages = [
-  {
-    id: 'message-1',
-    userId: 'test-user-1',
-    content: 'So excited for opening night! Break a leg everyone! 🎭',
-    parentId: null,
-    status: 'active',
-    createdAt: new Date('2024-01-10T09:00:00Z'),
-    updatedAt: new Date('2024-01-10T09:00:00Z'),
-    replies: []
-  },
-  {
-    id: 'message-2',
-    userId: 'test-user-2',
-    content: 'Thank you! The rehearsals have been amazing. Can\'t wait to perform!',
-    parentId: 'message-1',
-    status: 'active',
-    createdAt: new Date('2024-01-10T09:15:00Z'),
-    updatedAt: new Date('2024-01-10T09:15:00Z'),
-    replies: []
-  },
-  {
-    id: 'message-3',
-    userId: 'test-admin',
-    content: 'Welcome to the Sinner The Musical community forum! Please keep all discussions respectful and on-topic.',
-    parentId: null,
-    status: 'active',
-    createdAt: new Date('2024-01-08T12:00:00Z'),
-    updatedAt: new Date('2024-01-08T12:00:00Z'),
-    replies: []
-  },
-  {
-    id: 'message-4',
-    userId: 'test-user-2',
-    content: 'This show needs to go global.',
-    parentId: null,
-    status: 'active',
-    createdAt: new Date('2024-01-08T12:00:00Z'),
-    updatedAt: new Date('2024-01-08T12:00:00Z'),
-    replies: []
-  }
+// Generate 200 diverse forum messages for Sinner The Musical community
+const messageTopics = [
+  // Performance & Rehearsal
+  'Just finished an amazing rehearsal session!',
+  'The chemistry between the cast is incredible tonight',
+  'Anyone else getting nervous about opening night?',
+  'Break a leg everyone! Tonight\'s the night! 🎭',
+  'The costume fittings were absolutely stunning',
+  'Tech rehearsal went so smoothly today',
+  'The orchestra sounds phenomenal during run-through',
+  'Stage makeup tips for dramatic scenes?',
+  'Quick costume change practice paying off!',
+  'The lighting design creates such an atmosphere',
+  
+  // Character Discussion
+  'I love how complex the character development is',
+  'The moral dilemmas in this show are so thought-provoking',
+  'Each character\'s redemption arc hits differently',
+  'The villain songs are absolutely fire 🔥',
+  'Character motivations are so well written',
+  'Love the character interactions in Act 2',
+  'The ensemble work brings everything together',
+  'Character costumes perfectly match their personalities',
+  'The transformation scenes are powerful',
+  'Backstory depth makes each role meaningful',
+  
+  // Music & Songs
+  'That final song always gives me chills',
+  'The harmonies in the opening number are gorgeous',
+  'Orchestra pit sounds incredible from backstage',
+  'Anyone else obsessed with the duet in Act 1?',
+  'The music direction this season is outstanding',
+  'Vocal warm-ups before each show are essential',
+  'The piano accompaniment is beautifully arranged',
+  'Love how the music builds emotional tension',
+  'The reprises hit so much harder in context',
+  'Sheet music practice sessions anyone?',
+  
+  // Behind the Scenes
+  'Set construction crew deserves major props!',
+  'The sound tech team works absolute magic',
+  'Props department outdid themselves this time',
+  'Stage management keeps everything running perfectly',
+  'Wardrobe team handles quick changes like pros',
+  'Hair and makeup transformations are incredible',
+  'Box office reports are looking fantastic!',
+  'Marketing team\'s promotional work is paying off',
+  'Volunteer ushers make the experience special',
+  'Concession stand treats are perfect intermission fuel',
+  
+  // Audience & Community
+  'Standing ovation three nights in a row!',
+  'The audience connection tonight was electric',
+  'Community support has been overwhelming',
+  'Local news coverage was so positive',
+  'Seeing familiar faces in the audience each night',
+  'Post-show meet and greets are so heartwarming',
+  'Season subscribers are the backbone of theater',
+  'New audience members discovering live theater',
+  'Social media buzz is building momentum',
+  'Word of mouth recommendations spreading fast',
+  
+  // Personal Growth
+  'This show has pushed me beyond my comfort zone',
+  'Learning so much about myself through this role',
+  'Theater family bonds that last a lifetime',
+  'Confidence building with each performance',
+  'Grateful for this artistic growth opportunity',
+  'Finding new depths in my craft',
+  'The discipline of daily practice pays off',
+  'Collaboration skills improving with each rehearsal',
+  'Stage presence developing naturally over time',
+  'This experience is transforming my artistry',
+  
+  // Technical Appreciation
+  'Sound design creates such immersive moments',
+  'Lighting cues are perfectly timed tonight',
+  'Set pieces move so smoothly during scene changes',
+  'Costume durability through multiple shows impressive',
+  'Microphone placement working flawlessly',
+  'Special effects add such dramatic impact',
+  'Video projections enhance the storytelling',
+  'Fog machines create perfect atmospheric moments',
+  'Follow spot operators are artists themselves',
+  'Technical rehearsals teach patience and precision',
+  
+  // Show Business
+  'Regional theater scene is so vibrant right now',
+  'Professional guest artists bring new energy',
+  'Audition process was incredibly thorough',
+  'Director\'s vision coming together beautifully',
+  'Choreography challenges us in the best ways',
+  'Voice coaching sessions improving technique',
+  'Acting workshops between shows are valuable',
+  'Industry connections forming naturally',
+  'Performance reviews highlighting our strengths',
+  'Theater education programs inspiring next generation',
+  
+  // Emotional Impact
+  'This story resonates deeply with current times',
+  'Themes of redemption speak to everyone',
+  'Powerful messages about human nature',
+  'The emotional journey leaves audiences speechless',
+  'Cathartic moments in every performance',
+  'Hope and healing through musical theater',
+  'Universal truths explored through song',
+  'Life lessons embedded in beautiful melodies',
+  'Transformation possible for every character',
+  'Art reflecting real human struggles and triumphs'
 ];
+
+const testMessages = [];
+
+// Generate messages with nested replies (2 levels deep max)
+let messageCounter = 1;
+
+// First, create top-level messages (about 120-140 messages)
+for (let i = 1; i <= 140; i++) {
+  const randomUserId = userIds[Math.floor(Math.random() * userIds.length)];
+  const randomTopic = messageTopics[Math.floor(Math.random() * messageTopics.length)];
+  
+  // Create realistic timestamps spread over 3 months
+  const baseDate = new Date('2024-01-01');
+  const randomDays = Math.floor(Math.random() * 90); // 3 months
+  const randomHours = Math.floor(Math.random() * 24);
+  const randomMinutes = Math.floor(Math.random() * 60);
+  const messageDate = new Date(baseDate.getTime() + (randomDays * 24 * 60 * 60 * 1000) + (randomHours * 60 * 60 * 1000) + (randomMinutes * 60 * 1000));
+  
+  let content = randomTopic;
+  
+  // Add some variety with emojis and longer content for some messages
+  if (Math.random() < 0.2) { // 20% chance of emoji
+    const emojis = ['🎭', '🎪', '🌟', '✨', '🎵', '🎶', '👏', '🔥', '💯', '❤️'];
+    content += ' ' + emojis[Math.floor(Math.random() * emojis.length)];
+  }
+  
+  if (Math.random() < 0.15) { // 15% chance of longer content
+    const extensions = [
+      ' This show has really changed my perspective on theater.',
+      ' The community here is absolutely amazing.',
+      ' Can\'t wait to see what\'s next for this production.',
+      ' Every night brings new discoveries in performance.',
+      ' The artistic collaboration is inspiring.',
+      ' These experiences will stay with me forever.',
+      ' Theater truly brings people together.',
+      ' The creative process never ceases to amaze me.',
+      ' Live performance has such unique energy.',
+      ' This cast and crew are like family.'
+    ];
+    content += extensions[Math.floor(Math.random() * extensions.length)];
+  }
+  
+  testMessages.push({
+    id: `message-${messageCounter}`,
+    userId: randomUserId,
+    userName: testUsers.find(u => u.uid === randomUserId)?.displayName || 'Unknown User',
+    content: content,
+    parentId: null,
+    status: 'active',
+    contentFlag: [],
+    createdAt: admin.firestore.Timestamp.fromDate(messageDate),
+    updatedAt: admin.firestore.Timestamp.fromDate(messageDate),
+    replies: []
+  });
+  
+  messageCounter++;
+}
+
+// Now add replies to existing messages to reach 200 total messages
+while (messageCounter <= 200) {
+  // Pick a random top-level message to reply to
+  const parentMessage = testMessages[Math.floor(Math.random() * testMessages.length)];
+  const randomUserId = userIds[Math.floor(Math.random() * userIds.length)];
+  const randomTopic = messageTopics[Math.floor(Math.random() * messageTopics.length)];
+  
+  // Create timestamp after parent message
+  const parentDate = parentMessage.createdAt.toDate();
+  const replyDelay = Math.floor(Math.random() * 7 * 24 * 60 * 60 * 1000); // Up to 7 days later
+  const replyDate = new Date(parentDate.getTime() + replyDelay);
+  
+  // Generate contextual reply content
+  const replyTypes = [
+    'Absolutely agree! ' + randomTopic.toLowerCase(),
+    'That\'s so true! ' + randomTopic,
+    'I feel the same way about this',
+    'Thanks for sharing! ' + randomTopic.toLowerCase(),
+    'Couldn\'t have said it better myself',
+    'This resonates with me too',
+    'Great point! ' + randomTopic.toLowerCase(),
+    'I\'ve had similar experiences',
+    'This is exactly what I needed to hear',
+    'So well said! ' + randomTopic.toLowerCase(),
+    'I\'ve been thinking about this too',
+    'Perfectly captured my feelings',
+    'This is why I love this community',
+    'Exactly what I was going to say',
+    'You articulated this beautifully'
+  ];
+  
+  let replyContent = replyTypes[Math.floor(Math.random() * replyTypes.length)];
+  
+  // Add emojis to some replies
+  if (Math.random() < 0.25) { // 25% chance of emoji in replies
+    const emojis = ['🎭', '👏', '✨', '❤️', '🌟', '🎵', '💯'];
+    replyContent += ' ' + emojis[Math.floor(Math.random() * emojis.length)];
+  }
+  
+  // Create the reply object
+  const reply = {
+    id: `message-${messageCounter}`,
+    userId: randomUserId,
+    userName: testUsers.find(u => u.uid === randomUserId)?.displayName || 'Unknown User',
+    content: replyContent,
+    parentId: parentMessage.id,
+    status: 'active',
+    contentFlag: [],
+    createdAt: admin.firestore.Timestamp.fromDate(replyDate),
+    updatedAt: admin.firestore.Timestamp.fromDate(replyDate),
+    replies: []
+  };
+  
+  // Add the reply to the parent message's replies array
+  parentMessage.replies.push(reply);
+  
+  messageCounter++;
+}
 
 async function createTestUsers() {
   console.log('📝 Creating test users...');
