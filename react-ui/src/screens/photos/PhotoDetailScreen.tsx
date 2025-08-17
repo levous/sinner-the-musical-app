@@ -4,7 +4,6 @@ import {
   Text,
   StyleSheet,
   Image,
-  ScrollView,
   TouchableOpacity,
   Alert,
   Dimensions,
@@ -13,6 +12,7 @@ import {
 } from 'react-native';
 import { useAuth } from '../../store/AuthContext';
 import { getPhotoDetails, updatePhotoCaption, deletePhoto } from '../../services/api';
+import { PhotosApiService } from '../../services/api/photos';
 import { Photo } from '../../types';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import { Modal } from 'react-native';
@@ -43,9 +43,11 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
   const { user } = useAuth();
   const [photo, setPhoto] = useState<Photo | null>(photoParam);
   const [loading, setLoading] = useState(true);
+  const [imageLoading, setImageLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [isReported, setIsReported] = useState(false);
   const [caption, setCaption] = useState('');
   const [isModalVisible, setIsModalVisible] = useState(false);
   
@@ -55,12 +57,19 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
         console.log('No photoId provided');
         return;
       }
+      if (photo != null) {
+        // Photo details already provided via params, skipping fetch
+        setLoading(false);
+        return;
+      }
+
       try {
         console.log('Fetching details for photoId:', photoId);
         const response = await getPhotoDetails(photoId);
         console.log('  details:', response);
-        setPhoto(response.data.data);
-        setCaption(response.data.caption);
+        const photoData: Photo = response.data.data;
+        setPhoto(photoData);
+        setCaption(photoData.caption);
       } catch (err) {
         setError('Failed to fetch photo details');
       } finally {
@@ -112,9 +121,16 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
     );
   };
 
-  const submitReport = (_reason: string) => {
-    // TODO: Implement photo reporting
-    Alert.alert('Thank you', 'Your report has been submitted for review.');
+  const submitReport = async (_reason: string) => {
+    try {
+      const photosApiService = new PhotosApiService();
+      await photosApiService.reportPhoto(photoId!, _reason, '');
+      setIsReported(true);
+      Alert.alert('Thank you', 'Your report has been submitted for review.');
+    } catch (error) {
+      console.error('Error reporting photo:', error);
+      Alert.alert('Error', 'Failed to submit report');
+    } 
   };
 
   const handleUpdateCaption = async () => {
@@ -154,11 +170,6 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
           <Text style={styles.backButtonText}>← Back</Text>
         </TouchableOpacity>
         <View style={styles.headerActions}>
-          {!isOwner && (
-            <TouchableOpacity style={styles.reportButton} onPress={handleReport}>
-              <Text style={styles.reportButtonText}>Report</Text>
-            </TouchableOpacity>
-          )}
           {isOwner && (
             <TouchableOpacity
               style={[styles.deleteButton, isDeleting && styles.disabledButton]}
@@ -192,11 +203,20 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
       </Modal>
       <TouchableOpacity onPress={() => { setIsModalVisible(true); }}>
         <View style={styles.imageContainer}>
-          
+            {imageLoading && (
+              <ActivityIndicator
+                style={StyleSheet.absoluteFill}
+                size="large"
+                color="#ffffff"
+              />
+            )}
             <Image
               source={{ uri: photo.imageURL }}
               style={styles.photo}
               resizeMode="contain"
+              onLoadStart={() => setImageLoading(true)}
+              onLoadEnd={() => setImageLoading(false)}
+              onError={() => setImageLoading(false)}
             />
         
         </View>
@@ -232,6 +252,15 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
           </Text>
         </View>
       </View>
+
+      {isReported && (
+        <Text style={styles.reportedText}>Reported! (An admin will review shortly)</Text>
+      )}
+      {!isOwner && !isReported && (
+        <TouchableOpacity style={styles.floatingReportButton} onPress={handleReport}>
+          <Text style={styles.floatingReportButtonText}>⚠ Report</Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 };
@@ -262,16 +291,38 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 10,
   },
-  reportButton: {
-    backgroundColor: '#FF6B6B',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 15,
-  },
-  reportButtonText: {
+  reportedText: {
+    position: 'absolute',
+    bottom: 30,
+    right: 20,
     color: '#FFFFFF',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600',
+  },
+  floatingReportButton: {
+    position: 'absolute',
+    bottom: 30,
+    right: 20,
+
+    borderRadius: 28,
+    backgroundColor: '#948440ff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 4.65,
+  },
+  floatingReportButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: 'thin',
+    paddingHorizontal: 12,
+    paddingVertical: 4,
   },
   deleteButton: {
     backgroundColor: '#DC3545',

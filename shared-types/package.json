@@ -1,0 +1,23 @@
+{
+  "name": "@sinner/shared-types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types for Sinner Firebase project",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "clean": "rm -rf dist",
+    "prepublish": "npm run clean && npm run build"
+  },
+  "keywords": ["typescript", "firebase", "sinner", "types"],
+  "author": "Rusty Zarse",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "files": [
+    "dist/**/*"
+  ]
+}

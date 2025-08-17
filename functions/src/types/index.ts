@@ -1,31 +1,4 @@
-export interface User {
-  uid: string;
-  displayName: string;
-  email: string;
-  profilePhotoURL: string;
-  role: 'user' | 'admin';
-  status: 'active' | 'deleted' | 'disabled';
-  createdAt: FirebaseFirestore.Timestamp;
-  updatedAt: FirebaseFirestore.Timestamp;
-  isProfilePublic: boolean;
-  allowPhotoDownload: boolean;
-}
-
-export interface Photo {
-  photoId: string;
-  userId: string;
-  userName: string;
-  imageURL: string;
-  thumbnailURL: string;
-  caption: string;
-  status: 'active' | 'deleted' | 'disabled';
-  createdAt: FirebaseFirestore.Timestamp;
-  updatedAt: FirebaseFirestore.Timestamp;
-  width: number;
-  height: number;
-  fileSize: number;
-  contentFlag?: any[];
-}
+export * from '@sinner/shared-types';
 
 export interface ApiResponse<T = any> {
   success: boolean;

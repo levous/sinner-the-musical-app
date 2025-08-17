@@ -1,4 +1,5 @@
 import { apiClient, ApiResponse, PaginatedResponse } from './client';
+import { ContentReport }  from '../../types';
 
 export interface Photo {
   id: string;
@@ -30,11 +31,6 @@ export interface PhotoUploadRequest {
 
 export interface PhotoUpdateRequest {
   caption: string;
-}
-
-export interface ReportRequest {
-  reason: string;
-  notes?: string;
 }
 
 export interface PhotoListParams {
@@ -112,8 +108,8 @@ export class PhotosApiService {
   }
 
   // Report photo
-  async reportPhoto(photoId: string, data: ReportRequest): Promise<void> {
-    const response = await apiClient.post(`/photos/${photoId}/report`, data);
+  async reportPhoto(photoId: string, reason: string, notes: string): Promise<void> {
+    const response = await apiClient.post(`/photos/${photoId}/report`, {reason, notes});
     if (!response.success) {
       throw new Error(response.message || 'Failed to report photo');
     }

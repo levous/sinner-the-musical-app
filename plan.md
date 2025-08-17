@@ -250,17 +250,21 @@ reports/{reportId}
    - [x] Photo detail view with zoom
    - [x] Delete own photos UI
    - [x] Integration with photo API endpoints
-   - [ ] API photo upload endpoint 
-     - [ ] receibes photo image data
-     - [ ] creates thumbnail
-     - [ ] stores photo and thumbnail urls and text data
-   - [ ] Integration with react native UI
+   - [x] API photo upload endpoint 
+     - [x] receives photo image data
+     - [x] creates thumbnail
+     - [x] stores photo and thumbnail urls and text data
+   - [x] Integration with react native UI
 
 5. **Navigation & State Management**
    - [x] Tab navigation setup
    - [x] React Context store configuration
    - [x] Error handling middleware
    - [x] Navigation implementation
+
+6. **Content Reporting**
+   - [x] Photo Report API
+   - [x] Remove photo from photo wall results when it contains a contentFlag from the current user
 
 ### Phase 3: Social Features (API-driven) (Weeks 4-5)
 1. **Message Forum API Development**

@@ -43,15 +43,19 @@ const admin = __importStar(require("firebase-admin"));
 const storage_1 = require("firebase-admin/storage");
 const uuid_1 = require("uuid");
 const sharp_1 = __importDefault(require("sharp"));
-function getEmulatorDownloadUrl(bucketName, filePath) {
-    const encoded = encodeURIComponent(filePath);
-    return `http://127.0.0.1:9199/v0/b/${bucketName}/o/${encoded}?alt=media`;
-}
+/**
+ * @deprecated Use StorageService.getPublicUrl() instead
+ * Legacy function - maintained for backward compatibility
+ */
 async function getStorageDownloadURL(bucketName, filePath) {
     const fileRef = (0, storage_1.getStorage)().bucket(bucketName).file(filePath);
     const downloadURL = await (0, storage_1.getDownloadURL)(fileRef);
     return downloadURL;
 }
+/**
+ * @deprecated Use StorageService.uploadImage() instead
+ * Legacy function - maintained for backward compatibility
+ */
 async function uploadPhotoToStorage(fileBuffer, userId, originalName) {
     var _a;
     try {
@@ -109,10 +113,6 @@ async function uploadPhotoToStorage(fileBuffer, userId, originalName) {
         await imageFile.makePublic();
         await thumbnailFile.makePublic();
         // Get public URLs
-        // const imageURL = `https://storage.googleapis.com/${bucket.name}/${fileName}`;
-        // const thumbnailURL = `https://storage.googleapis.com/${bucket.name}/${thumbnailName}`;
-        // const imageURL = getEmulatorDownloadUrl(bucket.name, fileName);
-        // const thumbnailURL = getEmulatorDownloadUrl(bucket.name, thumbnailName);
         const imageURL = (await getStorageDownloadURL(bucket.name, fileName)).toString();
         const thumbnailURL = (await getStorageDownloadURL(bucket.name, thumbnailName)).toString();
         return {
@@ -128,6 +128,10 @@ async function uploadPhotoToStorage(fileBuffer, userId, originalName) {
         throw new Error('Failed to upload photo');
     }
 }
+/**
+ * @deprecated Use StorageService.deleteFiles() instead
+ * Legacy function - maintained for backward compatibility
+ */
 async function deletePhotoFromStorage(imageURL, thumbnailURL) {
     try {
         // Extract file paths from URLs
