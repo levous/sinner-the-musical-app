@@ -61,5 +61,19 @@
     "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
     "hook_event_name": "SessionStart",
     "source": "startup"
+  },
+  {
+    "session_id": "b2a2669c-aff5-4924-9e7f-61db97755a9a",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/b2a2669c-aff5-4924-9e7f-61db97755a9a.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "SessionStart",
+    "source": "startup"
+  },
+  {
+    "session_id": "3ea9ef2f-53c9-4461-8409-e39978509628",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/3ea9ef2f-53c9-4461-8409-e39978509628.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "SessionStart",
+    "source": "startup"
   }
 ]

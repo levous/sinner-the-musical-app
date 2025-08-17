@@ -14,35 +14,52 @@ import {
 import { useAuth } from '../../store/AuthContext';
 import { getPhotoDetails, updatePhotoCaption, deletePhoto } from '../../services/api';
 import { Photo } from '../../types';
+import ImageViewer from 'react-native-image-zoom-viewer';
+import { Modal } from 'react-native';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+
+const LoadingView = () => (
+  <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+    <ActivityIndicator size="large" color="#FFFFFF" />
+  </View>
+);
 
 interface PhotoDetailScreenProps {
   navigation?: any;
   route?: {
     params?: {
       photoId?: string;
+      photo?: Photo;
     };
   };
 }
 
 const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route }) => {
+
+  const photoId = route?.params?.photoId;
+  const photoParam = route?.params?.photo as Photo | null;
+
   const { user } = useAuth();
-  const [photo, setPhoto] = useState<Photo | null>(null);
+  const [photo, setPhoto] = useState<Photo | null>(photoParam);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [caption, setCaption] = useState('');
-
-  const photoId = route?.params?.photoId;
-
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  
   useEffect(() => {
     const fetchPhotoDetails = async () => {
-      if (!photoId) return;
+      if (!photoId) {
+        console.log('No photoId provided');
+        return;
+      }
       try {
+        console.log('Fetching details for photoId:', photoId);
         const response = await getPhotoDetails(photoId);
-        setPhoto(response.data);
+        console.log('  details:', response);
+        setPhoto(response.data.data);
         setCaption(response.data.caption);
       } catch (err) {
         setError('Failed to fetch photo details');
@@ -158,21 +175,32 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
         </View>
       </View>
 
-      <ScrollView
-        style={styles.scrollView}
-        maximumZoomScale={3}
-        minimumZoomScale={1}
-        showsHorizontalScrollIndicator={false}
-        showsVerticalScrollIndicator={false}
-      >
+      <Modal visible={isModalVisible} transparent={true} onRequestClose={() => setIsModalVisible(false) }>
+        <ImageViewer
+          imageUrls={[{ url: photo.imageURL }]}
+          enableSwipeDown={true}
+          onSwipeDown={() => setIsModalVisible(false)}
+          loadingRender={() => (LoadingView())}
+        />
+        
+        <TouchableOpacity
+          style={{ position: 'absolute', top: 40, left: 20, padding: 10, backgroundColor: 'rgba(0,0,0,0.6)', borderRadius: 5 }}
+          onPress={() => setIsModalVisible(false)}
+        >
+          <Text style={{ color: '#fff', fontSize: 16 }}>Close</Text>
+        </TouchableOpacity>
+      </Modal>
+      <TouchableOpacity onPress={() => { setIsModalVisible(true); }}>
         <View style={styles.imageContainer}>
-          <Image
-            source={{ uri: photo.imageURL }}
-            style={styles.photo}
-            resizeMode="contain"
-          />
+          
+            <Image
+              source={{ uri: photo.imageURL }}
+              style={styles.photo}
+              resizeMode="contain"
+            />
+        
         </View>
-      </ScrollView>
+      </TouchableOpacity>
 
       <View style={styles.infoContainer}>
         {isEditing ? (
@@ -193,8 +221,11 @@ const PhotoDetailScreen: React.FC<PhotoDetailScreenProps> = ({ navigation, route
           </TouchableOpacity>
         )}
         <View style={styles.metadata}>
+          <Text style={styles.userName}>
+            {photo.userName || 'Unknown User'}
+          </Text>
           <Text style={styles.date}>
-            {new Date(photo.createdAt.seconds * 1000).toLocaleDateString()}
+            {photo.createdAt && new Date(photo.createdAt).toLocaleDateString()}
           </Text>
           <Text style={styles.dimensions}>
             {photo.width} × {photo.height}
@@ -303,6 +334,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  userName: {
+    color: '#ff98dbff',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
   date: {
     color: '#CCCCCC',

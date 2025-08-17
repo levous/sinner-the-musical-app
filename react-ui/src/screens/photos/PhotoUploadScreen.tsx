@@ -10,9 +10,9 @@ import {
   ScrollView,
   Dimensions,
 } from 'react-native';
-import { launchImageLibrary, launchCamera, MediaType } from 'react-native-image-picker';
+import { launchImageLibrary, launchCamera, MediaType, Asset } from 'react-native-image-picker';
 import { useAuth } from '../../store/AuthContext';
-import { uploadPhoto } from '../../services/api';
+import { uploadPhotoBase64 } from '../../services/api';
 import { useTheme } from '../../theme/ThemeProvider';
 import { ImageProcessor } from '../../utils/imageUtils';
 
@@ -22,6 +22,7 @@ const PhotoUploadScreen: React.FC = () => {
   const { } = useAuth();
   const theme = useTheme();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImageData, setSelectedImageData] = useState<Asset | null>(null);
   const [caption, setCaption] = useState('');
   const [isUploading, setIsUploading] = useState(false);
 
@@ -43,6 +44,7 @@ const PhotoUploadScreen: React.FC = () => {
       quality: 0.9 as any,
       maxWidth: 2000,
       maxHeight: 2000,
+      includeBase64: true,
     };
 
     launchCamera(options, (response) => {
@@ -50,6 +52,7 @@ const PhotoUploadScreen: React.FC = () => {
         const asset = response.assets[0];
         if (asset.uri) {
           setSelectedImage(asset.uri);
+          setSelectedImageData(asset);
         }
       }
     });
@@ -61,6 +64,7 @@ const PhotoUploadScreen: React.FC = () => {
       quality: 0.9 as any,
       maxWidth: 2000,
       maxHeight: 2000,
+      includeBase64: true,
     };
 
     launchImageLibrary(options, (response) => {
@@ -68,6 +72,7 @@ const PhotoUploadScreen: React.FC = () => {
         const asset = response.assets[0];
         if (asset.uri) {
           setSelectedImage(asset.uri);
+          setSelectedImageData(asset);
         }
       }
     });
@@ -86,18 +91,23 @@ const PhotoUploadScreen: React.FC = () => {
 
     try {
       setIsUploading(true);
-
-      const processedImage = await ImageProcessor.processPhotoForUpload(selectedImage);
-
-      const formData = new FormData();
-      formData.append('caption', caption.trim());
-      formData.append('photo', {
-        uri: processedImage.uri,
-        name: processedImage.name,
-        type: processedImage.type,
-      });
-
-      await uploadPhoto(formData);
+      
+      const fileName = selectedImageData?.fileName || `photo_${Date.now()}.jpg`;
+      const mimeType = selectedImageData?.type || 'image/jpeg';
+      
+      // Use base64 upload method to avoid FormData issues
+      if (selectedImageData?.base64) {
+        console.log('Using base64 upload method');
+        await uploadPhotoBase64(
+          selectedImageData.base64,
+          caption.trim(),
+          fileName,
+          mimeType
+        );
+      } else {
+        console.log('No base64 data available, cannot upload');
+        throw new Error('Image data not available. Please try selecting the photo again.');
+      }
 
       Alert.alert('Success', 'Photo uploaded successfully!', [
         { text: 'OK', onPress: () => resetForm() }
@@ -111,6 +121,7 @@ const PhotoUploadScreen: React.FC = () => {
 
   const resetForm = () => {
     setSelectedImage(null);
+    setSelectedImageData(null);
     setCaption('');
   };
 

@@ -40,6 +40,10 @@ export const photoUploadSchema = Joi.object({
   fileSize: Joi.number().required(),
 });
 
+export const photoFileUploadSchema = Joi.object({
+  caption: Joi.string().allow('').max(500),
+});
+
 export const photoUpdateSchema = Joi.object({
   caption: Joi.string().required(),
 });

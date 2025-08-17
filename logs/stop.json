@@ -110,5 +110,68 @@
     "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
     "hook_event_name": "Stop",
     "stop_hook_active": false
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "Stop",
+    "stop_hook_active": false
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "Stop",
+    "stop_hook_active": false
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "Stop",
+    "stop_hook_active": false
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "Stop",
+    "stop_hook_active": false
+  },
+  {
+    "session_id": "93f88c1e-d543-49b1-9dc7-c1b72d4254c3",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/93f88c1e-d543-49b1-9dc7-c1b72d4254c3.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "Stop",
+    "stop_hook_active": false
+  },
+  {
+    "session_id": "b2a2669c-aff5-4924-9e7f-61db97755a9a",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/b2a2669c-aff5-4924-9e7f-61db97755a9a.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "Stop",
+    "stop_hook_active": false
+  },
+  {
+    "session_id": "b2a2669c-aff5-4924-9e7f-61db97755a9a",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/b2a2669c-aff5-4924-9e7f-61db97755a9a.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "Stop",
+    "stop_hook_active": false
+  },
+  {
+    "session_id": "b2a2669c-aff5-4924-9e7f-61db97755a9a",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/b2a2669c-aff5-4924-9e7f-61db97755a9a.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "Stop",
+    "stop_hook_active": false
+  },
+  {
+    "session_id": "b2a2669c-aff5-4924-9e7f-61db97755a9a",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/b2a2669c-aff5-4924-9e7f-61db97755a9a.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "Stop",
+    "stop_hook_active": false
   }
 ]

@@ -12,9 +12,9 @@ export interface User {
 }
 
 export interface Photo {
-  id: string;
   photoId: string;
   userId: string;
+  userName: string;
   imageURL: string;
   thumbnailURL: string;
   caption: string;
@@ -25,14 +25,6 @@ export interface Photo {
   height: number;
   fileSize: number;
   contentFlag?: any[];
-}
-
-export interface PhotoResponse extends Photo {
-  author: {
-    uid: string;
-    displayName: string;
-    profilePhotoURL: string;
-  };
 }
 
 export interface ApiResponse<T = any> {

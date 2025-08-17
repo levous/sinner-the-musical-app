@@ -7,6 +7,7 @@ import {
   validateParams, 
   validateQuery,
   photoUploadSchema, 
+  photoFileUploadSchema,
   photoUpdateSchema,
   photoIdSchema,
   paginationSchema,
@@ -14,38 +15,186 @@ import {
 } from '../utils/validation';
 import { handleAsync, NotFoundError, AuthorizationError } from '../utils/errorHandler';
 import { generalRateLimit, uploadRateLimit, userBasedRateLimit } from '../middleware/rateLimit';
-import { Photo, PhotoResponse, ApiResponse, PaginatedResponse, User } from '../types';
+import { Photo, ApiResponse, PaginatedResponse } from '../types';
 import { UserData } from './users';
-
+import { convertTimestamps } from '../utils/firebaseUtils';
+import { uploadSinglePhoto, UploadRequest } from '../middleware/upload';
+import { uploadPhotoToStorage, deletePhotoFromStorage } from '../utils/storageUtils';
+import * as crypto from 'crypto';
 const router = Router();
 
-// Helper function to add author info to photos
-const addAuthorInfo = async (photos: Photo[]): Promise<PhotoResponse[]> => {
-  const firestore = admin.firestore();
-  const userIds = [...new Set(photos.map(photo => photo.userId))];
-  const userDocs = await Promise.all(
-    userIds.map(uid => firestore.collection('users').doc(uid).get())
-  );
-  
-  const userMap = new Map();
-  userDocs.forEach(doc => {
-    if (doc.exists) {
-      const userData = doc.data() as User;
-      userMap.set(doc.id, {
-        uid: userData.uid,
-        displayName: userData.displayName,
-        profilePhotoURL: userData.profilePhotoURL
+// Upload photo with base64 (React Native compatible)
+router.post('/upload-base64',
+  //uploadRateLimit,
+  authenticateUser,
+  //validateRequest(photoUploadSchema),
+  handleAsync(async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+    const firestore = admin.firestore();
+    const { caption, imageData, fileName, mimeType } = req.body;
+    
+    console.log('Base64 upload request received:', {
+      hasImageData: !!imageData,
+      caption: caption,
+      fileName: fileName,
+      mimeType: mimeType
+    });
+    
+    if (!imageData) {
+      res.status(400).json({
+        success: false,
+        error: 'No image data provided'
+      });
+      return;
+    }
+
+    try {
+      // Convert base64 to buffer
+      const base64Data = imageData.replace(/^data:image\/[a-z]+;base64,/, '');
+      const imageBuffer = Buffer.from(base64Data, 'base64');
+      
+      console.log('Image buffer size:', imageBuffer.length);
+
+      // Upload file to Firebase Storage and process
+      const uploadResult = await uploadPhotoToStorage(
+        imageBuffer,
+        req.user.uid,
+        fileName || `photo_${Date.now()}.jpg`
+      );
+
+      console.log('Upload result:', uploadResult);
+
+      // Get user profile for display name
+      let userName = 'anonymous';
+      const userData = new UserData(req.user.uid);
+      const userProfile = await userData.fetchProfile();
+      if (userProfile) {
+        userName = userProfile.displayName || 'anonymous';
+      }
+
+      console.log('Now save');
+
+      const uuid = crypto.randomUUID();
+      const photoData: any = {
+        id: uuid,
+        userId: req.user.uid,
+        userName: userName,
+        imageURL: uploadResult.imageURL,
+        thumbnailURL: uploadResult.thumbnailURL,
+        caption: caption || '',
+        status: 'active',
+        contentFlag: [],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        width: uploadResult.width,
+        height: uploadResult.height,
+        fileSize: uploadResult.fileSize
+      };
+
+      const photoRef = await firestore.collection('photos').doc(uuid).set(photoData);
+
+      const response: ApiResponse = {
+        success: true,
+        data: { 
+          id: uuid,
+          ...uploadResult 
+        },
+        message: 'Photo uploaded successfully'
+      };
+
+      res.status(201).json(response);
+    } catch (error) {
+      console.error('Error uploading photo:', error);
+      res.status(500).json({
+        success: false,
+        error: 'Failed to upload photo'
       });
     }
-  });
+  })
+);
 
-  return photos.map(photo => ({
-    ...photo,
-    author: userMap.get(photo.userId)
-  }));
-};
+// Upload photo with file
+router.post('/upload',
+  //uploadRateLimit,
+  authenticateUser,
+  (req, res, next) => {
+    console.log('Before multer - Content-Type:', req.headers['content-type']);
+    console.log('Before multer - Body exists:', !!req.body);
+    next();
+  },
+  uploadSinglePhoto,
+  //validateRequest(photoFileUploadSchema),
+  handleAsync(async (req: UploadRequest & AuthenticatedRequest, res: Response): Promise<void> => {
+    const firestore = admin.firestore();
+    
+    console.log('Upload request received:', {
+      hasFile: !!req.file,
+      body: req.body,
+      headers: req.headers['content-type'],
+      files: req.files
+    });
+    
+    if (!req.file) {
+      res.status(400).json({
+        success: false,
+        error: 'No photo file provided'
+      });
+      return;
+    }
 
-// Upload new photo
+    try {
+      // Upload file to Firebase Storage and process
+      const uploadResult = await uploadPhotoToStorage(
+        req.file.buffer,
+        req.user.uid,
+        req.file.originalname
+      );
+
+      // Get user profile for display name
+      let userName = 'anonymous';
+      const userData = new UserData(req.user.uid);
+      const userProfile = await userData.fetchProfile();
+      if (userProfile) {
+        userName = userProfile.displayName || 'anonymous';
+      }
+
+      const photoData: any = {
+        userId: req.user.uid,
+        userName: userName,
+        imageURL: uploadResult.imageURL,
+        thumbnailURL: uploadResult.thumbnailURL,
+        caption: req.body.caption || '',
+        status: 'active',
+        contentFlag: [],
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        width: uploadResult.width,
+        height: uploadResult.height,
+        fileSize: uploadResult.fileSize
+      };
+
+      const photoRef = await firestore.collection('photos').add(photoData);
+
+      const response: ApiResponse = {
+        success: true,
+        data: { 
+          id: photoRef.id,
+          ...uploadResult 
+        },
+        message: 'Photo uploaded successfully'
+      };
+
+      res.status(201).json(response);
+    } catch (error) {
+      console.error('Error uploading photo:', error);
+      res.status(500).json({
+        success: false,
+        error: 'Failed to upload photo'
+      });
+    }
+  })
+);
+
+// Upload new photo (legacy endpoint with URLs)
 router.post('/',
   uploadRateLimit,
   authenticateUser,
@@ -58,8 +207,16 @@ router.post('/',
       throw new Error('Image URL is required');
     }
 
+    let userName = 'anonynous';
+    const userData = new UserData(req.user.uid);
+    const userProfile = await userData.fetchProfile();
+    if (userProfile) {
+      userName = userProfile.displayName || 'anonymous';
+    }
+
     const photoData: any = {
       userId: req.user.uid,
+      userName: userName,
       imageURL,
       thumbnailURL,
       caption,
@@ -113,18 +270,15 @@ router.get('/',
     ]);
 
     const photos = snapshot.docs.map(doc => ({
-      photoId: doc.id,
-      id: doc.id,
-      ...doc.data()
+      ...convertTimestamps(doc.data())
     })) as Photo[];
 
-    const photosWithAuthors = await addAuthorInfo(photos);
     const total = totalSnapshot.data().count;
     const totalPages = Math.ceil(total / limitNum);
 
-    const response: PaginatedResponse<PhotoResponse> = {
+    const response: PaginatedResponse<Photo> = {
       success: true,
-      data: photosWithAuthors,
+      data: photos,
       pagination: {
         page: pageNum,
         limit: limitNum,
@@ -167,35 +321,15 @@ router.get('/all',
     ]);
 
     let photos = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
+      ...convertTimestamps(doc.data())
     })) as Photo[];
 
-    // Filter by public profiles
-    const userIds = [...new Set(photos.map(photo => photo.userId))];
-    const userDocs = await Promise.all(
-      userIds.map(uid => firestore.collection('users').doc(uid).get())
-    );
-    
-    const publicUserIds = new Set();
-    userDocs.forEach(doc => {
-      if (doc.exists) {
-        const userData = doc.data() as User;
-        if (userData.isProfilePublic) {
-          publicUserIds.add(doc.id);
-        }
-      }
-    });
-
-    photos = photos.filter(photo => publicUserIds.has(photo.userId));
-    
-    const photosWithAuthors = await addAuthorInfo(photos);
     const total = totalSnapshot.data().count;
     const totalPages = Math.ceil(total / limitNum);
 
-    const response: PaginatedResponse<PhotoResponse> = {
+    const response: PaginatedResponse<Photo> = {
       success: true,
-      data: photosWithAuthors,
+      data: photos,
       pagination: {
         page: pageNum,
         limit: limitNum,
@@ -225,7 +359,7 @@ router.get('/:photoId',
       throw NotFoundError('Photo not found');
     }
 
-    const photoData = { photoId: photoDoc.id, id: photoDoc.id, ...photoDoc.data() } as Photo;
+    const photoData = { ...convertTimestamps(photoDoc.data()) } as Photo;
 
     // Check if user can view this photo
     if (photoData.status !== 'active') {
@@ -243,11 +377,9 @@ router.get('/:photoId',
     //   }
     // }
 
-    const [photoWithAuthor] = await addAuthorInfo([photoData]);
-
-    const response: ApiResponse<PhotoResponse> = {
+    const response: ApiResponse<Photo> = {
       success: true,
-      data: photoWithAuthor
+      data: photoData
     };
 
     res.json(response);
@@ -323,6 +455,13 @@ router.delete('/:photoId',
       status: 'deleted',
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     });
+
+    // Clean up storage files (async, don't wait for completion)
+    if (photoData.imageURL && photoData.thumbnailURL) {
+      deletePhotoFromStorage(photoData.imageURL, photoData.thumbnailURL).catch(err => {
+        console.error('Error cleaning up storage files:', err);
+      });
+    }
 
     const response: ApiResponse = {
       success: true,

@@ -48,11 +48,74 @@ export const updateUserProfile = (data: any) => usersApi.put('/profile', data);
 
 export const getPublicUserProfile = (userId: string) => usersApi.get(`/${userId}`);
 
-export const uploadPhoto = (data: FormData) => photosApi.post('/', data, {
-  headers: {
-    'Content-Type': 'multipart/form-data',
-  },
-});
+export const uploadPhoto = async (data: FormData) => {
+  const token = await auth().currentUser?.getIdToken();
+
+  console.log('Uploading photo with FormData:', data);
+  console.log('Authorization token exists:', !!token);
+  
+  try {
+    const response = await fetch('http://127.0.0.1:5001/sinnerthemusical/us-central1/api/photos/upload', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        // Don't set Content-Type - let React Native set it with boundary
+      },
+      body: data,
+    });
+    
+    console.log('Response status:', response.status);
+    console.log('Response headers:', response.headers);
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Upload error response:', errorText);
+      throw new Error(`Upload failed: ${response.status} ${errorText}`);
+    }
+    
+    return response.json();
+  } catch (error) {
+    console.error('Upload fetch error:', error);
+    throw error;
+  }
+};
+
+export const uploadPhotoBase64 = async (imageData: string, caption: string, fileName?: string, mimeType?: string) => {
+  const token = await auth().currentUser?.getIdToken();
+
+  console.log('Uploading photo with base64 data');
+  console.log('Authorization token exists:', !!token);
+  console.log('Image data length:', imageData.length);
+  
+  try {
+    const response = await fetch('http://127.0.0.1:5001/sinnerthemusical/us-central1/api/photos/upload-base64', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        imageData,
+        caption,
+        fileName,
+        mimeType
+      }),
+    });
+    
+    console.log('Response status:', response.status);
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Upload error response:', errorText);
+      throw new Error(`Upload failed: ${response.status} ${errorText}`);
+    }
+    
+    return response.json();
+  } catch (error) {
+    console.error('Upload fetch error:', error);
+    throw error;
+  }
+};
 
 export const getUserPhotos = () => photosApi.get('/');
 

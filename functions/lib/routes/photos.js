@@ -42,35 +42,161 @@ const validation_1 = require("../utils/validation");
 const errorHandler_1 = require("../utils/errorHandler");
 const rateLimit_1 = require("../middleware/rateLimit");
 const users_1 = require("./users");
+const firebaseUtils_1 = require("../utils/firebaseUtils");
+const upload_1 = require("../middleware/upload");
+const storageUtils_1 = require("../utils/storageUtils");
+const crypto = __importStar(require("crypto"));
 const router = (0, express_1.Router)();
 exports.photosRouter = router;
-// Helper function to add author info to photos
-const addAuthorInfo = async (photos) => {
+// Upload photo with base64 (React Native compatible)
+router.post('/upload-base64', 
+//uploadRateLimit,
+auth_1.authenticateUser, 
+//validateRequest(photoUploadSchema),
+(0, errorHandler_1.handleAsync)(async (req, res) => {
     const firestore = admin.firestore();
-    const userIds = [...new Set(photos.map(photo => photo.userId))];
-    const userDocs = await Promise.all(userIds.map(uid => firestore.collection('users').doc(uid).get()));
-    const userMap = new Map();
-    userDocs.forEach(doc => {
-        if (doc.exists) {
-            const userData = doc.data();
-            userMap.set(doc.id, {
-                uid: userData.uid,
-                displayName: userData.displayName,
-                profilePhotoURL: userData.profilePhotoURL
-            });
-        }
+    const { caption, imageData, fileName, mimeType } = req.body;
+    console.log('Base64 upload request received:', {
+        hasImageData: !!imageData,
+        caption: caption,
+        fileName: fileName,
+        mimeType: mimeType
     });
-    return photos.map(photo => (Object.assign(Object.assign({}, photo), { author: userMap.get(photo.userId) })));
-};
-// Upload new photo
+    if (!imageData) {
+        res.status(400).json({
+            success: false,
+            error: 'No image data provided'
+        });
+        return;
+    }
+    try {
+        // Convert base64 to buffer
+        const base64Data = imageData.replace(/^data:image\/[a-z]+;base64,/, '');
+        const imageBuffer = Buffer.from(base64Data, 'base64');
+        console.log('Image buffer size:', imageBuffer.length);
+        // Upload file to Firebase Storage and process
+        const uploadResult = await (0, storageUtils_1.uploadPhotoToStorage)(imageBuffer, req.user.uid, fileName || `photo_${Date.now()}.jpg`);
+        console.log('Upload result:', uploadResult);
+        // Get user profile for display name
+        let userName = 'anonymous';
+        const userData = new users_1.UserData(req.user.uid);
+        const userProfile = await userData.fetchProfile();
+        if (userProfile) {
+            userName = userProfile.displayName || 'anonymous';
+        }
+        console.log('Now save');
+        const uuid = crypto.randomUUID();
+        const photoData = {
+            id: uuid,
+            userId: req.user.uid,
+            userName: userName,
+            imageURL: uploadResult.imageURL,
+            thumbnailURL: uploadResult.thumbnailURL,
+            caption: caption || '',
+            status: 'active',
+            contentFlag: [],
+            createdAt: new Date(),
+            updatedAt: new Date(),
+            width: uploadResult.width,
+            height: uploadResult.height,
+            fileSize: uploadResult.fileSize
+        };
+        const photoRef = await firestore.collection('photos').doc(uuid).set(photoData);
+        const response = {
+            success: true,
+            data: Object.assign({ id: uuid }, uploadResult),
+            message: 'Photo uploaded successfully'
+        };
+        res.status(201).json(response);
+    }
+    catch (error) {
+        console.error('Error uploading photo:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to upload photo'
+        });
+    }
+}));
+// Upload photo with file
+router.post('/upload', 
+//uploadRateLimit,
+auth_1.authenticateUser, (req, res, next) => {
+    console.log('Before multer - Content-Type:', req.headers['content-type']);
+    console.log('Before multer - Body exists:', !!req.body);
+    next();
+}, upload_1.uploadSinglePhoto, 
+//validateRequest(photoFileUploadSchema),
+(0, errorHandler_1.handleAsync)(async (req, res) => {
+    const firestore = admin.firestore();
+    console.log('Upload request received:', {
+        hasFile: !!req.file,
+        body: req.body,
+        headers: req.headers['content-type'],
+        files: req.files
+    });
+    if (!req.file) {
+        res.status(400).json({
+            success: false,
+            error: 'No photo file provided'
+        });
+        return;
+    }
+    try {
+        // Upload file to Firebase Storage and process
+        const uploadResult = await (0, storageUtils_1.uploadPhotoToStorage)(req.file.buffer, req.user.uid, req.file.originalname);
+        // Get user profile for display name
+        let userName = 'anonymous';
+        const userData = new users_1.UserData(req.user.uid);
+        const userProfile = await userData.fetchProfile();
+        if (userProfile) {
+            userName = userProfile.displayName || 'anonymous';
+        }
+        const photoData = {
+            userId: req.user.uid,
+            userName: userName,
+            imageURL: uploadResult.imageURL,
+            thumbnailURL: uploadResult.thumbnailURL,
+            caption: req.body.caption || '',
+            status: 'active',
+            contentFlag: [],
+            createdAt: admin.firestore.FieldValue.serverTimestamp(),
+            updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+            width: uploadResult.width,
+            height: uploadResult.height,
+            fileSize: uploadResult.fileSize
+        };
+        const photoRef = await firestore.collection('photos').add(photoData);
+        const response = {
+            success: true,
+            data: Object.assign({ id: photoRef.id }, uploadResult),
+            message: 'Photo uploaded successfully'
+        };
+        res.status(201).json(response);
+    }
+    catch (error) {
+        console.error('Error uploading photo:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Failed to upload photo'
+        });
+    }
+}));
+// Upload new photo (legacy endpoint with URLs)
 router.post('/', rateLimit_1.uploadRateLimit, auth_1.authenticateUser, (0, validation_1.validateRequest)(validation_1.photoUploadSchema), (0, errorHandler_1.handleAsync)(async (req, res) => {
     const firestore = admin.firestore();
     const { caption, imageURL, thumbnailURL, width, height, fileSize } = req.body;
     if (!imageURL) {
         throw new Error('Image URL is required');
     }
+    let userName = 'anonynous';
+    const userData = new users_1.UserData(req.user.uid);
+    const userProfile = await userData.fetchProfile();
+    if (userProfile) {
+        userName = userProfile.displayName || 'anonymous';
+    }
     const photoData = {
         userId: req.user.uid,
+        userName: userName,
         imageURL,
         thumbnailURL,
         caption,
@@ -111,13 +237,12 @@ router.get('/', rateLimit_1.generalRateLimit, auth_1.authenticateUser, (0, valid
             .count()
             .get()
     ]);
-    const photos = snapshot.docs.map(doc => (Object.assign({ photoId: doc.id, id: doc.id }, doc.data())));
-    const photosWithAuthors = await addAuthorInfo(photos);
+    const photos = snapshot.docs.map(doc => (Object.assign({}, (0, firebaseUtils_1.convertTimestamps)(doc.data()))));
     const total = totalSnapshot.data().count;
     const totalPages = Math.ceil(total / limitNum);
     const response = {
         success: true,
-        data: photosWithAuthors,
+        data: photos,
         pagination: {
             page: pageNum,
             limit: limitNum,
@@ -149,26 +274,12 @@ router.get('/all', rateLimit_1.generalRateLimit, auth_1.authenticateUser, (0, va
             .count()
             .get()
     ]);
-    let photos = snapshot.docs.map(doc => (Object.assign({ id: doc.id }, doc.data())));
-    // Filter by public profiles
-    const userIds = [...new Set(photos.map(photo => photo.userId))];
-    const userDocs = await Promise.all(userIds.map(uid => firestore.collection('users').doc(uid).get()));
-    const publicUserIds = new Set();
-    userDocs.forEach(doc => {
-        if (doc.exists) {
-            const userData = doc.data();
-            if (userData.isProfilePublic) {
-                publicUserIds.add(doc.id);
-            }
-        }
-    });
-    photos = photos.filter(photo => publicUserIds.has(photo.userId));
-    const photosWithAuthors = await addAuthorInfo(photos);
+    let photos = snapshot.docs.map(doc => (Object.assign({}, (0, firebaseUtils_1.convertTimestamps)(doc.data()))));
     const total = totalSnapshot.data().count;
     const totalPages = Math.ceil(total / limitNum);
     const response = {
         success: true,
-        data: photosWithAuthors,
+        data: photos,
         pagination: {
             page: pageNum,
             limit: limitNum,
@@ -188,7 +299,7 @@ router.get('/:photoId', rateLimit_1.generalRateLimit, auth_1.authenticateUser, (
     if (!photoDoc.exists) {
         throw (0, errorHandler_1.NotFoundError)('Photo not found');
     }
-    const photoData = Object.assign({ photoId: photoDoc.id, id: photoDoc.id }, photoDoc.data());
+    const photoData = Object.assign({}, (0, firebaseUtils_1.convertTimestamps)(photoDoc.data()));
     // Check if user can view this photo
     if (photoData.status !== 'active') {
         throw (0, errorHandler_1.NotFoundError)('Photo not found');
@@ -202,10 +313,9 @@ router.get('/:photoId', rateLimit_1.generalRateLimit, auth_1.authenticateUser, (
     //     throw NotFoundError('Photo not found');
     //   }
     // }
-    const [photoWithAuthor] = await addAuthorInfo([photoData]);
     const response = {
         success: true,
-        data: photoWithAuthor
+        data: photoData
     };
     res.json(response);
 }));
@@ -255,6 +365,12 @@ router.delete('/:photoId', (0, rateLimit_1.userBasedRateLimit)(20, 15 * 60 * 100
         status: 'deleted',
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
     });
+    // Clean up storage files (async, don't wait for completion)
+    if (photoData.imageURL && photoData.thumbnailURL) {
+        (0, storageUtils_1.deletePhotoFromStorage)(photoData.imageURL, photoData.thumbnailURL).catch(err => {
+            console.error('Error cleaning up storage files:', err);
+        });
+    }
     const response = {
         success: true,
         message: 'Photo deleted successfully'

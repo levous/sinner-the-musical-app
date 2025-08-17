@@ -71,6 +71,18 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
     return (
       <View style={[theme.components.container, { justifyContent: 'center', alignItems: 'center' }]}>
         <Text style={{ color: theme.colors.danger }}>{error}</Text>
+        <TouchableOpacity 
+          style={[
+            theme.components.button,
+            { 
+              backgroundColor: theme.colors.danger,
+              marginTop: theme.spacing.xl 
+            }
+          ]} 
+          onPress={handleSignOut}
+        >
+           <Text style={theme.components.buttonText}>Sign Out</Text>
+        </TouchableOpacity>
       </View>
     );
   }

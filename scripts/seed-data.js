@@ -155,12 +155,14 @@ for (let i = 1; i <= 103; i++) {
   const randomCaption = captions[Math.floor(Math.random() * captions.length)];
   const randomDate = new Date(2024, Math.floor(Math.random() * 12), Math.floor(Math.random() * 28) + 1, Math.floor(Math.random() * 24), Math.floor(Math.random() * 60));
   const randomFileSize = Math.floor(Math.random() * 500000) + 100000;
-  
+  const userName = testUsers.find(user => user.uid === randomUserId)?.displayName || 'Unknown User';
+
   testPhotos.push({
     id: `photo-${i}`,
     userId: randomUserId,
-    imageURL: `https://picsum.photos/800/600?random=${i}`,
-    thumbnailURL: `https://picsum.photos/300/200?random=${i}`,
+    userName: userName,
+    imageURL: `https://picsum.photos/id/${i}/800/600`,
+    thumbnailURL: `https://picsum.photos/id/${i}/300/200`,
     caption: randomCaption,
     status: 'active',
     width: 800,

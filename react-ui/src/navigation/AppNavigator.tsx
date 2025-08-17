@@ -11,6 +11,8 @@ import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import EmailVerificationScreen from '../screens/auth/EmailVerificationScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
 import PhotoWallScreen from '../screens/photos/PhotoWallScreen';
+import PhotoUploadScreen from '../screens/photos/PhotoUploadScreen';
+import PhotoDetailScreen from '../screens/photos/PhotoDetailScreen';
 import MessageForumScreen from '../screens/messages/MessageForumScreen';
 
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
@@ -31,6 +33,19 @@ const AuthStack = () => {
   );
 };
 
+const PhotosStack = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName="PhotoWall"
+      screenOptions={{ headerShown: false }}
+    >
+      <Stack.Screen name="PhotoWall" component={PhotoWallScreen} />
+      <Stack.Screen name="PhotoUpload" component={PhotoUploadScreen} />
+      <Stack.Screen name="PhotoDetail" component={PhotoDetailScreen} />
+    </Stack.Navigator>
+  );
+};
+
 const MainTabs = () => {
   return (
     <Tab.Navigator
@@ -41,8 +56,8 @@ const MainTabs = () => {
       }}
     >
       <Tab.Screen 
-        name="PhotoWall" 
-        component={PhotoWallScreen}
+        name="Photos" 
+        component={PhotosStack}
         options={{
           tabBarLabel: 'Photos',
         }}

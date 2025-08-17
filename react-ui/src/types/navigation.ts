@@ -1,4 +1,5 @@
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Photo } from '../types';
 
 // Auth Stack Navigation Types
 export type AuthStackParamList = {
@@ -19,14 +20,13 @@ export type MainTabParamList = {
 };
 
 // Photo Stack Navigation Types
-export type PhotoStackParamList = {
+export type PhotosStackParamList = {
   PhotoWall: undefined;
   PhotoUpload: undefined;
-  PhotoDetail: {
-    photoId: string;
-    photo?: any;
-  };
+  PhotoDetail: { photoId: string; photo: Photo };
 };
+
+export type PhotoWallNavigationProp = NativeStackNavigationProp<PhotosStackParamList, 'PhotoWall'>;
 
 // Profile Stack Navigation Types
 export type ProfileStackParamList = {
@@ -35,4 +35,4 @@ export type ProfileStackParamList = {
 };
 
 // Combined Root Navigation Types
-export type RootStackParamList = AuthStackParamList & MainTabParamList & PhotoStackParamList & ProfileStackParamList;
+export type RootStackParamList = AuthStackParamList & MainTabParamList & PhotosStackParamList & ProfileStackParamList;

@@ -14,6 +14,7 @@ export interface User {
 export interface Photo {
   id: string;
   userId: string;
+  userName: string;
   imageURL: string;
   thumbnailURL: string;
   caption: string;
@@ -29,6 +30,7 @@ export interface Photo {
 export interface UserMessage {
   id: string;
   userId: string;
+  userName: string;
   content: string;
   parentId: string | null;
   status: 'active' | 'deleted' | 'disabled';

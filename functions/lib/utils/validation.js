@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.reportSchema = exports.paginationSchema = exports.photoIdSchema = exports.photoUpdateSchema = exports.photoUploadSchema = exports.validateQuery = exports.validateParams = exports.validateRequest = void 0;
+exports.reportSchema = exports.paginationSchema = exports.photoIdSchema = exports.photoUpdateSchema = exports.photoFileUploadSchema = exports.photoUploadSchema = exports.validateQuery = exports.validateParams = exports.validateRequest = void 0;
 const Joi = __importStar(require("joi"));
 const validateRequest = (schema) => {
     return (req, res, next) => {
@@ -72,6 +72,9 @@ exports.photoUploadSchema = Joi.object({
     width: Joi.number().required(),
     height: Joi.number().required(),
     fileSize: Joi.number().required(),
+});
+exports.photoFileUploadSchema = Joi.object({
+    caption: Joi.string().allow('').max(500),
 });
 exports.photoUpdateSchema = Joi.object({
     caption: Joi.string().required(),

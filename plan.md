@@ -114,6 +114,7 @@ users/{userId}
 ```
 photos/{photoId}
     userId: string (owner)
+    userName: string
     imageURL: string
     thumbnailURL: string
     caption: string
@@ -130,6 +131,7 @@ photos/{photoId}
 ```
 userMessages/{messageId}
     userId: string (author)
+    userName: string
     content: string
     parentId: string | null (for one-level threading)
     status: 'active' | 'deleted' | 'disabled'
@@ -144,6 +146,7 @@ userMessages/{messageId}
 UserMessage {
    messageId: string
    userId: string (author)
+   userName: string
    content: string
    parentId: string | null
    status: 'active' | 'deleted' | 'disabled'
@@ -225,7 +228,7 @@ reports/{reportId}
    - [x] User profile API endpoints
    - [x] Photo management API endpoints
    - [x] Error handling and validation
-   - [ ] Rate limiting implementation
+   - [x] Rate limiting implementation
 
 2. **Client-side API Integration**
    - [x] HTTP client service setup (Axios/Fetch)
@@ -247,6 +250,11 @@ reports/{reportId}
    - [x] Photo detail view with zoom
    - [x] Delete own photos UI
    - [x] Integration with photo API endpoints
+   - [ ] API photo upload endpoint 
+     - [ ] receibes photo image data
+     - [ ] creates thumbnail
+     - [ ] stores photo and thumbnail urls and text data
+   - [ ] Integration with react native UI
 
 5. **Navigation & State Management**
    - [x] Tab navigation setup

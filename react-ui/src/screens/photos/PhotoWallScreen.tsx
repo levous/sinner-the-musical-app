@@ -9,15 +9,17 @@ import {
   Dimensions,
   ActivityIndicator,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../store/AuthContext';
-import { getAllPublicPhotos, getUserPhotos, testApiCall, testExternalCall } from '../../services/api';
+import { getAllPublicPhotos } from '../../services/api';
 import { Photo } from '../../types';
+import { PhotoWallNavigationProp } from '../../types/navigation';
 
 const { width: screenWidth } = Dimensions.get('window');
 const photoSize = (screenWidth - 60) / 2; // 2 columns with padding
 
 interface PhotoWallScreenProps {
-  navigation?: any; // Will be properly typed when stack navigation is implemented
+  navigation?: PhotoWallNavigationProp;
 }
 
 type Pagination = { currentPage: number; totalCount: number; hasNext: boolean; };
@@ -68,8 +70,9 @@ const formatRelativeTime = (date: Date): string => {
   return 'just now';
 };
 
-const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
+const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation: propNavigation }) => {
   const { user } = useAuth();
+  const navigation = useNavigation<PhotoWallNavigationProp>() || propNavigation;
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [paginationData, setPaginationData] = useState<Pagination>({ currentPage: 1, totalCount: 0, hasNext: false });
   const [loading, setLoading] = useState(true);
@@ -104,11 +107,11 @@ const PhotoWallScreen: React.FC<PhotoWallScreenProps> = ({ navigation }) => {
   }, [user?.uid]);
 
   const handleAddPhoto = () => {
-    navigation?.navigate?.('PhotoUpload');
+    navigation?.navigate('PhotoUpload');
   };
 
-  const handlePhotoPress = (photoId: string, photo: any) => {
-    navigation?.navigate?.('PhotoDetail', { photoId, photo });
+  const handlePhotoPress = (photoId: string, photo: Photo) => {
+    navigation?.navigate('PhotoDetail', { photoId, photo });
   };
 
   const handleEndReached = () => {
