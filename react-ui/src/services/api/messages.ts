@@ -31,7 +31,8 @@ class MessagesApiService {
       throw new Error(response.message || 'Failed to fetch messages');
     }
     
-    return response;
+    const messagesResponse = response as MessagesApiResponse;
+    return messagesResponse;
   }
 
   // Get specific message with replies

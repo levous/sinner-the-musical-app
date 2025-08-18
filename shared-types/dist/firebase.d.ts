@@ -18,7 +18,7 @@ export interface Photo {
     thumbnailURL: string;
     caption: string;
     status: 'active' | 'deleted' | 'disabled';
-    contentFlag: ContentReport[];
+    contentFlag: ContentReportReference[];
     createdAt: Date;
     updatedAt: Date;
     width: number;
@@ -32,30 +32,24 @@ export interface UserMessage {
     content: string;
     parentId: string | null;
     status: 'active' | 'deleted' | 'disabled';
-    contentFlag: ContentReport[];
+    contentFlag: ContentReportReference[];
     createdAt: Date;
     updatedAt: Date;
     replies: UserMessage[];
 }
-export interface ContentReport {
-    reportedDate: Date;
-    reportedByUserId: string;
-    reportedByName: string;
-    reviewStatus: 'pending' | 'accepted' | 'rejected';
-    reviewedAt: Date | null;
-    reviewedByUserId: string | null;
-    reason: string;
-    notes: string;
+export interface ContentReportReference {
+    id: string;
+    reporterUserId: string;
 }
-export interface Report {
+export interface ContentReport {
     id: string;
     reportedContentId: string;
     contentType: 'photo' | 'userMessage';
     reporterUserId: string;
     reporterUserName: string;
     reason: string;
-    status: 'pending' | 'accepted' | 'rejected';
-    reviewedByUSerId: string | null;
+    reviewStatus: 'pending' | 'accepted' | 'rejected';
+    reviewedByUserId: string | null;
     reviewedAt: Date | null;
     reportedAt: Date;
     notes: string;

@@ -19,7 +19,7 @@ import { Photo, ApiResponse, PaginatedResponse } from '../types';
 import { StorageService } from './StorageService';
 import { UserService } from './UserService';
 import { convertTimestamps } from '../utils/firebaseUtils';
-import { ContentReport, User } from '../types';
+import { ContentReport, ContentReportReference, User } from '../types';
 
 export class PhotoService implements IPhotoService {
   private storageService: StorageService;
@@ -297,7 +297,7 @@ export class PhotoService implements IPhotoService {
           
           // Check if any report is from the current user
           const hasUserReport = photo.contentFlag.some(report => 
-            report.reportedByUserId === user.uid
+            report.reporterUserId === user.uid
           );
           
           return !hasUserReport; // Exclude if user has reported this photo
@@ -441,21 +441,33 @@ export class PhotoService implements IPhotoService {
       const firestore = admin.firestore();
       const photoDocRef = firestore.collection('photos').doc(photoId)
 
-       const reportData: ContentReport = {
-        reportedDate: new Date(),
-        reportedByUserId: user.uid,
-        reportedByName: user.displayName || user.email || 'unknown',
+      const uuid = crypto.randomUUID();
+      const reportData: ContentReport = {
+        id: uuid,
+        reportedContentId: photoId,
+        contentType: 'photo',
+        reportedAt: new Date(),
+        reporterUserId: user.uid,
+        reporterUserName: user.displayName || user.email || 'unknown',
+        reason: reason,
         reviewStatus: 'pending' as const,
-        reviewedAt: null,
         reviewedByUserId: null,
-        reason,
+        reviewedAt: null,
         notes: notes
       };
 
+      const reportRefData: ContentReportReference = {
+        id: uuid,
+        reporterUserId: user.uid
+      } 
+
       // Add to photo's content flag array
       await photoDocRef.update({
-        contentFlag: FieldValue.arrayUnion(reportData)
+        contentFlag: FieldValue.arrayUnion(reportRefData)
       });
+
+      // Create a separate document for the report
+      await firestore.collection('contentReports').doc(uuid).set(reportData);
 
       return {
         success: true,

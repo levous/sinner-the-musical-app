@@ -64,6 +64,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({
   const submitReport = async (reason: string) => {
     setIsReporting(true);
     try {
+      console.log('Reporting message:', message.id, 'Reason:', reason);
       await messagesApi.reportMessage(message.id, {
         reason,
         notes: '',
@@ -245,8 +246,8 @@ const styles = StyleSheet.create({
   },
   userName: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#1C1C1E',
+    fontWeight: 'thin',
+    color: '#8E8E93',
   },
   timestamp: {
     fontSize: 12,

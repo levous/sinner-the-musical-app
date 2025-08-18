@@ -161,8 +161,8 @@ UserMessage {
 ```
 ContentReport {
    reportedDate: date
-   reportedByUserId: string
-   reportedByName: string
+   reporterUserId: string
+   reporterUserName: string
    reviewStatus: 'pending' | 'accepted' | 'rejected'
    reviewedAt: timestamp | null
    reviewedByUserId: string | null
@@ -341,31 +341,33 @@ reports/{reportId}
 
 ### Phase 4: Admin Features (API-driven) (Week 6)
 1. **Admin API Development**
-   - [ ] Admin authentication middleware
-   - [ ] Content moderation API endpoints
-   - [ ] User management API endpoints
-   - [ ] Report review API endpoints
-   - [ ] Admin activity logging API
+   - [x] Admin authentication middleware
+   - [x] Content moderation API endpoints
+   - [x] User management API endpoints
+   - [x] Report review API endpoints
+   - [x] Admin activity logging API
 
 2. **Admin Dashboard (API-driven)**
-   - [ ] Admin role checking on client
-   - [ ] Reported content queue (API integration)
-   - [ ] Content review interface with API calls
+   - [x] Admin role checking on client
+   - [x] Reported content queue (API integration)
+   - [x] Content review interface with API calls
    - [ ] Bulk actions for content management
    - [ ] User management interface
 
 3. **Moderation Tools (API-driven)**
-   - [ ] Accept/reject reports via API
-   - [ ] Remove content functionality via API
-   - [ ] User content history view (API-driven)
+   - [x] Accept/reject reports via API
+   - [x] Remove content functionality via API
+   - [x] User content history view (API-driven)
    - [ ] Admin activity dashboard
 
 ### Phase 5: Advanced Features & Optimization (Weeks 7-8)
-1. **Performance Optimization**
-   - [ ] Image lazy loading
-   - [ ] Pagination for large datasets
+1. **Data Update sync**
+   - [ ] API endpoint to retrieve recent updates `userMessagesSince(date: Date): UseMessage[]`
+   - [ ] UI integration to query every 10 seconds for recent updates, 
+         Store newest updateDate in memory from retrieved userMessages, use for next check
+   - [ ] When records are returned, replace locally if id matches, append otherwise.
 
-2. **Push Notifications**
+2. **Push Notifications**x
    - [ ] New userMessage notifications
    - [ ] Photo wall activity
    - [ ] Admin report notifications

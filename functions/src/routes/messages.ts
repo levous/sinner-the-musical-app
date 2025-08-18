@@ -118,9 +118,11 @@ router.post('/:messageId/reply',
 router.post('/:messageId/report',
   generalRateLimit,
   authenticateUser,
-  validateParams(messageIdSchema),
-  validateRequest(reportSchema),
+  // validateParams(messageIdSchema),
+  // validateRequest(reportSchema),
   handleAsync(async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+    console.log('Received report request for message:', req.params.messageId);
+    console.log('Request auth user:', req.user);
     const { messageId } = req.params;
     const { reason, notes } = req.body;
     

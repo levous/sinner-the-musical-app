@@ -97,6 +97,9 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
             paddingHorizontal: 16,
             paddingVertical: 8,
             borderRadius: theme.borderRadius.xl,
+            position: 'absolute',
+            top: 60,
+            right: theme.spacing.lg,
           }}
           onPress={() => navigation?.navigate?.('ProfileEdit', { profile })}
         >
@@ -146,7 +149,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
 
         <View style={theme.components.card}>
           <Text style={theme.components.label}>Role</Text>
-          <Text style={theme.components.value}>{profile?.role || 'user'}</Text>
+          <Text style={theme.components.value}>{profile?.role || 'unknown'}</Text>
         </View>
 
         <View style={theme.components.card}>

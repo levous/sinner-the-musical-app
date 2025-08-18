@@ -1,5 +1,6 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
 import auth from '@react-native-firebase/auth';
+import { Alert } from 'react-native';
 
 export interface ApiResponse<T = any> {
   success: boolean;
@@ -22,6 +23,7 @@ export interface PaginatedResponse<T> extends ApiResponse<T[]> {
 export class ApiClient {
   private client: AxiosInstance;
   private baseURL: string;
+  private authFailureCallback?: () => void;
 
   constructor() {
     // Use emulator in development, production URL in production
@@ -40,6 +42,11 @@ export class ApiClient {
     this.setupInterceptors();
   }
 
+  // Method to set auth failure callback
+  setAuthFailureCallback(callback: () => void): void {
+    this.authFailureCallback = callback;
+  }
+
   private setupInterceptors(): void {
     // Request interceptor to add auth token
     this.client.interceptors.request.use(
@@ -55,6 +62,10 @@ export class ApiClient {
           }
         } catch (error) {
           console.error('Error getting auth token:', error);
+          // If we can't get a token, trigger auth failure callback
+          if (this.authFailureCallback) {
+            this.authFailureCallback();
+          }
         }
         return config;
       },
@@ -88,7 +99,10 @@ export class ApiClient {
           } catch (refreshError) {
             // If refresh fails, user needs to re-authenticate
             console.error('Token refresh failed:', refreshError);
-            // You might want to trigger a logout here
+            // Trigger auth failure callback to prompt login
+            if (this.authFailureCallback) {
+              this.authFailureCallback();
+            }
           }
         }
         return Promise.reject(error);
@@ -111,6 +125,7 @@ export class ApiClient {
       const response = await this.client.post<ApiResponse<T>>(url, data, config);
       return response.data;
     } catch (error) {
+      console.log('API POST error:', error);
       throw this.handleError(error as AxiosError);
     }
   }

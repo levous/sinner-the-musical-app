@@ -55,7 +55,12 @@ router.post('/:messageId/reply', rateLimit_1.generalRateLimit, auth_1.authentica
     res.status(201).json(result);
 }));
 // Report message
-router.post('/:messageId/report', rateLimit_1.generalRateLimit, auth_1.authenticateUser, (0, validation_1.validateParams)(validation_1.messageIdSchema), (0, validation_1.validateRequest)(validation_1.reportSchema), (0, errorHandler_1.handleAsync)(async (req, res) => {
+router.post('/:messageId/report', rateLimit_1.generalRateLimit, auth_1.authenticateUser, 
+// validateParams(messageIdSchema),
+// validateRequest(reportSchema),
+(0, errorHandler_1.handleAsync)(async (req, res) => {
+    console.log('Received report request for message:', req.params.messageId);
+    console.log('Request auth user:', req.user);
     const { messageId } = req.params;
     const { reason, notes } = req.body;
     const result = await services_1.messageService.reportMessage(messageId, req.user, reason, notes || '');

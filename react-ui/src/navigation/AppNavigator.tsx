@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useAuth } from '../store/AuthContext';
+import { useAdmin } from '../store/AdminContext';
 import { auth_instance } from '../services/firebase/config';
 
 import LoginScreen from '../screens/auth/LoginScreen';
@@ -10,11 +11,14 @@ import RegisterScreen from '../screens/auth/RegisterScreen';
 import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import EmailVerificationScreen from '../screens/auth/EmailVerificationScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
+import ProfileEditScreen from '../screens/profile/ProfileEditScreen';
+import CreateProfileScreen from '../screens/profile/CreateProfileScreen';
 import PhotoWallScreen from '../screens/photos/PhotoWallScreen';
 import PhotoUploadScreen from '../screens/photos/PhotoUploadScreen';
 import PhotoDetailScreen from '../screens/photos/PhotoDetailScreen';
 import MessageForumScreen from '../screens/messages/MessageForumScreen';
 import MessageDetailScreen from '../screens/messages/MessageDetailScreen';
+import AdminScreen from '../screens/admin/AdminScreen';
 
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
 
@@ -47,6 +51,19 @@ const PhotosStack = () => {
   );
 };
 
+const UserProfileStack = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName="Profile"
+      screenOptions={{ headerShown: false }}
+    >
+      <Stack.Screen name="Profile" component={ProfileScreen} />
+      <Stack.Screen name="ProfileEdit" component={ProfileEditScreen} />
+      <Stack.Screen name="CreateProfile" component={CreateProfileScreen} />
+    </Stack.Navigator>
+  );
+};
+
 const MessagesStack = () => {
   return (
     <Stack.Navigator
@@ -64,6 +81,8 @@ const MessagesStack = () => {
 };
 
 const MainTabs = () => {
+  const { isAdmin } = useAdmin();
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -88,11 +107,20 @@ const MainTabs = () => {
       />
       <Tab.Screen 
         name="Profile" 
-        component={ProfileScreen}
+        component={UserProfileStack}
         options={{
           tabBarLabel: 'Profile',
         }}
       />
+      {isAdmin && (
+        <Tab.Screen 
+          name="Admin" 
+          component={AdminScreen}
+          options={{
+            tabBarLabel: 'Admin',
+          }}
+        />
+      )}
     </Tab.Navigator>
   );
 };

@@ -283,7 +283,7 @@ class PhotoService {
                         return true; // No reports, include the photo
                     }
                     // Check if any report is from the current user
-                    const hasUserReport = photo.contentFlag.some(report => report.reportedByUserId === user.uid);
+                    const hasUserReport = photo.contentFlag.some(report => report.reporterUserId === user.uid);
                     return !hasUserReport; // Exclude if user has reported this photo
                 });
             }
@@ -408,20 +408,30 @@ class PhotoService {
         try {
             const firestore = admin.firestore();
             const photoDocRef = firestore.collection('photos').doc(photoId);
+            const uuid = crypto.randomUUID();
             const reportData = {
-                reportedDate: new Date(),
-                reportedByUserId: user.uid,
-                reportedByName: user.displayName || user.email || 'unknown',
+                id: uuid,
+                reportedContentId: photoId,
+                contentType: 'photo',
+                reportedAt: new Date(),
+                reporterUserId: user.uid,
+                reporterUserName: user.displayName || user.email || 'unknown',
+                reason: reason,
                 reviewStatus: 'pending',
-                reviewedAt: null,
                 reviewedByUserId: null,
-                reason,
+                reviewedAt: null,
                 notes: notes
+            };
+            const reportRefData = {
+                id: uuid,
+                reporterUserId: user.uid
             };
             // Add to photo's content flag array
             await photoDocRef.update({
-                contentFlag: firestore_1.FieldValue.arrayUnion(reportData)
+                contentFlag: firestore_1.FieldValue.arrayUnion(reportRefData)
             });
+            // Create a separate document for the report
+            await firestore.collection('contentReports').doc(uuid).set(reportData);
             return {
                 success: true,
                 message: 'Photo reported successfully'

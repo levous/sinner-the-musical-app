@@ -5467,5 +5467,1529 @@
         }
       ]
     }
+  },
+  {
+    "session_id": "fcc1e82b-ddc3-46a4-a61f-e792728b1574",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/fcc1e82b-ddc3-46a4-a61f-e792728b1574.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/auth/LoginScreen.tsx"
+    }
+  },
+  {
+    "session_id": "fcc1e82b-ddc3-46a4-a61f-e792728b1574",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/fcc1e82b-ddc3-46a4-a61f-e792728b1574.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_input": {
+      "pattern": "ThemeProvider|theme",
+      "glob": "**/theme/**",
+      "output_mode": "files_with_matches"
+    }
+  },
+  {
+    "session_id": "fcc1e82b-ddc3-46a4-a61f-e792728b1574",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/fcc1e82b-ddc3-46a4-a61f-e792728b1574.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/theme/index.ts"
+    }
+  },
+  {
+    "session_id": "fcc1e82b-ddc3-46a4-a61f-e792728b1574",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/fcc1e82b-ddc3-46a4-a61f-e792728b1574.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/theme/ThemeProvider.tsx"
+    }
+  },
+  {
+    "session_id": "fcc1e82b-ddc3-46a4-a61f-e792728b1574",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/fcc1e82b-ddc3-46a4-a61f-e792728b1574.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/theme/ThemeProvider.tsx",
+      "old_string": "  content: {\n    flex: 1,\n    padding: spacing.xl,\n  },",
+      "new_string": "  content: {\n    flex: 1,\n    padding: spacing.xl,\n    justifyContent: 'center',\n  },"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Phase 4.1: Admin authentication middleware",
+          "status": "pending",
+          "id": "1"
+        },
+        {
+          "content": "Phase 4.1: Content moderation API endpoints",
+          "status": "pending",
+          "id": "2"
+        },
+        {
+          "content": "Phase 4.1: User management API endpoints",
+          "status": "pending",
+          "id": "3"
+        },
+        {
+          "content": "Phase 4.1: Report review API endpoints",
+          "status": "pending",
+          "id": "4"
+        },
+        {
+          "content": "Phase 4.1: Admin activity logging API",
+          "status": "pending",
+          "id": "5"
+        },
+        {
+          "content": "Phase 4.2: Admin role checking on client",
+          "status": "pending",
+          "id": "6"
+        },
+        {
+          "content": "Phase 4.2: Reported content queue (API integration)",
+          "status": "pending",
+          "id": "7"
+        },
+        {
+          "content": "Phase 4.2: Content review interface with API calls",
+          "status": "pending",
+          "id": "8"
+        },
+        {
+          "content": "Phase 4.3: Accept/reject reports via API",
+          "status": "pending",
+          "id": "9"
+        },
+        {
+          "content": "Phase 4.3: Remove content functionality via API",
+          "status": "pending",
+          "id": "10"
+        },
+        {
+          "content": "Phase 4.3: User content history view (API-driven)",
+          "status": "pending",
+          "id": "11"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/index.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/middleware/auth.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Phase 4.1: Admin authentication middleware",
+          "status": "in_progress",
+          "id": "1"
+        },
+        {
+          "content": "Phase 4.1: Content moderation API endpoints",
+          "status": "pending",
+          "id": "2"
+        },
+        {
+          "content": "Phase 4.1: User management API endpoints",
+          "status": "pending",
+          "id": "3"
+        },
+        {
+          "content": "Phase 4.1: Report review API endpoints",
+          "status": "pending",
+          "id": "4"
+        },
+        {
+          "content": "Phase 4.1: Admin activity logging API",
+          "status": "pending",
+          "id": "5"
+        },
+        {
+          "content": "Phase 4.2: Admin role checking on client",
+          "status": "pending",
+          "id": "6"
+        },
+        {
+          "content": "Phase 4.2: Reported content queue (API integration)",
+          "status": "pending",
+          "id": "7"
+        },
+        {
+          "content": "Phase 4.2: Content review interface with API calls",
+          "status": "pending",
+          "id": "8"
+        },
+        {
+          "content": "Phase 4.3: Accept/reject reports via API",
+          "status": "pending",
+          "id": "9"
+        },
+        {
+          "content": "Phase 4.3: Remove content functionality via API",
+          "status": "pending",
+          "id": "10"
+        },
+        {
+          "content": "Phase 4.3: User content history view (API-driven)",
+          "status": "pending",
+          "id": "11"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/middleware/auth.ts",
+      "old_string": "export const authenticateUser = async (req: Request, res: Response, next: NextFunction) => {\n  const authHeader = req.headers.authorization;\n  if (!authHeader?.startsWith('Bearer ')) {\n    return res.status(401).send('Unauthorized: Missing or invalid authorization header');\n  }\n\n  const idToken = authHeader.split('Bearer ')[1];\n  try {\n    const decodedToken = await admin.auth().verifyIdToken(idToken);\n    (req as AuthenticatedRequest).user = await admin.auth().getUser(decodedToken.uid);\n    return next();\n  } catch (error) {\n    console.error('Error verifying auth token:', error);\n    return res.status(401).send('Unauthorized: Invalid token');\n  }\n};",
+      "new_string": "export const authenticateUser = async (req: Request, res: Response, next: NextFunction) => {\n  const authHeader = req.headers.authorization;\n  if (!authHeader?.startsWith('Bearer ')) {\n    return res.status(401).send('Unauthorized: Missing or invalid authorization header');\n  }\n\n  const idToken = authHeader.split('Bearer ')[1];\n  try {\n    const decodedToken = await admin.auth().verifyIdToken(idToken);\n    (req as AuthenticatedRequest).user = await admin.auth().getUser(decodedToken.uid);\n    return next();\n  } catch (error) {\n    console.error('Error verifying auth token:', error);\n    return res.status(401).send('Unauthorized: Invalid token');\n  }\n};\n\nexport const requireAdmin = async (req: Request, res: Response, next: NextFunction) => {\n  try {\n    // First ensure user is authenticated\n    const authReq = req as AuthenticatedRequest;\n    if (!authReq.user) {\n      return res.status(401).send('Unauthorized: User not authenticated');\n    }\n\n    // Get user document from Firestore to check role\n    const userDoc = await admin.firestore()\n      .collection('users')\n      .doc(authReq.user.uid)\n      .get();\n\n    if (!userDoc.exists) {\n      return res.status(404).send('User not found');\n    }\n\n    const userData = userDoc.data();\n    if (userData?.role !== 'admin') {\n      return res.status(403).send('Forbidden: Admin access required');\n    }\n\n    return next();\n  } catch (error) {\n    console.error('Error checking admin role:', error);\n    return res.status(500).send('Internal server error');\n  }\n};"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Phase 4.1: Admin authentication middleware",
+          "status": "completed",
+          "id": "1"
+        },
+        {
+          "content": "Phase 4.1: Content moderation API endpoints",
+          "status": "in_progress",
+          "id": "2"
+        },
+        {
+          "content": "Phase 4.1: User management API endpoints",
+          "status": "pending",
+          "id": "3"
+        },
+        {
+          "content": "Phase 4.1: Report review API endpoints",
+          "status": "pending",
+          "id": "4"
+        },
+        {
+          "content": "Phase 4.1: Admin activity logging API",
+          "status": "pending",
+          "id": "5"
+        },
+        {
+          "content": "Phase 4.2: Admin role checking on client",
+          "status": "pending",
+          "id": "6"
+        },
+        {
+          "content": "Phase 4.2: Reported content queue (API integration)",
+          "status": "pending",
+          "id": "7"
+        },
+        {
+          "content": "Phase 4.2: Content review interface with API calls",
+          "status": "pending",
+          "id": "8"
+        },
+        {
+          "content": "Phase 4.3: Accept/reject reports via API",
+          "status": "pending",
+          "id": "9"
+        },
+        {
+          "content": "Phase 4.3: Remove content functionality via API",
+          "status": "pending",
+          "id": "10"
+        },
+        {
+          "content": "Phase 4.3: User content history view (API-driven)",
+          "status": "pending",
+          "id": "11"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "content": "import express from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, requireAdmin, AuthenticatedRequest } from '../middleware/auth';\nimport { handleAsync } from '../utils/errorHandler';\nimport { validateRequest, validateQuery } from '../utils/validation';\nimport Joi from 'joi';\n\nconst router = express.Router();\n\n// Apply authentication and admin requirement to all admin routes\nrouter.use(authenticateUser);\nrouter.use(requireAdmin);\n\n// Content moderation endpoints\n\n// Get all pending reports\nrouter.get('/reports', \n  validateQuery(Joi.object({\n    page: Joi.number().integer().min(1).default(1),\n    limit: Joi.number().integer().min(1).max(50).default(20),\n    status: Joi.string().valid('pending', 'accepted', 'rejected').optional(),\n    contentType: Joi.string().valid('photo', 'userMessage').optional()\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { page = 1, limit = 20, status, contentType } = req.query;\n    \n    let query = admin.firestore().collection('reports');\n    \n    if (status) {\n      query = query.where('status', '==', status);\n    }\n    \n    if (contentType) {\n      query = query.where('contentType', '==', contentType);\n    }\n    \n    // Order by report date descending\n    query = query.orderBy('reportedAt', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));\n    \n    const snapshot = await query.get();\n    const reports = snapshot.docs.map(doc => ({\n      id: doc.id,\n      ...doc.data()\n    }));\n    \n    // Get total count for pagination\n    const countQuery = admin.firestore().collection('reports');\n    const totalSnapshot = await countQuery.get();\n    const total = totalSnapshot.size;\n    \n    res.json({\n      success: true,\n      data: reports,\n      pagination: {\n        page: Number(page),\n        limit: Number(limit),\n        total,\n        totalPages: Math.ceil(total / Number(limit)),\n        hasNext: offset + Number(limit) < total,\n        hasPrevious: Number(page) > 1\n      }\n    });\n  })\n);\n\n// Review a specific report\nrouter.post('/reports/:reportId/review', \n  validateRequest(Joi.object({\n    action: Joi.string().valid('accept', 'reject').required(),\n    notes: Joi.string().optional().allow('')\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { reportId } = req.params;\n    const { action, notes } = req.body;\n    const adminUser = req.user;\n    \n    const batch = admin.firestore().batch();\n    \n    // Get the report\n    const reportRef = admin.firestore().collection('reports').doc(reportId);\n    const reportDoc = await reportRef.get();\n    \n    if (!reportDoc.exists) {\n      return res.status(404).json({\n        success: false,\n        message: 'Report not found'\n      });\n    }\n    \n    const reportData = reportDoc.data();\n    \n    // Update report status\n    batch.update(reportRef, {\n      status: action === 'accept' ? 'accepted' : 'rejected',\n      reviewedAt: admin.firestore.FieldValue.serverTimestamp(),\n      reviewedByUserId: adminUser.uid,\n      reviewerNotes: notes || ''\n    });\n    \n    // If accepted, handle content moderation\n    if (action === 'accept') {\n      if (reportData?.contentType === 'photo') {\n        // Update photo status to disabled\n        const photoRef = admin.firestore().collection('photos').doc(reportData.reportedContentId);\n        batch.update(photoRef, {\n          status: 'disabled',\n          moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n          moderatedBy: adminUser.uid\n        });\n      } else if (reportData?.contentType === 'userMessage') {\n        // Update message status to disabled\n        const messageRef = admin.firestore().collection('userMessages').doc(reportData.reportedContentId);\n        batch.update(messageRef, {\n          status: 'disabled',\n          moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n          moderatedBy: adminUser.uid\n        });\n      }\n    }\n    \n    // Log admin activity\n    const activityRef = admin.firestore().collection('adminActivity').doc();\n    batch.set(activityRef, {\n      adminId: adminUser.uid,\n      adminEmail: adminUser.email,\n      action: 'review_report',\n      targetType: 'report',\n      targetId: reportId,\n      details: {\n        reportAction: action,\n        contentType: reportData?.contentType,\n        contentId: reportData?.reportedContentId,\n        notes: notes || ''\n      },\n      timestamp: admin.firestore.FieldValue.serverTimestamp()\n    });\n    \n    await batch.commit();\n    \n    res.json({\n      success: true,\n      message: `Report ${action}ed successfully`,\n      data: {\n        reportId,\n        action,\n        status: action === 'accept' ? 'accepted' : 'rejected'\n      }\n    });\n  })\n);\n\n// User management endpoints\n\n// Get all users with filtering\nrouter.get('/users',\n  validateQuery(Joi.object({\n    page: Joi.number().integer().min(1).default(1),\n    limit: Joi.number().integer().min(1).max(50).default(20),\n    status: Joi.string().valid('active', 'disabled', 'deleted').optional(),\n    role: Joi.string().valid('user', 'admin').optional(),\n    search: Joi.string().optional()\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { page = 1, limit = 20, status, role, search } = req.query;\n    \n    let query = admin.firestore().collection('users');\n    \n    if (status) {\n      query = query.where('status', '==', status);\n    }\n    \n    if (role) {\n      query = query.where('role', '==', role);\n    }\n    \n    // Order by creation date\n    query = query.orderBy('createdAt', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));\n    \n    const snapshot = await query.get();\n    let users = snapshot.docs.map(doc => ({\n      id: doc.id,\n      ...doc.data()\n    }));\n    \n    // Client-side search filter if provided\n    if (search && typeof search === 'string') {\n      const searchLower = search.toLowerCase();\n      users = users.filter(user => \n        user.displayName?.toLowerCase().includes(searchLower) ||\n        user.email?.toLowerCase().includes(searchLower)\n      );\n    }\n    \n    res.json({\n      success: true,\n      data: users,\n      pagination: {\n        page: Number(page),\n        limit: Number(limit),\n        total: users.length,\n        totalPages: Math.ceil(users.length / Number(limit)),\n        hasNext: offset + Number(limit) < users.length,\n        hasPrevious: Number(page) > 1\n      }\n    });\n  })\n);\n\n// Update user status\nrouter.put('/users/:userId/status',\n  validateRequest(Joi.object({\n    status: Joi.string().valid('active', 'disabled').required(),\n    reason: Joi.string().optional().allow('')\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { userId } = req.params;\n    const { status, reason } = req.body;\n    const adminUser = req.user;\n    \n    // Prevent admins from disabling themselves\n    if (userId === adminUser.uid && status === 'disabled') {\n      return res.status(400).json({\n        success: false,\n        message: 'Cannot disable your own account'\n      });\n    }\n    \n    const batch = admin.firestore().batch();\n    \n    // Update user status\n    const userRef = admin.firestore().collection('users').doc(userId);\n    batch.update(userRef, {\n      status,\n      moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n      moderatedBy: adminUser.uid,\n      moderationReason: reason || ''\n    });\n    \n    // Log admin activity\n    const activityRef = admin.firestore().collection('adminActivity').doc();\n    batch.set(activityRef, {\n      adminId: adminUser.uid,\n      adminEmail: adminUser.email,\n      action: 'update_user_status',\n      targetType: 'user',\n      targetId: userId,\n      details: {\n        newStatus: status,\n        reason: reason || ''\n      },\n      timestamp: admin.firestore.FieldValue.serverTimestamp()\n    });\n    \n    await batch.commit();\n    \n    res.json({\n      success: true,\n      message: `User status updated to ${status}`,\n      data: {\n        userId,\n        status\n      }\n    });\n  })\n);\n\n// Delete content (photos and messages)\nrouter.delete('/content/:contentType/:contentId',\n  validateRequest(Joi.object({\n    reason: Joi.string().optional().allow('')\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { contentType, contentId } = req.params;\n    const { reason } = req.body;\n    const adminUser = req.user;\n    \n    if (!['photo', 'userMessage'].includes(contentType)) {\n      return res.status(400).json({\n        success: false,\n        message: 'Invalid content type. Must be \"photo\" or \"userMessage\"'\n      });\n    }\n    \n    const batch = admin.firestore().batch();\n    \n    // Update content status to deleted\n    const collection = contentType === 'photo' ? 'photos' : 'userMessages';\n    const contentRef = admin.firestore().collection(collection).doc(contentId);\n    \n    const contentDoc = await contentRef.get();\n    if (!contentDoc.exists) {\n      return res.status(404).json({\n        success: false,\n        message: 'Content not found'\n      });\n    }\n    \n    batch.update(contentRef, {\n      status: 'deleted',\n      moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n      moderatedBy: adminUser.uid,\n      moderationReason: reason || ''\n    });\n    \n    // Log admin activity\n    const activityRef = admin.firestore().collection('adminActivity').doc();\n    batch.set(activityRef, {\n      adminId: adminUser.uid,\n      adminEmail: adminUser.email,\n      action: 'delete_content',\n      targetType: contentType,\n      targetId: contentId,\n      details: {\n        reason: reason || ''\n      },\n      timestamp: admin.firestore.FieldValue.serverTimestamp()\n    });\n    \n    await batch.commit();\n    \n    res.json({\n      success: true,\n      message: `${contentType} deleted successfully`,\n      data: {\n        contentType,\n        contentId,\n        status: 'deleted'\n      }\n    });\n  })\n);\n\n// Get admin activity log\nrouter.get('/activity',\n  validateQuery(Joi.object({\n    page: Joi.number().integer().min(1).default(1),\n    limit: Joi.number().integer().min(1).max(50).default(20),\n    adminId: Joi.string().optional(),\n    action: Joi.string().optional()\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res) => {\n    const { page = 1, limit = 20, adminId, action } = req.query;\n    \n    let query = admin.firestore().collection('adminActivity');\n    \n    if (adminId) {\n      query = query.where('adminId', '==', adminId);\n    }\n    \n    if (action) {\n      query = query.where('action', '==', action);\n    }\n    \n    // Order by timestamp descending\n    query = query.orderBy('timestamp', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));\n    \n    const snapshot = await query.get();\n    const activities = snapshot.docs.map(doc => ({\n      id: doc.id,\n      ...doc.data()\n    }));\n    \n    res.json({\n      success: true,\n      data: activities,\n      pagination: {\n        page: Number(page),\n        limit: Number(limit),\n        total: activities.length,\n        totalPages: Math.ceil(activities.length / Number(limit)),\n        hasNext: offset + Number(limit) < activities.length,\n        hasPrevious: Number(page) > 1\n      }\n    });\n  })\n);\n\nexport { router as adminRouter };"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/index.ts",
+      "old_string": "import { photosRouter } from './routes/photos';\nimport { usersRouter } from './routes/users';\nimport { testRouter } from './routes/test';\nimport messagesRouter from './routes/messages';",
+      "new_string": "import { photosRouter } from './routes/photos';\nimport { usersRouter } from './routes/users';\nimport { testRouter } from './routes/test';\nimport messagesRouter from './routes/messages';\nimport { adminRouter } from './routes/admin';"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/index.ts",
+      "old_string": "// API Routes (route from base \"/api\")\napp.use('/test', testRouter);\napp.use('/photos', photosRouter);\napp.use('/users', usersRouter);\napp.use('/messages', messagesRouter);",
+      "new_string": "// API Routes (route from base \"/api\")\napp.use('/test', testRouter);\napp.use('/photos', photosRouter);\napp.use('/users', usersRouter);\napp.use('/messages', messagesRouter);\napp.use('/admin', adminRouter);"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Phase 4.1: Admin authentication middleware",
+          "status": "completed",
+          "id": "1"
+        },
+        {
+          "content": "Phase 4.1: Content moderation API endpoints",
+          "status": "completed",
+          "id": "2"
+        },
+        {
+          "content": "Phase 4.1: User management API endpoints",
+          "status": "completed",
+          "id": "3"
+        },
+        {
+          "content": "Phase 4.1: Report review API endpoints",
+          "status": "completed",
+          "id": "4"
+        },
+        {
+          "content": "Phase 4.1: Admin activity logging API",
+          "status": "completed",
+          "id": "5"
+        },
+        {
+          "content": "Phase 4.2: Admin role checking on client",
+          "status": "in_progress",
+          "id": "6"
+        },
+        {
+          "content": "Phase 4.2: Reported content queue (API integration)",
+          "status": "pending",
+          "id": "7"
+        },
+        {
+          "content": "Phase 4.2: Content review interface with API calls",
+          "status": "pending",
+          "id": "8"
+        },
+        {
+          "content": "Phase 4.3: Accept/reject reports via API",
+          "status": "pending",
+          "id": "9"
+        },
+        {
+          "content": "Phase 4.3: Remove content functionality via API",
+          "status": "pending",
+          "id": "10"
+        },
+        {
+          "content": "Phase 4.3: User content history view (API-driven)",
+          "status": "pending",
+          "id": "11"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/admin.ts",
+      "content": "import { api } from './base';\nimport { ApiResponse, PaginatedResponse } from '../../types';\n\nexport interface ContentReport {\n  id: string;\n  reportedContentId: string;\n  contentType: 'photo' | 'userMessage';\n  reporterUserId: string;\n  reporterUserName: string;\n  reason: string;\n  status: 'pending' | 'accepted' | 'rejected';\n  reviewedByUserId?: string;\n  reviewedAt?: string;\n  reportedAt: string;\n  notes?: string;\n  reviewerNotes?: string;\n}\n\nexport interface AdminUser {\n  id: string;\n  uid: string;\n  displayName: string;\n  email: string;\n  role: 'user' | 'admin';\n  status: 'active' | 'disabled' | 'deleted';\n  createdAt: string;\n  updatedAt: string;\n  isProfilePublic: boolean;\n  moderatedAt?: string;\n  moderatedBy?: string;\n  moderationReason?: string;\n}\n\nexport interface AdminActivity {\n  id: string;\n  adminId: string;\n  adminEmail: string;\n  action: string;\n  targetType: string;\n  targetId: string;\n  details: Record<string, any>;\n  timestamp: string;\n}\n\nexport interface ReportReviewRequest {\n  action: 'accept' | 'reject';\n  notes?: string;\n}\n\nexport interface UserStatusUpdateRequest {\n  status: 'active' | 'disabled';\n  reason?: string;\n}\n\nexport interface ContentDeleteRequest {\n  reason?: string;\n}\n\nclass AdminApiService {\n  // Reports management\n  async getReports(params: {\n    page?: number;\n    limit?: number;\n    status?: 'pending' | 'accepted' | 'rejected';\n    contentType?: 'photo' | 'userMessage';\n  } = {}): Promise<PaginatedResponse<ContentReport>> {\n    const queryParams = new URLSearchParams();\n    \n    if (params.page) queryParams.append('page', params.page.toString());\n    if (params.limit) queryParams.append('limit', params.limit.toString());\n    if (params.status) queryParams.append('status', params.status);\n    if (params.contentType) queryParams.append('contentType', params.contentType);\n    \n    const response = await api.get(`/admin/reports?${queryParams.toString()}`);\n    return response.data;\n  }\n\n  async reviewReport(reportId: string, request: ReportReviewRequest): Promise<ApiResponse<any>> {\n    const response = await api.post(`/admin/reports/${reportId}/review`, request);\n    return response.data;\n  }\n\n  // User management\n  async getUsers(params: {\n    page?: number;\n    limit?: number;\n    status?: 'active' | 'disabled' | 'deleted';\n    role?: 'user' | 'admin';\n    search?: string;\n  } = {}): Promise<PaginatedResponse<AdminUser>> {\n    const queryParams = new URLSearchParams();\n    \n    if (params.page) queryParams.append('page', params.page.toString());\n    if (params.limit) queryParams.append('limit', params.limit.toString());\n    if (params.status) queryParams.append('status', params.status);\n    if (params.role) queryParams.append('role', params.role);\n    if (params.search) queryParams.append('search', params.search);\n    \n    const response = await api.get(`/admin/users?${queryParams.toString()}`);\n    return response.data;\n  }\n\n  async updateUserStatus(userId: string, request: UserStatusUpdateRequest): Promise<ApiResponse<any>> {\n    const response = await api.put(`/admin/users/${userId}/status`, request);\n    return response.data;\n  }\n\n  // Content management\n  async deleteContent(\n    contentType: 'photo' | 'userMessage',\n    contentId: string,\n    request: ContentDeleteRequest = {}\n  ): Promise<ApiResponse<any>> {\n    const response = await api.delete(`/admin/content/${contentType}/${contentId}`, {\n      data: request\n    });\n    return response.data;\n  }\n\n  // Admin activity\n  async getAdminActivity(params: {\n    page?: number;\n    limit?: number;\n    adminId?: string;\n    action?: string;\n  } = {}): Promise<PaginatedResponse<AdminActivity>> {\n    const queryParams = new URLSearchParams();\n    \n    if (params.page) queryParams.append('page', params.page.toString());\n    if (params.limit) queryParams.append('limit', params.limit.toString());\n    if (params.adminId) queryParams.append('adminId', params.adminId);\n    if (params.action) queryParams.append('action', params.action);\n    \n    const response = await api.get(`/admin/activity?${queryParams.toString()}`);\n    return response.data;\n  }\n\n  // Check if current user is admin\n  async checkAdminStatus(): Promise<boolean> {\n    try {\n      // Try to access admin reports endpoint - if it returns 403, user is not admin\n      await this.getReports({ limit: 1 });\n      return true;\n    } catch (error: any) {\n      if (error.response?.status === 403) {\n        return false;\n      }\n      throw error;\n    }\n  }\n}\n\nexport const adminApi = new AdminApiService();"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AdminContext.tsx",
+      "content": "import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';\nimport { useAuth } from './AuthContext';\nimport { adminApi } from '../services/api/admin';\n\ninterface AdminContextType {\n  isAdmin: boolean;\n  isCheckingAdmin: boolean;\n  checkAdminStatus: () => Promise<void>;\n}\n\nconst AdminContext = createContext<AdminContextType | undefined>(undefined);\n\ninterface AdminProviderProps {\n  children: ReactNode;\n}\n\nexport const AdminProvider: React.FC<AdminProviderProps> = ({ children }) => {\n  const [isAdmin, setIsAdmin] = useState(false);\n  const [isCheckingAdmin, setIsCheckingAdmin] = useState(true);\n  const { user, isSignedIn } = useAuth();\n\n  const checkAdminStatus = async () => {\n    if (!isSignedIn || !user) {\n      setIsAdmin(false);\n      setIsCheckingAdmin(false);\n      return;\n    }\n\n    try {\n      setIsCheckingAdmin(true);\n      const adminStatus = await adminApi.checkAdminStatus();\n      setIsAdmin(adminStatus);\n    } catch (error) {\n      console.error('Error checking admin status:', error);\n      setIsAdmin(false);\n    } finally {\n      setIsCheckingAdmin(false);\n    }\n  };\n\n  useEffect(() => {\n    checkAdminStatus();\n  }, [isSignedIn, user]);\n\n  const value: AdminContextType = {\n    isAdmin,\n    isCheckingAdmin,\n    checkAdminStatus,\n  };\n\n  return (\n    <AdminContext.Provider value={value}>\n      {children}\n    </AdminContext.Provider>\n  );\n};\n\nexport const useAdmin = (): AdminContextType => {\n  const context = useContext(AdminContext);\n  if (context === undefined) {\n    throw new Error('useAdmin must be used within an AdminProvider');\n  }\n  return context;\n};"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/App.tsx"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AppProvider.tsx"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AppProvider.tsx",
+      "old_string": "import React from 'react';\nimport { AuthProvider } from './AuthContext';\nimport { PhotoProvider } from './PhotoContext';\nimport { MessageProvider } from './MessageContext';\nimport { ThemeProvider } from '../theme/ThemeProvider';",
+      "new_string": "import React from 'react';\nimport { AuthProvider } from './AuthContext';\nimport { PhotoProvider } from './PhotoContext';\nimport { MessageProvider } from './MessageContext';\nimport { AdminProvider } from './AdminContext';\nimport { ThemeProvider } from '../theme/ThemeProvider';"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AppProvider.tsx",
+      "old_string": "export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {\n  return (\n    <ThemeProvider>\n      <AuthProvider>\n        <PhotoProvider>\n          <MessageProvider>\n            {children}\n          </MessageProvider>\n        </PhotoProvider>\n      </AuthProvider>\n    </ThemeProvider>\n  );\n};",
+      "new_string": "export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {\n  return (\n    <ThemeProvider>\n      <AuthProvider>\n        <AdminProvider>\n          <PhotoProvider>\n            <MessageProvider>\n              {children}\n            </MessageProvider>\n          </PhotoProvider>\n        </AdminProvider>\n      </AuthProvider>\n    </ThemeProvider>\n  );\n};"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Phase 4.1: Admin authentication middleware",
+          "status": "completed",
+          "id": "1"
+        },
+        {
+          "content": "Phase 4.1: Content moderation API endpoints",
+          "status": "completed",
+          "id": "2"
+        },
+        {
+          "content": "Phase 4.1: User management API endpoints",
+          "status": "completed",
+          "id": "3"
+        },
+        {
+          "content": "Phase 4.1: Report review API endpoints",
+          "status": "completed",
+          "id": "4"
+        },
+        {
+          "content": "Phase 4.1: Admin activity logging API",
+          "status": "completed",
+          "id": "5"
+        },
+        {
+          "content": "Phase 4.2: Admin role checking on client",
+          "status": "completed",
+          "id": "6"
+        },
+        {
+          "content": "Phase 4.2: Reported content queue (API integration)",
+          "status": "in_progress",
+          "id": "7"
+        },
+        {
+          "content": "Phase 4.2: Content review interface with API calls",
+          "status": "pending",
+          "id": "8"
+        },
+        {
+          "content": "Phase 4.3: Accept/reject reports via API",
+          "status": "pending",
+          "id": "9"
+        },
+        {
+          "content": "Phase 4.3: Remove content functionality via API",
+          "status": "pending",
+          "id": "10"
+        },
+        {
+          "content": "Phase 4.3: User content history view (API-driven)",
+          "status": "pending",
+          "id": "11"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/admin/AdminScreen.tsx",
+      "content": "import React, { useState, useEffect, useCallback } from 'react';\nimport {\n  View,\n  Text,\n  FlatList,\n  StyleSheet,\n  RefreshControl,\n  ActivityIndicator,\n  TouchableOpacity,\n  Alert,\n  ScrollView,\n} from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { useAdmin } from '../../store/AdminContext';\nimport { adminApi, ContentReport } from '../../services/api/admin';\n\nconst AdminScreen: React.FC = () => {\n  const { isAdmin, isCheckingAdmin } = useAdmin();\n  const [reports, setReports] = useState<ContentReport[]>([]);\n  const [isLoading, setIsLoading] = useState(true);\n  const [isRefreshing, setIsRefreshing] = useState(false);\n  const [isLoadingMore, setIsLoadingMore] = useState(false);\n  const [currentPage, setCurrentPage] = useState(1);\n  const [hasMorePages, setHasMorePages] = useState(true);\n  const [selectedFilter, setSelectedFilter] = useState<'all' | 'pending' | 'photo' | 'userMessage'>('pending');\n\n  const pageSize = 20;\n\n  const loadReports = useCallback(async (page = 1, append = false) => {\n    try {\n      const params: any = { page, limit: pageSize };\n      \n      if (selectedFilter === 'pending') {\n        params.status = 'pending';\n      } else if (selectedFilter === 'photo' || selectedFilter === 'userMessage') {\n        params.contentType = selectedFilter;\n      }\n      \n      const response = await adminApi.getReports(params);\n      \n      if (response.success && response.data) {\n        const newReports = response.data;\n        \n        if (append) {\n          setReports(prev => [...prev, ...newReports]);\n        } else {\n          setReports(newReports);\n        }\n        \n        setHasMorePages(response.pagination?.hasNext || false);\n        setCurrentPage(page);\n      }\n    } catch (error) {\n      console.error('Error loading reports:', error);\n      Alert.alert('Error', 'Failed to load reports. Please try again.');\n    }\n  }, [selectedFilter, pageSize]);\n\n  const handleRefresh = useCallback(async () => {\n    setIsRefreshing(true);\n    await loadReports(1, false);\n    setIsRefreshing(false);\n  }, [loadReports]);\n\n  const handleLoadMore = useCallback(async () => {\n    if (isLoadingMore || !hasMorePages) return;\n    \n    setIsLoadingMore(true);\n    await loadReports(currentPage + 1, true);\n    setIsLoadingMore(false);\n  }, [isLoadingMore, hasMorePages, currentPage, loadReports]);\n\n  const handleReviewReport = async (reportId: string, action: 'accept' | 'reject') => {\n    try {\n      const result = await adminApi.reviewReport(reportId, { \n        action,\n        notes: `${action === 'accept' ? 'Accepted' : 'Rejected'} via mobile admin` \n      });\n      \n      if (result.success) {\n        Alert.alert('Success', `Report ${action}ed successfully`);\n        // Remove the reviewed report from the list\n        setReports(prev => prev.filter(report => report.id !== reportId));\n      }\n    } catch (error) {\n      console.error('Error reviewing report:', error);\n      Alert.alert('Error', `Failed to ${action} report. Please try again.`);\n    }\n  };\n\n  const confirmReviewReport = (report: ContentReport, action: 'accept' | 'reject') => {\n    const actionText = action === 'accept' ? 'accept' : 'reject';\n    const contentType = report.contentType === 'photo' ? 'photo' : 'message';\n    \n    Alert.alert(\n      `${action.charAt(0).toUpperCase() + action.slice(1)} Report`,\n      `Are you sure you want to ${actionText} this ${contentType} report?\\n\\nReason: ${report.reason}`,\n      [\n        { text: 'Cancel', style: 'cancel' },\n        { \n          text: action.charAt(0).toUpperCase() + action.slice(1), \n          style: action === 'accept' ? 'destructive' : 'default',\n          onPress: () => handleReviewReport(report.id, action)\n        }\n      ]\n    );\n  };\n\n  useEffect(() => {\n    const initializeScreen = async () => {\n      if (isAdmin) {\n        setIsLoading(true);\n        await loadReports(1, false);\n        setIsLoading(false);\n      }\n    };\n\n    if (!isCheckingAdmin) {\n      initializeScreen();\n    }\n  }, [isAdmin, isCheckingAdmin, loadReports]);\n\n  const renderReport = ({ item }: { item: ContentReport }) => (\n    <View style={styles.reportCard}>\n      <View style={styles.reportHeader}>\n        <View style={styles.reportMeta}>\n          <Text style={styles.reportType}>\n            {item.contentType === 'photo' ? '\ud83d\udcf7 Photo' : '\ud83d\udcac Message'}\n          </Text>\n          <Text style={styles.reportDate}>\n            {new Date(item.reportedAt).toLocaleDateString()}\n          </Text>\n        </View>\n        <View style={[styles.statusBadge, \n          item.status === 'pending' ? styles.statusPending :\n          item.status === 'accepted' ? styles.statusAccepted : styles.statusRejected\n        ]}>\n          <Text style={styles.statusText}>{item.status.toUpperCase()}</Text>\n        </View>\n      </View>\n      \n      <View style={styles.reportContent}>\n        <Text style={styles.reportReason}>\n          <Text style={styles.label}>Reason: </Text>\n          {item.reason}\n        </Text>\n        <Text style={styles.reportedBy}>\n          <Text style={styles.label}>Reported by: </Text>\n          {item.reporterUserName}\n        </Text>\n        {item.notes && (\n          <Text style={styles.reportNotes}>\n            <Text style={styles.label}>Notes: </Text>\n            {item.notes}\n          </Text>\n        )}\n      </View>\n\n      {item.status === 'pending' && (\n        <View style={styles.actionButtons}>\n          <TouchableOpacity\n            style={[styles.actionButton, styles.rejectButton]}\n            onPress={() => confirmReviewReport(item, 'reject')}\n          >\n            <Text style={styles.rejectButtonText}>Reject</Text>\n          </TouchableOpacity>\n          <TouchableOpacity\n            style={[styles.actionButton, styles.acceptButton]}\n            onPress={() => confirmReviewReport(item, 'accept')}\n          >\n            <Text style={styles.acceptButtonText}>Accept & Remove Content</Text>\n          </TouchableOpacity>\n        </View>\n      )}\n    </View>\n  );\n\n  const renderFilterButton = (filter: typeof selectedFilter, label: string) => (\n    <TouchableOpacity\n      style={[\n        styles.filterButton,\n        selectedFilter === filter && styles.filterButtonActive\n      ]}\n      onPress={() => setSelectedFilter(filter)}\n    >\n      <Text style={[\n        styles.filterButtonText,\n        selectedFilter === filter && styles.filterButtonTextActive\n      ]}>\n        {label}\n      </Text>\n    </TouchableOpacity>\n  );\n\n  const renderFooter = () => {\n    if (!isLoadingMore) return null;\n    \n    return (\n      <View style={styles.loadingFooter}>\n        <ActivityIndicator size=\"small\" color=\"#007AFF\" />\n      </View>\n    );\n  };\n\n  const renderEmptyState = () => (\n    <View style={styles.emptyState}>\n      <Text style={styles.emptyStateTitle}>No Reports</Text>\n      <Text style={styles.emptyStateText}>\n        {selectedFilter === 'pending' \n          ? 'No pending reports to review.'\n          : 'No reports found for the selected filter.'\n        }\n      </Text>\n    </View>\n  );\n\n  if (isCheckingAdmin) {\n    return (\n      <SafeAreaView style={styles.container}>\n        <View style={styles.loadingContainer}>\n          <ActivityIndicator size=\"large\" color=\"#007AFF\" />\n          <Text style={styles.loadingText}>Checking admin access...</Text>\n        </View>\n      </SafeAreaView>\n    );\n  }\n\n  if (!isAdmin) {\n    return (\n      <SafeAreaView style={styles.container}>\n        <View style={styles.accessDeniedContainer}>\n          <Text style={styles.accessDeniedTitle}>Access Denied</Text>\n          <Text style={styles.accessDeniedText}>\n            You don't have admin privileges to access this section.\n          </Text>\n        </View>\n      </SafeAreaView>\n    );\n  }\n\n  if (isLoading) {\n    return (\n      <SafeAreaView style={styles.container}>\n        <View style={styles.loadingContainer}>\n          <ActivityIndicator size=\"large\" color=\"#007AFF\" />\n          <Text style={styles.loadingText}>Loading reports...</Text>\n        </View>\n      </SafeAreaView>\n    );\n  }\n\n  return (\n    <SafeAreaView style={styles.container}>\n      {/* Header */}\n      <View style={styles.header}>\n        <Text style={styles.headerTitle}>Admin Dashboard</Text>\n        <Text style={styles.headerSubtitle}>Content Reports</Text>\n      </View>\n\n      {/* Filters */}\n      <ScrollView \n        horizontal \n        showsHorizontalScrollIndicator={false}\n        style={styles.filtersContainer}\n        contentContainerStyle={styles.filtersContent}\n      >\n        {renderFilterButton('pending', 'Pending')}\n        {renderFilterButton('all', 'All Reports')}\n        {renderFilterButton('photo', 'Photos')}\n        {renderFilterButton('userMessage', 'Messages')}\n      </ScrollView>\n\n      {/* Reports List */}\n      <FlatList\n        data={reports}\n        renderItem={renderReport}\n        keyExtractor={(item) => item.id}\n        refreshControl={\n          <RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />\n        }\n        onEndReached={handleLoadMore}\n        onEndReachedThreshold={0.1}\n        ListFooterComponent={renderFooter}\n        ListEmptyComponent={renderEmptyState}\n        contentContainerStyle={reports.length === 0 ? styles.emptyContainer : undefined}\n        showsVerticalScrollIndicator={false}\n        style={styles.reportsList}\n      />\n    </SafeAreaView>\n  );\n};\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#F2F2F7',\n  },\n  header: {\n    paddingHorizontal: 16,\n    paddingVertical: 12,\n    backgroundColor: '#FFFFFF',\n    borderBottomWidth: 1,\n    borderBottomColor: '#E5E5EA',\n  },\n  headerTitle: {\n    fontSize: 24,\n    fontWeight: '700',\n    color: '#1C1C1E',\n  },\n  headerSubtitle: {\n    fontSize: 16,\n    color: '#8E8E93',\n    marginTop: 4,\n  },\n  filtersContainer: {\n    backgroundColor: '#FFFFFF',\n    borderBottomWidth: 1,\n    borderBottomColor: '#E5E5EA',\n  },\n  filtersContent: {\n    paddingHorizontal: 16,\n    paddingVertical: 12,\n    gap: 8,\n  },\n  filterButton: {\n    paddingHorizontal: 16,\n    paddingVertical: 8,\n    borderRadius: 20,\n    backgroundColor: '#F2F2F7',\n    borderWidth: 1,\n    borderColor: '#E5E5EA',\n  },\n  filterButtonActive: {\n    backgroundColor: '#007AFF',\n    borderColor: '#007AFF',\n  },\n  filterButtonText: {\n    fontSize: 14,\n    fontWeight: '600',\n    color: '#8E8E93',\n  },\n  filterButtonTextActive: {\n    color: '#FFFFFF',\n  },\n  reportsList: {\n    flex: 1,\n  },\n  reportCard: {\n    backgroundColor: '#FFFFFF',\n    marginHorizontal: 16,\n    marginVertical: 6,\n    borderRadius: 12,\n    padding: 16,\n    shadowColor: '#000',\n    shadowOffset: { width: 0, height: 1 },\n    shadowOpacity: 0.1,\n    shadowRadius: 2,\n    elevation: 2,\n  },\n  reportHeader: {\n    flexDirection: 'row',\n    justifyContent: 'space-between',\n    alignItems: 'center',\n    marginBottom: 12,\n  },\n  reportMeta: {\n    flex: 1,\n  },\n  reportType: {\n    fontSize: 16,\n    fontWeight: '600',\n    color: '#1C1C1E',\n  },\n  reportDate: {\n    fontSize: 14,\n    color: '#8E8E93',\n    marginTop: 2,\n  },\n  statusBadge: {\n    paddingHorizontal: 8,\n    paddingVertical: 4,\n    borderRadius: 12,\n  },\n  statusPending: {\n    backgroundColor: '#FF8800',\n  },\n  statusAccepted: {\n    backgroundColor: '#34C759',\n  },\n  statusRejected: {\n    backgroundColor: '#8E8E93',\n  },\n  statusText: {\n    fontSize: 12,\n    fontWeight: '600',\n    color: '#FFFFFF',\n  },\n  reportContent: {\n    marginBottom: 16,\n  },\n  label: {\n    fontWeight: '600',\n    color: '#1C1C1E',\n  },\n  reportReason: {\n    fontSize: 14,\n    color: '#1C1C1E',\n    lineHeight: 20,\n    marginBottom: 8,\n  },\n  reportedBy: {\n    fontSize: 14,\n    color: '#8E8E93',\n    marginBottom: 8,\n  },\n  reportNotes: {\n    fontSize: 14,\n    color: '#8E8E93',\n    fontStyle: 'italic',\n  },\n  actionButtons: {\n    flexDirection: 'row',\n    gap: 12,\n  },\n  actionButton: {\n    flex: 1,\n    paddingVertical: 12,\n    borderRadius: 8,\n    alignItems: 'center',\n  },\n  rejectButton: {\n    backgroundColor: 'transparent',\n    borderWidth: 1,\n    borderColor: '#8E8E93',\n  },\n  acceptButton: {\n    backgroundColor: '#FF3B30',\n  },\n  rejectButtonText: {\n    fontSize: 16,\n    fontWeight: '600',\n    color: '#8E8E93',\n  },\n  acceptButtonText: {\n    fontSize: 16,\n    fontWeight: '600',\n    color: '#FFFFFF',\n  },\n  loadingContainer: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n  },\n  loadingText: {\n    marginTop: 12,\n    fontSize: 16,\n    color: '#8E8E93',\n  },\n  loadingFooter: {\n    padding: 20,\n    alignItems: 'center',\n  },\n  accessDeniedContainer: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n    paddingHorizontal: 32,\n  },\n  accessDeniedTitle: {\n    fontSize: 24,\n    fontWeight: '700',\n    color: '#1C1C1E',\n    marginBottom: 8,\n  },\n  accessDeniedText: {\n    fontSize: 16,\n    color: '#8E8E93',\n    textAlign: 'center',\n  },\n  emptyContainer: {\n    flex: 1,\n  },\n  emptyState: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n    paddingHorizontal: 32,\n  },\n  emptyStateTitle: {\n    fontSize: 20,\n    fontWeight: '600',\n    color: '#1C1C1E',\n    marginBottom: 8,\n  },\n  emptyStateText: {\n    fontSize: 16,\n    color: '#8E8E93',\n    textAlign: 'center',\n  },\n});\n\nexport default AdminScreen;"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/navigation/AppNavigator.tsx"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/navigation/AppNavigator.tsx",
+      "old_string": "import React from 'react';\nimport { NavigationContainer } from '@react-navigation/native';\nimport { createNativeStackNavigator } from '@react-navigation/native-stack';\nimport { createBottomTabNavigator } from '@react-navigation/bottom-tabs';\nimport { useAuth } from '../store/AuthContext';\nimport { auth_instance } from '../services/firebase/config';",
+      "new_string": "import React from 'react';\nimport { NavigationContainer } from '@react-navigation/native';\nimport { createNativeStackNavigator } from '@react-navigation/native-stack';\nimport { createBottomTabNavigator } from '@react-navigation/bottom-tabs';\nimport { useAuth } from '../store/AuthContext';\nimport { useAdmin } from '../store/AdminContext';\nimport { auth_instance } from '../services/firebase/config';"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/navigation/AppNavigator.tsx",
+      "old_string": "import PhotoDetailScreen from '../screens/photos/PhotoDetailScreen';\nimport MessageForumScreen from '../screens/messages/MessageForumScreen';\nimport MessageDetailScreen from '../screens/messages/MessageDetailScreen';",
+      "new_string": "import PhotoDetailScreen from '../screens/photos/PhotoDetailScreen';\nimport MessageForumScreen from '../screens/messages/MessageForumScreen';\nimport MessageDetailScreen from '../screens/messages/MessageDetailScreen';\nimport AdminScreen from '../screens/admin/AdminScreen';"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/navigation/AppNavigator.tsx",
+      "old_string": "const MainTabs = () => {\n  return (\n    <Tab.Navigator\n      screenOptions={{\n        headerShown: false,\n        tabBarActiveTintColor: '#007BFF',\n        tabBarInactiveTintColor: '#666666',\n      }}\n    >\n      <Tab.Screen \n        name=\"Photos\" \n        component={PhotosStack}\n        options={{\n          tabBarLabel: 'Photos',\n        }}\n      />\n      <Tab.Screen \n        name=\"Messages\" \n        component={MessagesStack}\n        options={{\n          tabBarLabel: 'Messages',\n        }}\n      />\n      <Tab.Screen \n        name=\"Profile\" \n        component={UserProfileStack}\n        options={{\n          tabBarLabel: 'Profile',\n        }}\n      />\n    </Tab.Navigator>\n  );\n};",
+      "new_string": "const MainTabs = () => {\n  const { isAdmin } = useAdmin();\n\n  return (\n    <Tab.Navigator\n      screenOptions={{\n        headerShown: false,\n        tabBarActiveTintColor: '#007BFF',\n        tabBarInactiveTintColor: '#666666',\n      }}\n    >\n      <Tab.Screen \n        name=\"Photos\" \n        component={PhotosStack}\n        options={{\n          tabBarLabel: 'Photos',\n        }}\n      />\n      <Tab.Screen \n        name=\"Messages\" \n        component={MessagesStack}\n        options={{\n          tabBarLabel: 'Messages',\n        }}\n      />\n      <Tab.Screen \n        name=\"Profile\" \n        component={UserProfileStack}\n        options={{\n          tabBarLabel: 'Profile',\n        }}\n      />\n      {isAdmin && (\n        <Tab.Screen \n          name=\"Admin\" \n          component={AdminScreen}\n          options={{\n            tabBarLabel: 'Admin',\n          }}\n        />\n      )}\n    </Tab.Navigator>\n  );\n};"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Phase 4.1: Admin authentication middleware",
+          "status": "completed",
+          "id": "1"
+        },
+        {
+          "content": "Phase 4.1: Content moderation API endpoints",
+          "status": "completed",
+          "id": "2"
+        },
+        {
+          "content": "Phase 4.1: User management API endpoints",
+          "status": "completed",
+          "id": "3"
+        },
+        {
+          "content": "Phase 4.1: Report review API endpoints",
+          "status": "completed",
+          "id": "4"
+        },
+        {
+          "content": "Phase 4.1: Admin activity logging API",
+          "status": "completed",
+          "id": "5"
+        },
+        {
+          "content": "Phase 4.2: Admin role checking on client",
+          "status": "completed",
+          "id": "6"
+        },
+        {
+          "content": "Phase 4.2: Reported content queue (API integration)",
+          "status": "completed",
+          "id": "7"
+        },
+        {
+          "content": "Phase 4.2: Content review interface with API calls",
+          "status": "completed",
+          "id": "8"
+        },
+        {
+          "content": "Phase 4.3: Accept/reject reports via API",
+          "status": "completed",
+          "id": "9"
+        },
+        {
+          "content": "Phase 4.3: Remove content functionality via API",
+          "status": "completed",
+          "id": "10"
+        },
+        {
+          "content": "Phase 4.3: User content history view (API-driven)",
+          "status": "in_progress",
+          "id": "11"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/admin/UserManagementScreen.tsx",
+      "content": "import React, { useState, useEffect, useCallback } from 'react';\nimport {\n  View,\n  Text,\n  FlatList,\n  StyleSheet,\n  RefreshControl,\n  ActivityIndicator,\n  TouchableOpacity,\n  Alert,\n  TextInput,\n} from 'react-native';\nimport { SafeAreaView } from 'react-native-safe-area-context';\nimport { adminApi, AdminUser } from '../../services/api/admin';\n\nconst UserManagementScreen: React.FC = () => {\n  const [users, setUsers] = useState<AdminUser[]>([]);\n  const [isLoading, setIsLoading] = useState(true);\n  const [isRefreshing, setIsRefreshing] = useState(false);\n  const [isLoadingMore, setIsLoadingMore] = useState(false);\n  const [currentPage, setCurrentPage] = useState(1);\n  const [hasMorePages, setHasMorePages] = useState(true);\n  const [searchQuery, setSearchQuery] = useState('');\n  const [selectedFilter, setSelectedFilter] = useState<'all' | 'active' | 'disabled'>('all');\n\n  const pageSize = 20;\n\n  const loadUsers = useCallback(async (page = 1, append = false) => {\n    try {\n      const params: any = { page, limit: pageSize };\n      \n      if (selectedFilter !== 'all') {\n        params.status = selectedFilter;\n      }\n      \n      if (searchQuery.trim()) {\n        params.search = searchQuery.trim();\n      }\n      \n      const response = await adminApi.getUsers(params);\n      \n      if (response.success && response.data) {\n        const newUsers = response.data;\n        \n        if (append) {\n          setUsers(prev => [...prev, ...newUsers]);\n        } else {\n          setUsers(newUsers);\n        }\n        \n        setHasMorePages(response.pagination?.hasNext || false);\n        setCurrentPage(page);\n      }\n    } catch (error) {\n      console.error('Error loading users:', error);\n      Alert.alert('Error', 'Failed to load users. Please try again.');\n    }\n  }, [selectedFilter, searchQuery, pageSize]);\n\n  const handleRefresh = useCallback(async () => {\n    setIsRefreshing(true);\n    await loadUsers(1, false);\n    setIsRefreshing(false);\n  }, [loadUsers]);\n\n  const handleLoadMore = useCallback(async () => {\n    if (isLoadingMore || !hasMorePages) return;\n    \n    setIsLoadingMore(true);\n    await loadUsers(currentPage + 1, true);\n    setIsLoadingMore(false);\n  }, [isLoadingMore, hasMorePages, currentPage, loadUsers]);\n\n  const handleUpdateUserStatus = async (userId: string, status: 'active' | 'disabled') => {\n    try {\n      const result = await adminApi.updateUserStatus(userId, { \n        status,\n        reason: `${status === 'disabled' ? 'Disabled' : 'Enabled'} via mobile admin`\n      });\n      \n      if (result.success) {\n        Alert.alert('Success', `User ${status === 'disabled' ? 'disabled' : 'enabled'} successfully`);\n        // Update the user in the list\n        setUsers(prev => prev.map(user => \n          user.id === userId ? { ...user, status } : user\n        ));\n      }\n    } catch (error) {\n      console.error('Error updating user status:', error);\n      Alert.alert('Error', `Failed to ${status === 'disabled' ? 'disable' : 'enable'} user. Please try again.`);\n    }\n  };\n\n  const confirmUpdateUserStatus = (user: AdminUser, status: 'active' | 'disabled') => {\n    const action = status === 'disabled' ? 'disable' : 'enable';\n    \n    Alert.alert(\n      `${action.charAt(0).toUpperCase() + action.slice(1)} User`,\n      `Are you sure you want to ${action} ${user.displayName}?\\n\\nEmail: ${user.email}`,\n      [\n        { text: 'Cancel', style: 'cancel' },\n        { \n          text: action.charAt(0).toUpperCase() + action.slice(1), \n          style: status === 'disabled' ? 'destructive' : 'default',\n          onPress: () => handleUpdateUserStatus(user.id, status)\n        }\n      ]\n    );\n  };\n\n  const handleSearch = useCallback(() => {\n    setCurrentPage(1);\n    setUsers([]);\n    loadUsers(1, false);\n  }, [loadUsers]);\n\n  useEffect(() => {\n    const initializeScreen = async () => {\n      setIsLoading(true);\n      await loadUsers(1, false);\n      setIsLoading(false);\n    };\n\n    initializeScreen();\n  }, [loadUsers]);\n\n  const renderUser = ({ item }: { item: AdminUser }) => (\n    <View style={styles.userCard}>\n      <View style={styles.userHeader}>\n        <View style={styles.userInfo}>\n          <Text style={styles.userName}>{item.displayName}</Text>\n          <Text style={styles.userEmail}>{item.email}</Text>\n          <Text style={styles.userMeta}>\n            Role: {item.role} \u2022 Joined: {new Date(item.createdAt).toLocaleDateString()}\n          </Text>\n        </View>\n        <View style={[styles.statusBadge, \n          item.status === 'active' ? styles.statusActive :\n          item.status === 'disabled' ? styles.statusDisabled : styles.statusDeleted\n        ]}>\n          <Text style={styles.statusText}>{item.status.toUpperCase()}</Text>\n        </View>\n      </View>\n\n      {item.moderatedAt && (\n        <View style={styles.moderationInfo}>\n          <Text style={styles.moderationText}>\n            Moderated: {new Date(item.moderatedAt).toLocaleDateString()}\n          </Text>\n          {item.moderationReason && (\n            <Text style={styles.moderationReason}>\n              Reason: {item.moderationReason}\n            </Text>\n          )}\n        </View>\n      )}\n\n      {item.role !== 'admin' && item.status !== 'deleted' && (\n        <View style={styles.actionButtons}>\n          {item.status === 'active' ? (\n            <TouchableOpacity\n              style={[styles.actionButton, styles.disableButton]}\n              onPress={() => confirmUpdateUserStatus(item, 'disabled')}\n            >\n              <Text style={styles.disableButtonText}>Disable User</Text>\n            </TouchableOpacity>\n          ) : (\n            <TouchableOpacity\n              style={[styles.actionButton, styles.enableButton]}\n              onPress={() => confirmUpdateUserStatus(item, 'active')}\n            >\n              <Text style={styles.enableButtonText}>Enable User</Text>\n            </TouchableOpacity>\n          )}\n        </View>\n      )}\n\n      {item.role === 'admin' && (\n        <View style={styles.adminNotice}>\n          <Text style={styles.adminNoticeText}>Admin users cannot be modified</Text>\n        </View>\n      )}\n    </View>\n  );\n\n  const renderFilterButton = (filter: typeof selectedFilter, label: string) => (\n    <TouchableOpacity\n      style={[\n        styles.filterButton,\n        selectedFilter === filter && styles.filterButtonActive\n      ]}\n      onPress={() => setSelectedFilter(filter)}\n    >\n      <Text style={[\n        styles.filterButtonText,\n        selectedFilter === filter && styles.filterButtonTextActive\n      ]}>\n        {label}\n      </Text>\n    </TouchableOpacity>\n  );\n\n  const renderFooter = () => {\n    if (!isLoadingMore) return null;\n    \n    return (\n      <View style={styles.loadingFooter}>\n        <ActivityIndicator size=\"small\" color=\"#007AFF\" />\n      </View>\n    );\n  };\n\n  const renderEmptyState = () => (\n    <View style={styles.emptyState}>\n      <Text style={styles.emptyStateTitle}>No Users Found</Text>\n      <Text style={styles.emptyStateText}>\n        {searchQuery \n          ? `No users found matching \"${searchQuery}\"`\n          : 'No users found for the selected filter.'\n        }\n      </Text>\n    </View>\n  );\n\n  if (isLoading) {\n    return (\n      <SafeAreaView style={styles.container}>\n        <View style={styles.loadingContainer}>\n          <ActivityIndicator size=\"large\" color=\"#007AFF\" />\n          <Text style={styles.loadingText}>Loading users...</Text>\n        </View>\n      </SafeAreaView>\n    );\n  }\n\n  return (\n    <SafeAreaView style={styles.container}>\n      {/* Header */}\n      <View style={styles.header}>\n        <Text style={styles.headerTitle}>User Management</Text>\n        <Text style={styles.headerSubtitle}>Manage user accounts and permissions</Text>\n      </View>\n\n      {/* Search */}\n      <View style={styles.searchContainer}>\n        <TextInput\n          style={styles.searchInput}\n          placeholder=\"Search users by name or email...\"\n          value={searchQuery}\n          onChangeText={setSearchQuery}\n          onSubmitEditing={handleSearch}\n          returnKeyType=\"search\"\n        />\n        <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>\n          <Text style={styles.searchButtonText}>Search</Text>\n        </TouchableOpacity>\n      </View>\n\n      {/* Filters */}\n      <View style={styles.filtersContainer}>\n        {renderFilterButton('all', 'All Users')}\n        {renderFilterButton('active', 'Active')}\n        {renderFilterButton('disabled', 'Disabled')}\n      </View>\n\n      {/* Users List */}\n      <FlatList\n        data={users}\n        renderItem={renderUser}\n        keyExtractor={(item) => item.id}\n        refreshControl={\n          <RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} />\n        }\n        onEndReached={handleLoadMore}\n        onEndReachedThreshold={0.1}\n        ListFooterComponent={renderFooter}\n        ListEmptyComponent={renderEmptyState}\n        contentContainerStyle={users.length === 0 ? styles.emptyContainer : undefined}\n        showsVerticalScrollIndicator={false}\n        style={styles.usersList}\n      />\n    </SafeAreaView>\n  );\n};\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    backgroundColor: '#F2F2F7',\n  },\n  header: {\n    paddingHorizontal: 16,\n    paddingVertical: 12,\n    backgroundColor: '#FFFFFF',\n    borderBottomWidth: 1,\n    borderBottomColor: '#E5E5EA',\n  },\n  headerTitle: {\n    fontSize: 24,\n    fontWeight: '700',\n    color: '#1C1C1E',\n  },\n  headerSubtitle: {\n    fontSize: 16,\n    color: '#8E8E93',\n    marginTop: 4,\n  },\n  searchContainer: {\n    flexDirection: 'row',\n    paddingHorizontal: 16,\n    paddingVertical: 12,\n    backgroundColor: '#FFFFFF',\n    borderBottomWidth: 1,\n    borderBottomColor: '#E5E5EA',\n    gap: 12,\n  },\n  searchInput: {\n    flex: 1,\n    borderWidth: 1,\n    borderColor: '#E5E5EA',\n    borderRadius: 8,\n    paddingHorizontal: 12,\n    paddingVertical: 10,\n    fontSize: 16,\n    backgroundColor: '#F2F2F7',\n  },\n  searchButton: {\n    backgroundColor: '#007AFF',\n    paddingHorizontal: 16,\n    paddingVertical: 10,\n    borderRadius: 8,\n    justifyContent: 'center',\n  },\n  searchButtonText: {\n    color: '#FFFFFF',\n    fontSize: 16,\n    fontWeight: '600',\n  },\n  filtersContainer: {\n    flexDirection: 'row',\n    paddingHorizontal: 16,\n    paddingVertical: 12,\n    backgroundColor: '#FFFFFF',\n    borderBottomWidth: 1,\n    borderBottomColor: '#E5E5EA',\n    gap: 8,\n  },\n  filterButton: {\n    paddingHorizontal: 16,\n    paddingVertical: 8,\n    borderRadius: 20,\n    backgroundColor: '#F2F2F7',\n    borderWidth: 1,\n    borderColor: '#E5E5EA',\n  },\n  filterButtonActive: {\n    backgroundColor: '#007AFF',\n    borderColor: '#007AFF',\n  },\n  filterButtonText: {\n    fontSize: 14,\n    fontWeight: '600',\n    color: '#8E8E93',\n  },\n  filterButtonTextActive: {\n    color: '#FFFFFF',\n  },\n  usersList: {\n    flex: 1,\n  },\n  userCard: {\n    backgroundColor: '#FFFFFF',\n    marginHorizontal: 16,\n    marginVertical: 6,\n    borderRadius: 12,\n    padding: 16,\n    shadowColor: '#000',\n    shadowOffset: { width: 0, height: 1 },\n    shadowOpacity: 0.1,\n    shadowRadius: 2,\n    elevation: 2,\n  },\n  userHeader: {\n    flexDirection: 'row',\n    justifyContent: 'space-between',\n    alignItems: 'flex-start',\n    marginBottom: 12,\n  },\n  userInfo: {\n    flex: 1,\n    marginRight: 12,\n  },\n  userName: {\n    fontSize: 18,\n    fontWeight: '600',\n    color: '#1C1C1E',\n    marginBottom: 4,\n  },\n  userEmail: {\n    fontSize: 16,\n    color: '#007AFF',\n    marginBottom: 4,\n  },\n  userMeta: {\n    fontSize: 14,\n    color: '#8E8E93',\n  },\n  statusBadge: {\n    paddingHorizontal: 8,\n    paddingVertical: 4,\n    borderRadius: 12,\n  },\n  statusActive: {\n    backgroundColor: '#34C759',\n  },\n  statusDisabled: {\n    backgroundColor: '#FF3B30',\n  },\n  statusDeleted: {\n    backgroundColor: '#8E8E93',\n  },\n  statusText: {\n    fontSize: 12,\n    fontWeight: '600',\n    color: '#FFFFFF',\n  },\n  moderationInfo: {\n    backgroundColor: '#F2F2F7',\n    padding: 12,\n    borderRadius: 8,\n    marginBottom: 12,\n  },\n  moderationText: {\n    fontSize: 14,\n    color: '#8E8E93',\n    marginBottom: 4,\n  },\n  moderationReason: {\n    fontSize: 14,\n    color: '#1C1C1E',\n    fontStyle: 'italic',\n  },\n  actionButtons: {\n    flexDirection: 'row',\n    gap: 12,\n  },\n  actionButton: {\n    flex: 1,\n    paddingVertical: 12,\n    borderRadius: 8,\n    alignItems: 'center',\n  },\n  disableButton: {\n    backgroundColor: '#FF3B30',\n  },\n  enableButton: {\n    backgroundColor: '#34C759',\n  },\n  disableButtonText: {\n    fontSize: 16,\n    fontWeight: '600',\n    color: '#FFFFFF',\n  },\n  enableButtonText: {\n    fontSize: 16,\n    fontWeight: '600',\n    color: '#FFFFFF',\n  },\n  adminNotice: {\n    backgroundColor: '#FFF3CD',\n    padding: 12,\n    borderRadius: 8,\n    borderWidth: 1,\n    borderColor: '#FFEAA7',\n  },\n  adminNoticeText: {\n    fontSize: 14,\n    color: '#856404',\n    textAlign: 'center',\n    fontStyle: 'italic',\n  },\n  loadingContainer: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n  },\n  loadingText: {\n    marginTop: 12,\n    fontSize: 16,\n    color: '#8E8E93',\n  },\n  loadingFooter: {\n    padding: 20,\n    alignItems: 'center',\n  },\n  emptyContainer: {\n    flex: 1,\n  },\n  emptyState: {\n    flex: 1,\n    justifyContent: 'center',\n    alignItems: 'center',\n    paddingHorizontal: 32,\n  },\n  emptyStateTitle: {\n    fontSize: 20,\n    fontWeight: '600',\n    color: '#1C1C1E',\n    marginBottom: 8,\n  },\n  emptyStateText: {\n    fontSize: 16,\n    color: '#8E8E93',\n    textAlign: 'center',\n  },\n});\n\nexport default UserManagementScreen;"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "TodoWrite",
+    "tool_input": {
+      "todos": [
+        {
+          "content": "Phase 4.1: Admin authentication middleware",
+          "status": "completed",
+          "id": "1"
+        },
+        {
+          "content": "Phase 4.1: Content moderation API endpoints",
+          "status": "completed",
+          "id": "2"
+        },
+        {
+          "content": "Phase 4.1: User management API endpoints",
+          "status": "completed",
+          "id": "3"
+        },
+        {
+          "content": "Phase 4.1: Report review API endpoints",
+          "status": "completed",
+          "id": "4"
+        },
+        {
+          "content": "Phase 4.1: Admin activity logging API",
+          "status": "completed",
+          "id": "5"
+        },
+        {
+          "content": "Phase 4.2: Admin role checking on client",
+          "status": "completed",
+          "id": "6"
+        },
+        {
+          "content": "Phase 4.2: Reported content queue (API integration)",
+          "status": "completed",
+          "id": "7"
+        },
+        {
+          "content": "Phase 4.2: Content review interface with API calls",
+          "status": "completed",
+          "id": "8"
+        },
+        {
+          "content": "Phase 4.3: Accept/reject reports via API",
+          "status": "completed",
+          "id": "9"
+        },
+        {
+          "content": "Phase 4.3: Remove content functionality via API",
+          "status": "completed",
+          "id": "10"
+        },
+        {
+          "content": "Phase 4.3: User content history view (API-driven)",
+          "status": "completed",
+          "id": "11"
+        }
+      ]
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/plan.md",
+      "old_string": "### Phase 4: Admin Features (API-driven) (Week 6)\n1. **Admin API Development**\n   - [ ] Admin authentication middleware\n   - [ ] Content moderation API endpoints\n   - [ ] User management API endpoints\n   - [ ] Report review API endpoints\n   - [ ] Admin activity logging API\n\n2. **Admin Dashboard (API-driven)**\n   - [ ] Admin role checking on client\n   - [ ] Reported content queue (API integration)\n   - [ ] Content review interface with API calls\n   - [ ] Bulk actions for content management\n   - [ ] User management interface\n\n3. **Moderation Tools (API-driven)**\n   - [ ] Accept/reject reports via API\n   - [ ] Remove content functionality via API\n   - [ ] User content history view (API-driven)\n   - [ ] Admin activity dashboard",
+      "new_string": "### Phase 4: Admin Features (API-driven) (Week 6)\n1. **Admin API Development**\n   - [x] Admin authentication middleware\n   - [x] Content moderation API endpoints\n   - [x] User management API endpoints\n   - [x] Report review API endpoints\n   - [x] Admin activity logging API\n\n2. **Admin Dashboard (API-driven)**\n   - [x] Admin role checking on client\n   - [x] Reported content queue (API integration)\n   - [x] Content review interface with API calls\n   - [ ] Bulk actions for content management\n   - [ ] User management interface\n\n3. **Moderation Tools (API-driven)**\n   - [x] Accept/reject reports via API\n   - [x] Remove content functionality via API\n   - [x] User content history view (API-driven)\n   - [ ] Admin activity dashboard"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/client.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AuthContext.tsx",
+      "limit": 50
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AuthContext.tsx",
+      "offset": 80,
+      "limit": 30
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/client.ts",
+      "old_string": "import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';\nimport auth from '@react-native-firebase/auth';",
+      "new_string": "import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';\nimport auth from '@react-native-firebase/auth';\nimport { Alert } from 'react-native';"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/client.ts",
+      "old_string": "export class ApiClient {\n  private client: AxiosInstance;\n  private baseURL: string;\n\n  constructor() {",
+      "new_string": "export class ApiClient {\n  private client: AxiosInstance;\n  private baseURL: string;\n  private authFailureCallback?: () => void;\n\n  constructor() {"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/client.ts",
+      "old_string": "    this.setupInterceptors();\n  }",
+      "new_string": "    this.setupInterceptors();\n  }\n\n  // Method to set auth failure callback\n  setAuthFailureCallback(callback: () => void): void {\n    this.authFailureCallback = callback;\n  }"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/client.ts",
+      "old_string": "        } catch (error) {\n          console.error('Error getting auth token:', error);\n        }",
+      "new_string": "        } catch (error) {\n          console.error('Error getting auth token:', error);\n          // If we can't get a token, trigger auth failure callback\n          if (this.authFailureCallback) {\n            this.authFailureCallback();\n          }\n        }"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/client.ts",
+      "old_string": "          } catch (refreshError) {\n            // If refresh fails, user needs to re-authenticate\n            console.error('Token refresh failed:', refreshError);\n            // You might want to trigger a logout here\n          }",
+      "new_string": "          } catch (refreshError) {\n            // If refresh fails, user needs to re-authenticate\n            console.error('Token refresh failed:', refreshError);\n            // Trigger auth failure callback to prompt login\n            if (this.authFailureCallback) {\n              this.authFailureCallback();\n            }\n          }"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AuthContext.tsx",
+      "old_string": "import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';\nimport { auth_instance } from '../services/firebase/config';\nimport { getUserProfile } from '../services/firebase/auth';\nimport { User, AuthState } from '../types';",
+      "new_string": "import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';\nimport { Alert } from 'react-native';\nimport { auth_instance } from '../services/firebase/config';\nimport { getUserProfile } from '../services/firebase/auth';\nimport { apiClient } from '../services/api/client';\nimport { User, AuthState } from '../types';"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AuthContext.tsx",
+      "offset": 110,
+      "limit": 50
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AuthContext.tsx",
+      "old_string": "  useEffect(() => {\n    const unsubscribe = auth_instance.onAuthStateChanged(async (firebaseUser: any) => {\n      setLoading(true);\n      if (firebaseUser) {\n        try {\n          const userProfile = await getUserProfile(firebaseUser.uid);\n          setUser(userProfile);\n        } catch (error) {\n          console.error('Error loading user profile:', error);\n          setError('Failed to load user profile');\n        }\n      } else {\n        setUser(null);\n      }\n      setLoading(false);\n    });\n\n    return unsubscribe;\n  }, []);",
+      "new_string": "  useEffect(() => {\n    const unsubscribe = auth_instance.onAuthStateChanged(async (firebaseUser: any) => {\n      setLoading(true);\n      if (firebaseUser) {\n        try {\n          const userProfile = await getUserProfile(firebaseUser.uid);\n          setUser(userProfile);\n        } catch (error) {\n          console.error('Error loading user profile:', error);\n          setError('Failed to load user profile');\n        }\n      } else {\n        setUser(null);\n      }\n      setLoading(false);\n    });\n\n    // Set up auth failure callback for API client\n    const handleAuthFailure = () => {\n      Alert.alert(\n        'Authentication Required',\n        'Your session has expired. Please sign in again.',\n        [\n          {\n            text: 'Sign Out',\n            onPress: async () => {\n              try {\n                await auth_instance.signOut();\n              } catch (error) {\n                console.error('Error signing out:', error);\n              }\n            },\n          },\n        ]\n      );\n    };\n\n    apiClient.setAuthFailureCallback(handleAuthFailure);\n\n    return unsubscribe;\n  }, []);"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "import express from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, requireAdmin, AuthenticatedRequest } from '../middleware/auth';\nimport { handleAsync } from '../utils/errorHandler';\nimport { validateRequest, validateQuery } from '../utils/validation';\nimport Joi from 'joi';",
+      "new_string": "import express, { Response } from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, requireAdmin, AuthenticatedRequest } from '../middleware/auth';\nimport { handleAsync } from '../utils/errorHandler';\nimport { validateRequest, validateQuery } from '../utils/validation';\nimport Joi from 'joi';"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "  handleAsync(async (req: AuthenticatedRequest, res) => {",
+      "new_string": "  handleAsync(async (req: AuthenticatedRequest, res: Response) => {",
+      "replace_all": true
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "    const { page = 1, limit = 20, status, contentType } = req.query;\n    \n    let query = admin.firestore().collection('reports');\n    \n    if (status) {\n      query = query.where('status', '==', status);\n    }\n    \n    if (contentType) {\n      query = query.where('contentType', '==', contentType);\n    }\n    \n    // Order by report date descending\n    query = query.orderBy('reportedAt', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));",
+      "new_string": "    const { page = 1, limit = 20, status, contentType } = req.query;\n    \n    let query: admin.firestore.Query = admin.firestore().collection('reports');\n    \n    if (status) {\n      query = query.where('status', '==', status);\n    }\n    \n    if (contentType) {\n      query = query.where('contentType', '==', contentType);\n    }\n    \n    // Order by report date descending\n    query = query.orderBy('reportedAt', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "    const { page = 1, limit = 20, status, role, search } = req.query;\n    \n    let query = admin.firestore().collection('users');\n    \n    if (status) {\n      query = query.where('status', '==', status);\n    }\n    \n    if (role) {\n      query = query.where('role', '==', role);\n    }\n    \n    // Order by creation date\n    query = query.orderBy('createdAt', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));\n    \n    const snapshot = await query.get();\n    let users = snapshot.docs.map(doc => ({\n      id: doc.id,\n      ...doc.data()\n    }));",
+      "new_string": "    const { page = 1, limit = 20, status, role, search } = req.query;\n    \n    let query: admin.firestore.Query = admin.firestore().collection('users');\n    \n    if (status) {\n      query = query.where('status', '==', status);\n    }\n    \n    if (role) {\n      query = query.where('role', '==', role);\n    }\n    \n    // Order by creation date\n    query = query.orderBy('createdAt', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));\n    \n    const snapshot = await query.get();\n    let users = snapshot.docs.map(doc => ({\n      id: doc.id,\n      ...doc.data()\n    })) as any[];"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "    const { page = 1, limit = 20, adminId, action } = req.query;\n    \n    let query = admin.firestore().collection('adminActivity');\n    \n    if (adminId) {\n      query = query.where('adminId', '==', adminId);\n    }\n    \n    if (action) {\n      query = query.where('action', '==', action);\n    }\n    \n    // Order by timestamp descending\n    query = query.orderBy('timestamp', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));",
+      "new_string": "    const { page = 1, limit = 20, adminId, action } = req.query;\n    \n    let query: admin.firestore.Query = admin.firestore().collection('adminActivity');\n    \n    if (adminId) {\n      query = query.where('adminId', '==', adminId);\n    }\n    \n    if (action) {\n      query = query.where('action', '==', action);\n    }\n    \n    // Order by timestamp descending\n    query = query.orderBy('timestamp', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/types"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "LS",
+    "tool_input": {
+      "path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/types"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/types/admin.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/types/index.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types/src/index.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types/src/api.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types/src/firebase.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types/src/firebase.ts",
+      "old_string": "  reviewedByUSerId: string | null;",
+      "new_string": "  reviewedByUserId: string | null;"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/admin.ts",
+      "old_string": "import { apiClient } from './client';\nimport { ContentReport, ApiResponse, PaginatedResponse, User } from '../../types';\n\nimport { ReportReviewRequest, UserStatusUpdateRequest, ContentDeleteRequest, AdminActivity} from '../../types/admin';",
+      "new_string": "import { apiClient } from './client';\nimport { Report, ApiResponse, PaginatedResponse, User } from '../../types';\nimport { ReportReviewRequest, UserStatusUpdateRequest, ContentDeleteRequest, AdminActivity } from '../../types/admin';\n\n// Use Report as ContentReport for admin API\nexport type ContentReport = Report;"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types && npm run build",
+      "description": "Build shared types package"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions && npm run build",
+      "description": "Build Firebase Functions to check TypeScript errors"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 70,
+      "limit": 20
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 76,
+      "limit": 50
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 125,
+      "limit": 25
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 149,
+      "limit": 10
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/utils/errorHandler.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/utils/errorHandler.ts",
+      "old_string": "export const handleAsync = (fn: Function) => {\n  return (req: Request, res: Response, next: NextFunction) => {\n    fn(req, res, next).catch(next);\n  };\n};",
+      "new_string": "export const handleAsync = (fn: (req: Request, res: Response, next?: NextFunction) => Promise<any>) => {\n  return (req: Request, res: Response, next: NextFunction) => {\n    Promise.resolve(fn(req, res, next)).catch(next);\n  };\n};"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions && npm run build",
+      "description": "Build Firebase Functions to check if TypeScript errors are resolved"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/utils/errorHandler.ts",
+      "old_string": "export const handleAsync = (fn: (req: Request, res: Response, next?: NextFunction) => Promise<any>) => {\n  return (req: Request, res: Response, next: NextFunction) => {\n    Promise.resolve(fn(req, res, next)).catch(next);\n  };\n};",
+      "new_string": "export const handleAsync = (fn: Function) => {\n  return (req: Request, res: Response, next: NextFunction) => {\n    Promise.resolve(fn(req, res, next)).catch(next);\n  };\n};"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 142,
+      "limit": 15
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "    await batch.commit();\n    \n    res.json({\n      success: true,\n      message: `Report ${action}ed successfully`,\n      data: {\n        reportId,\n        action,\n        status: action === 'accept' ? 'accepted' : 'rejected'\n      }\n    });",
+      "new_string": "    await batch.commit();\n    \n    return res.json({\n      success: true,\n      message: `Report ${action}ed successfully`,\n      data: {\n        reportId,\n        action,\n        status: action === 'accept' ? 'accepted' : 'rejected'\n      }\n    });"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 270,
+      "limit": 20
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 310,
+      "limit": 30
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "    await batch.commit();\n    \n    res.json({\n      success: true,\n      message: `${contentType} deleted successfully`,\n      data: {\n        contentType,\n        contentId,\n        status: 'deleted'\n      }\n    });",
+      "new_string": "    await batch.commit();\n    \n    return res.json({\n      success: true,\n      message: `${contentType} deleted successfully`,\n      data: {\n        contentType,\n        contentId,\n        status: 'deleted'\n      }\n    });"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 250,
+      "limit": 25
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "    await batch.commit();\n    \n    res.json({\n      success: true,\n      message: `User status updated to ${status}`,\n      data: {\n        userId,\n        status\n      }\n    });",
+      "new_string": "    await batch.commit();\n    \n    return res.json({\n      success: true,\n      message: `User status updated to ${status}`,\n      data: {\n        userId,\n        status\n      }\n    });"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/shared-types",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions && npm run build",
+      "description": "Build Firebase Functions to check if all TypeScript errors are resolved"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "cd /Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui && npx tsc --noEmit",
+      "description": "Check TypeScript compilation in React Native app"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/services/api/admin.ts",
+      "old_string": "import { apiClient } from './client';\nimport { Report, ApiResponse, PaginatedResponse, User } from '../../types';\nimport { ReportReviewRequest, UserStatusUpdateRequest, ContentDeleteRequest, AdminActivity } from '../../types/admin';\n\n// Use Report as ContentReport for admin API\nexport type ContentReport = Report;",
+      "new_string": "import { apiClient } from './client';\nimport { Report, ApiResponse, PaginatedResponse, User } from '../../types';\nimport { ReportReviewRequest, UserStatusUpdateRequest, ContentDeleteRequest, AdminActivity } from '../../types/admin';\n\n// Use Report as ContentReport for admin API\nexport type ContentReport = Report;\n\n// Use User as AdminUser for admin API\nexport type AdminUser = User;"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AuthContext.tsx",
+      "offset": 8,
+      "limit": 15
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/types/index.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AdminContext.tsx",
+      "old_string": "  const checkAdminStatus = async () => {\n    if (!isSignedIn || !user) {\n      setIsAdmin(false);\n      setIsCheckingAdmin(false);\n      return;\n    }",
+      "new_string": "  const checkAdminStatus = async () => {\n    if (!user) {\n      setIsAdmin(false);\n      setIsCheckingAdmin(false);\n      return;\n    }"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AdminContext.tsx",
+      "old_string": "  const { user, isSignedIn } = useAuth();",
+      "new_string": "  const { user } = useAuth();"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/store/AdminContext.tsx",
+      "old_string": "  useEffect(() => {\n    checkAdminStatus();\n  }, [isSignedIn, user]);",
+      "new_string": "  useEffect(() => {\n    checkAdminStatus();\n  }, [user]);"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/admin/AdminScreen.tsx",
+      "offset": 230,
+      "limit": 40
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/admin/AdminScreen.tsx",
+      "offset": 310,
+      "limit": 30
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/react-ui/src/screens/admin/AdminScreen.tsx",
+      "old_string": "  filtersContainer: {\n    backgroundColor: '#FFFFFF',\n    borderBottomWidth: 1,\n    borderBottomColor: '#E5E5EA',\n  },",
+      "new_string": "  filtersContainer: {\n    backgroundColor: '#FFFFFF',\n    borderBottomWidth: 1,\n    borderBottomColor: '#E5E5EA',\n    flexGrow: 0,\n    maxHeight: 60,\n  },"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/services/PhotoService.ts",
+      "limit": 50
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/services/types.ts",
+      "limit": 100
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/services/types.ts",
+      "offset": 100,
+      "limit": 50
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "limit": 100
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/services/types.ts",
+      "old_string": "export interface IMessageService {\n  createMessage(user: UserRecord, input: MessageCreateInput): Promise<ApiResponse<{ id: string }>>;\n  getAllMessages(user: UserRecord | null, pagination: PaginationInput): Promise<PaginatedResponse<UserMessage>>;\n  getMessageById(messageId: string, user: UserRecord | null): Promise<ApiResponse<UserMessage>>;\n  updateMessage(messageId: string, user: UserRecord, updates: MessageUpdateInput): Promise<ApiResponse>;\n  deleteMessage(messageId: string, user: UserRecord): Promise<ApiResponse>;\n  replyToMessage(parentMessageId: string, user: UserRecord, input: MessageReplyInput): Promise<ApiResponse<{ id: string }>>;\n  reportMessage(messageId: string, user: UserRecord, reason: string, notes: string): Promise<ApiResponse>;\n}",
+      "new_string": "export interface IMessageService {\n  createMessage(user: UserRecord, input: MessageCreateInput): Promise<ApiResponse<{ id: string }>>;\n  getAllMessages(user: UserRecord | null, pagination: PaginationInput): Promise<PaginatedResponse<UserMessage>>;\n  getMessageById(messageId: string, user: UserRecord | null): Promise<ApiResponse<UserMessage>>;\n  updateMessage(messageId: string, user: UserRecord, updates: MessageUpdateInput): Promise<ApiResponse>;\n  deleteMessage(messageId: string, user: UserRecord): Promise<ApiResponse>;\n  replyToMessage(parentMessageId: string, user: UserRecord, input: MessageReplyInput): Promise<ApiResponse<{ id: string }>>;\n  reportMessage(messageId: string, user: UserRecord, reason: string, notes: string): Promise<ApiResponse>;\n}\n\n// Admin Service Types\nexport interface AdminReportFilters {\n  status?: 'pending' | 'accepted' | 'rejected';\n  contentType?: 'photo' | 'userMessage';\n}\n\nexport interface AdminUserFilters {\n  status?: 'active' | 'disabled' | 'deleted';\n  role?: 'user' | 'admin';\n  search?: string;\n}\n\nexport interface AdminActivityFilters {\n  adminId?: string;\n  action?: string;\n}\n\nexport interface ReportReviewInput {\n  action: 'accept' | 'reject';\n  notes?: string;\n}\n\nexport interface UserStatusUpdateInput {\n  status: 'active' | 'disabled';\n  reason?: string;\n}\n\nexport interface ContentDeleteInput {\n  reason?: string;\n}\n\nexport interface AdminActivity {\n  id: string;\n  adminId: string;\n  adminEmail: string;\n  action: string;\n  targetType: string;\n  targetId: string;\n  details: Record<string, any>;\n  timestamp: any;\n}\n\nexport interface Report {\n  id: string;\n  reportedContentId: string;\n  contentType: 'photo' | 'userMessage';\n  reporterUserId: string;\n  reporterUserName: string;\n  reason: string;\n  status: 'pending' | 'accepted' | 'rejected';\n  reviewedByUserId?: string;\n  reviewedAt?: any;\n  reportedAt: any;\n  notes?: string;\n  reviewerNotes?: string;\n}\n\nexport interface IAdminService {\n  getReports(filters: AdminReportFilters, pagination: PaginationInput): Promise<PaginatedResponse<Report>>;\n  reviewReport(reportId: string, adminUser: UserRecord, input: ReportReviewInput): Promise<ApiResponse<any>>;\n  getUsers(filters: AdminUserFilters, pagination: PaginationInput): Promise<PaginatedResponse<User>>;\n  updateUserStatus(userId: string, adminUser: UserRecord, input: UserStatusUpdateInput): Promise<ApiResponse<any>>;\n  deleteContent(contentType: 'photo' | 'userMessage', contentId: string, adminUser: UserRecord, input: ContentDeleteInput): Promise<ApiResponse<any>>;\n  getAdminActivity(filters: AdminActivityFilters, pagination: PaginationInput): Promise<PaginatedResponse<AdminActivity>>;\n}"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/services/AdminService.ts",
+      "content": "import * as admin from 'firebase-admin';\nimport { UserRecord } from 'firebase-admin/auth';\nimport { \n  IAdminService,\n  AdminReportFilters,\n  AdminUserFilters,\n  AdminActivityFilters,\n  ReportReviewInput,\n  UserStatusUpdateInput,\n  ContentDeleteInput,\n  AdminActivity,\n  Report,\n  PaginationInput,\n  ValidationError,\n  NotFoundError,\n  ServiceError\n} from './types';\nimport { User, ApiResponse, PaginatedResponse } from '../types';\nimport { convertTimestamps } from '../utils/firebaseUtils';\n\nexport class AdminService implements IAdminService {\n  \n  async getReports(filters: AdminReportFilters, pagination: PaginationInput): Promise<PaginatedResponse<Report>> {\n    try {\n      const { page = 1, limit = 20 } = pagination;\n      \n      let query: admin.firestore.Query = admin.firestore().collection('reports');\n      \n      if (filters.status) {\n        query = query.where('status', '==', filters.status);\n      }\n      \n      if (filters.contentType) {\n        query = query.where('contentType', '==', filters.contentType);\n      }\n      \n      // Order by report date descending\n      query = query.orderBy('reportedAt', 'desc');\n      \n      // Pagination\n      const offset = (Number(page) - 1) * Number(limit);\n      query = query.offset(offset).limit(Number(limit));\n      \n      const snapshot = await query.get();\n      const reports = snapshot.docs.map(doc => ({\n        id: doc.id,\n        ...convertTimestamps(doc.data())\n      })) as Report[];\n      \n      // Get total count for pagination\n      const countQuery = admin.firestore().collection('reports');\n      const totalSnapshot = await countQuery.get();\n      const total = totalSnapshot.size;\n      \n      return {\n        success: true,\n        data: reports,\n        pagination: {\n          page: Number(page),\n          limit: Number(limit),\n          total,\n          totalPages: Math.ceil(total / Number(limit)),\n          hasNext: offset + Number(limit) < total,\n          hasPrev: Number(page) > 1\n        }\n      };\n    } catch (error) {\n      console.error('Error getting reports:', error);\n      throw new ServiceError('Failed to retrieve reports');\n    }\n  }\n\n  async reviewReport(reportId: string, adminUser: UserRecord, input: ReportReviewInput): Promise<ApiResponse<any>> {\n    try {\n      const { action, notes } = input;\n      \n      const batch = admin.firestore().batch();\n      \n      // Get the report\n      const reportRef = admin.firestore().collection('reports').doc(reportId);\n      const reportDoc = await reportRef.get();\n      \n      if (!reportDoc.exists) {\n        throw new NotFoundError('Report not found');\n      }\n      \n      const reportData = reportDoc.data();\n      \n      // Update report status\n      batch.update(reportRef, {\n        status: action === 'accept' ? 'accepted' : 'rejected',\n        reviewedAt: admin.firestore.FieldValue.serverTimestamp(),\n        reviewedByUserId: adminUser.uid,\n        reviewerNotes: notes || ''\n      });\n      \n      // If accepted, handle content moderation\n      if (action === 'accept') {\n        if (reportData?.contentType === 'photo') {\n          // Update photo status to disabled\n          const photoRef = admin.firestore().collection('photos').doc(reportData.reportedContentId);\n          batch.update(photoRef, {\n            status: 'disabled',\n            moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n            moderatedBy: adminUser.uid\n          });\n        } else if (reportData?.contentType === 'userMessage') {\n          // Update message status to disabled\n          const messageRef = admin.firestore().collection('userMessages').doc(reportData.reportedContentId);\n          batch.update(messageRef, {\n            status: 'disabled',\n            moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n            moderatedBy: adminUser.uid\n          });\n        }\n      }\n      \n      // Log admin activity\n      await this.logAdminActivity(adminUser, 'review_report', 'report', reportId, {\n        reportAction: action,\n        contentType: reportData?.contentType,\n        contentId: reportData?.reportedContentId,\n        notes: notes || ''\n      }, batch);\n      \n      await batch.commit();\n      \n      return {\n        success: true,\n        message: `Report ${action}ed successfully`,\n        data: {\n          reportId,\n          action,\n          status: action === 'accept' ? 'accepted' : 'rejected'\n        }\n      };\n    } catch (error) {\n      if (error instanceof ServiceError) {\n        throw error;\n      }\n      console.error('Error reviewing report:', error);\n      throw new ServiceError('Failed to review report');\n    }\n  }\n\n  async getUsers(filters: AdminUserFilters, pagination: PaginationInput): Promise<PaginatedResponse<User>> {\n    try {\n      const { page = 1, limit = 20 } = pagination;\n      \n      let query: admin.firestore.Query = admin.firestore().collection('users');\n      \n      if (filters.status) {\n        query = query.where('status', '==', filters.status);\n      }\n      \n      if (filters.role) {\n        query = query.where('role', '==', filters.role);\n      }\n      \n      // Order by creation date\n      query = query.orderBy('createdAt', 'desc');\n      \n      // Pagination\n      const offset = (Number(page) - 1) * Number(limit);\n      query = query.offset(offset).limit(Number(limit));\n      \n      const snapshot = await query.get();\n      let users = snapshot.docs.map(doc => ({\n        id: doc.id,\n        ...convertTimestamps(doc.data())\n      })) as User[];\n      \n      // Client-side search filter if provided\n      if (filters.search && typeof filters.search === 'string') {\n        const searchLower = filters.search.toLowerCase();\n        users = users.filter(user => \n          user.displayName?.toLowerCase().includes(searchLower) ||\n          user.email?.toLowerCase().includes(searchLower)\n        );\n      }\n      \n      return {\n        success: true,\n        data: users,\n        pagination: {\n          page: Number(page),\n          limit: Number(limit),\n          total: users.length,\n          totalPages: Math.ceil(users.length / Number(limit)),\n          hasNext: offset + Number(limit) < users.length,\n          hasPrev: Number(page) > 1\n        }\n      };\n    } catch (error) {\n      console.error('Error getting users:', error);\n      throw new ServiceError('Failed to retrieve users');\n    }\n  }\n\n  async updateUserStatus(userId: string, adminUser: UserRecord, input: UserStatusUpdateInput): Promise<ApiResponse<any>> {\n    try {\n      const { status, reason } = input;\n      \n      // Prevent admins from disabling themselves\n      if (userId === adminUser.uid && status === 'disabled') {\n        throw new ValidationError('Cannot disable your own account');\n      }\n      \n      const batch = admin.firestore().batch();\n      \n      // Update user status\n      const userRef = admin.firestore().collection('users').doc(userId);\n      batch.update(userRef, {\n        status,\n        moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n        moderatedBy: adminUser.uid,\n        moderationReason: reason || ''\n      });\n      \n      // Log admin activity\n      await this.logAdminActivity(adminUser, 'update_user_status', 'user', userId, {\n        newStatus: status,\n        reason: reason || ''\n      }, batch);\n      \n      await batch.commit();\n      \n      return {\n        success: true,\n        message: `User status updated to ${status}`,\n        data: {\n          userId,\n          status\n        }\n      };\n    } catch (error) {\n      if (error instanceof ServiceError) {\n        throw error;\n      }\n      console.error('Error updating user status:', error);\n      throw new ServiceError('Failed to update user status');\n    }\n  }\n\n  async deleteContent(\n    contentType: 'photo' | 'userMessage',\n    contentId: string,\n    adminUser: UserRecord,\n    input: ContentDeleteInput\n  ): Promise<ApiResponse<any>> {\n    try {\n      const { reason } = input;\n      \n      if (!['photo', 'userMessage'].includes(contentType)) {\n        throw new ValidationError('Invalid content type. Must be \"photo\" or \"userMessage\"');\n      }\n      \n      const batch = admin.firestore().batch();\n      \n      // Update content status to deleted\n      const collection = contentType === 'photo' ? 'photos' : 'userMessages';\n      const contentRef = admin.firestore().collection(collection).doc(contentId);\n      \n      const contentDoc = await contentRef.get();\n      if (!contentDoc.exists) {\n        throw new NotFoundError('Content not found');\n      }\n      \n      batch.update(contentRef, {\n        status: 'deleted',\n        moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n        moderatedBy: adminUser.uid,\n        moderationReason: reason || ''\n      });\n      \n      // Log admin activity\n      await this.logAdminActivity(adminUser, 'delete_content', contentType, contentId, {\n        reason: reason || ''\n      }, batch);\n      \n      await batch.commit();\n      \n      return {\n        success: true,\n        message: `${contentType} deleted successfully`,\n        data: {\n          contentType,\n          contentId,\n          status: 'deleted'\n        }\n      };\n    } catch (error) {\n      if (error instanceof ServiceError) {\n        throw error;\n      }\n      console.error('Error deleting content:', error);\n      throw new ServiceError('Failed to delete content');\n    }\n  }\n\n  async getAdminActivity(filters: AdminActivityFilters, pagination: PaginationInput): Promise<PaginatedResponse<AdminActivity>> {\n    try {\n      const { page = 1, limit = 20 } = pagination;\n      \n      let query: admin.firestore.Query = admin.firestore().collection('adminActivity');\n      \n      if (filters.adminId) {\n        query = query.where('adminId', '==', filters.adminId);\n      }\n      \n      if (filters.action) {\n        query = query.where('action', '==', filters.action);\n      }\n      \n      // Order by timestamp descending\n      query = query.orderBy('timestamp', 'desc');\n      \n      // Pagination\n      const offset = (Number(page) - 1) * Number(limit);\n      query = query.offset(offset).limit(Number(limit));\n      \n      const snapshot = await query.get();\n      const activities = snapshot.docs.map(doc => ({\n        id: doc.id,\n        ...convertTimestamps(doc.data())\n      })) as AdminActivity[];\n      \n      return {\n        success: true,\n        data: activities,\n        pagination: {\n          page: Number(page),\n          limit: Number(limit),\n          total: activities.length,\n          totalPages: Math.ceil(activities.length / Number(limit)),\n          hasNext: offset + Number(limit) < activities.length,\n          hasPrev: Number(page) > 1\n        }\n      };\n    } catch (error) {\n      console.error('Error getting admin activity:', error);\n      throw new ServiceError('Failed to retrieve admin activity');\n    }\n  }\n\n  // Helper method to log admin activities\n  private async logAdminActivity(\n    adminUser: UserRecord,\n    action: string,\n    targetType: string,\n    targetId: string,\n    details: Record<string, any>,\n    batch?: admin.firestore.WriteBatch\n  ): Promise<void> {\n    const activityRef = admin.firestore().collection('adminActivity').doc();\n    const activityData = {\n      adminId: adminUser.uid,\n      adminEmail: adminUser.email,\n      action,\n      targetType,\n      targetId,\n      details,\n      timestamp: admin.firestore.FieldValue.serverTimestamp()\n    };\n\n    if (batch) {\n      batch.set(activityRef, activityData);\n    } else {\n      await activityRef.set(activityData);\n    }\n  }\n}"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/services/index.ts"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/services/index.ts",
+      "old_string": "// Service Exports\nexport { StorageService } from './StorageService';\nexport { UserService } from './UserService';\nexport { PhotoService } from './PhotoService';\nexport { MessageService } from './MessageService';",
+      "new_string": "// Service Exports\nexport { StorageService } from './StorageService';\nexport { UserService } from './UserService';\nexport { PhotoService } from './PhotoService';\nexport { MessageService } from './MessageService';\nexport { AdminService } from './AdminService';"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/services/index.ts",
+      "old_string": "// Service Instances (Singletons)\nimport { StorageService } from './StorageService';\nimport { UserService } from './UserService';\nimport { PhotoService } from './PhotoService';\nimport { MessageService } from './MessageService';\n\nexport const storageService = new StorageService();\nexport const userService = new UserService();\nexport const photoService = new PhotoService();\nexport const messageService = new MessageService();",
+      "new_string": "// Service Instances (Singletons)\nimport { StorageService } from './StorageService';\nimport { UserService } from './UserService';\nimport { PhotoService } from './PhotoService';\nimport { MessageService } from './MessageService';\nimport { AdminService } from './AdminService';\n\nexport const storageService = new StorageService();\nexport const userService = new UserService();\nexport const photoService = new PhotoService();\nexport const messageService = new MessageService();\nexport const adminService = new AdminService();"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "import express, { Response } from 'express';\nimport * as admin from 'firebase-admin';\nimport { authenticateUser, requireAdmin, AuthenticatedRequest } from '../middleware/auth';\nimport { handleAsync } from '../utils/errorHandler';\nimport { validateRequest, validateQuery } from '../utils/validation';\nimport Joi from 'joi';",
+      "new_string": "import express, { Response } from 'express';\nimport { authenticateUser, requireAdmin, AuthenticatedRequest } from '../middleware/auth';\nimport { handleAsync } from '../utils/errorHandler';\nimport { validateRequest, validateQuery } from '../utils/validation';\nimport { adminService } from '../services';\nimport Joi from 'joi';"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "// Get all pending reports\nrouter.get('/reports', \n  validateQuery(Joi.object({\n    page: Joi.number().integer().min(1).default(1),\n    limit: Joi.number().integer().min(1).max(50).default(20),\n    status: Joi.string().valid('pending', 'accepted', 'rejected').optional(),\n    contentType: Joi.string().valid('photo', 'userMessage').optional()\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { page = 1, limit = 20, status, contentType } = req.query;\n    \n    let query: admin.firestore.Query = admin.firestore().collection('reports');\n    \n    if (status) {\n      query = query.where('status', '==', status);\n    }\n    \n    if (contentType) {\n      query = query.where('contentType', '==', contentType);\n    }\n    \n    // Order by report date descending\n    query = query.orderBy('reportedAt', 'desc');\n    \n    // Pagination\n    const offset = (Number(page) - 1) * Number(limit);\n    query = query.offset(offset).limit(Number(limit));\n    \n    const snapshot = await query.get();\n    const reports = snapshot.docs.map(doc => ({\n      id: doc.id,\n      ...doc.data()\n    }));\n    \n    // Get total count for pagination\n    const countQuery = admin.firestore().collection('reports');\n    const totalSnapshot = await countQuery.get();\n    const total = totalSnapshot.size;\n    \n    res.json({\n      success: true,\n      data: reports,\n      pagination: {\n        page: Number(page),\n        limit: Number(limit),\n        total,\n        totalPages: Math.ceil(total / Number(limit)),\n        hasNext: offset + Number(limit) < total,\n        hasPrevious: Number(page) > 1\n      }\n    });\n  })\n);",
+      "new_string": "// Get all pending reports\nrouter.get('/reports', \n  validateQuery(Joi.object({\n    page: Joi.number().integer().min(1).default(1),\n    limit: Joi.number().integer().min(1).max(50).default(20),\n    status: Joi.string().valid('pending', 'accepted', 'rejected').optional(),\n    contentType: Joi.string().valid('photo', 'userMessage').optional()\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { page = 1, limit = 20, status, contentType } = req.query;\n    \n    const filters = {\n      ...(status && { status: status as 'pending' | 'accepted' | 'rejected' }),\n      ...(contentType && { contentType: contentType as 'photo' | 'userMessage' })\n    };\n    \n    const result = await adminService.getReports(filters, { page: Number(page), limit: Number(limit) });\n    \n    return res.json(result);\n  })\n);"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 38,
+      "limit": 60
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "old_string": "// Review a specific report\nrouter.post('/reports/:reportId/review', \n  validateRequest(Joi.object({\n    action: Joi.string().valid('accept', 'reject').required(),\n    notes: Joi.string().optional().allow('')\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { reportId } = req.params;\n    const { action, notes } = req.body;\n    const adminUser = req.user;\n    \n    const batch = admin.firestore().batch();\n    \n    // Get the report\n    const reportRef = admin.firestore().collection('reports').doc(reportId);\n    const reportDoc = await reportRef.get();\n    \n    if (!reportDoc.exists) {\n      return res.status(404).json({\n        success: false,\n        message: 'Report not found'\n      });\n    }\n    \n    const reportData = reportDoc.data();\n    \n    // Update report status\n    batch.update(reportRef, {\n      status: action === 'accept' ? 'accepted' : 'rejected',\n      reviewedAt: admin.firestore.FieldValue.serverTimestamp(),\n      reviewedByUserId: adminUser.uid,\n      reviewerNotes: notes || ''\n    });\n    \n    // If accepted, handle content moderation\n    if (action === 'accept') {\n      if (reportData?.contentType === 'photo') {\n        // Update photo status to disabled\n        const photoRef = admin.firestore().collection('photos').doc(reportData.reportedContentId);\n        batch.update(photoRef, {\n          status: 'disabled',\n          moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n          moderatedBy: adminUser.uid\n        });\n      } else if (reportData?.contentType === 'userMessage') {\n        // Update message status to disabled\n        const messageRef = admin.firestore().collection('userMessages').doc(reportData.reportedContentId);\n        batch.update(messageRef, {\n          status: 'disabled',\n          moderatedAt: admin.firestore.FieldValue.serverTimestamp(),\n          moderatedBy: adminUser.uid\n        });\n      }\n    }\n    \n    // Log admin activity\n    const activityRef = admin.firestore().collection('adminActivity').doc();\n    batch.set(activityRef, {\n      adminId: adminUser.uid,\n      adminEmail: adminUser.email,\n      action: 'review_report',\n      targetType: 'report',\n      targetId: reportId,\n      details: {\n        reportAction: action,\n        contentType: reportData?.contentType,\n        contentId: reportData?.reportedContentId,\n        notes: notes || ''\n      },\n      timestamp: admin.firestore.FieldValue.serverTimestamp()\n    });\n    \n    await batch.commit();\n    \n    return res.json({\n      success: true,\n      message: `Report ${action}ed successfully`,\n      data: {\n        reportId,\n        action,\n        status: action === 'accept' ? 'accepted' : 'rejected'\n      }\n    });\n  })\n);",
+      "new_string": "// Review a specific report\nrouter.post('/reports/:reportId/review', \n  validateRequest(Joi.object({\n    action: Joi.string().valid('accept', 'reject').required(),\n    notes: Joi.string().optional().allow('')\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { reportId } = req.params;\n    const { action, notes } = req.body;\n    const adminUser = req.user;\n    \n    const result = await adminService.reviewReport(reportId, adminUser, { action: action as 'accept' | 'reject', notes });\n    \n    return res.json(result);\n  })\n);"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "offset": 55,
+      "limit": 50
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions/src/routes/admin.ts",
+      "content": "import express, { Response } from 'express';\nimport { authenticateUser, requireAdmin, AuthenticatedRequest } from '../middleware/auth';\nimport { handleAsync } from '../utils/errorHandler';\nimport { validateRequest, validateQuery } from '../utils/validation';\nimport { adminService } from '../services';\nimport Joi from 'joi';\n\nconst router = express.Router();\n\n// Apply authentication and admin requirement to all admin routes\nrouter.use(authenticateUser);\nrouter.use(requireAdmin);\n\n// Content moderation endpoints\n\n// Get all pending reports\nrouter.get('/reports', \n  validateQuery(Joi.object({\n    page: Joi.number().integer().min(1).default(1),\n    limit: Joi.number().integer().min(1).max(50).default(20),\n    status: Joi.string().valid('pending', 'accepted', 'rejected').optional(),\n    contentType: Joi.string().valid('photo', 'userMessage').optional()\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { page = 1, limit = 20, status, contentType } = req.query;\n    \n    const filters = {\n      ...(status && { status: status as 'pending' | 'accepted' | 'rejected' }),\n      ...(contentType && { contentType: contentType as 'photo' | 'userMessage' })\n    };\n    \n    const result = await adminService.getReports(filters, { page: Number(page), limit: Number(limit) });\n    \n    return res.json(result);\n  })\n);\n\n// Review a specific report\nrouter.post('/reports/:reportId/review', \n  validateRequest(Joi.object({\n    action: Joi.string().valid('accept', 'reject').required(),\n    notes: Joi.string().optional().allow('')\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { reportId } = req.params;\n    const { action, notes } = req.body;\n    const adminUser = req.user;\n    \n    const result = await adminService.reviewReport(reportId, adminUser, { action: action as 'accept' | 'reject', notes });\n    \n    return res.json(result);\n  })\n);\n\n// User management endpoints\n\n// Get all users with filtering\nrouter.get('/users',\n  validateQuery(Joi.object({\n    page: Joi.number().integer().min(1).default(1),\n    limit: Joi.number().integer().min(1).max(50).default(20),\n    status: Joi.string().valid('active', 'disabled', 'deleted').optional(),\n    role: Joi.string().valid('user', 'admin').optional(),\n    search: Joi.string().optional()\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { page = 1, limit = 20, status, role, search } = req.query;\n    \n    const filters = {\n      ...(status && { status: status as 'active' | 'disabled' | 'deleted' }),\n      ...(role && { role: role as 'user' | 'admin' }),\n      ...(search && { search: search as string })\n    };\n    \n    const result = await adminService.getUsers(filters, { page: Number(page), limit: Number(limit) });\n    \n    return res.json(result);\n  })\n);\n\n// Update user status\nrouter.put('/users/:userId/status',\n  validateRequest(Joi.object({\n    status: Joi.string().valid('active', 'disabled').required(),\n    reason: Joi.string().optional().allow('')\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { userId } = req.params;\n    const { status, reason } = req.body;\n    const adminUser = req.user;\n    \n    const result = await adminService.updateUserStatus(userId, adminUser, { status: status as 'active' | 'disabled', reason });\n    \n    return res.json(result);\n  })\n);\n\n// Delete content (photos and messages)\nrouter.delete('/content/:contentType/:contentId',\n  validateRequest(Joi.object({\n    reason: Joi.string().optional().allow('')\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { contentType, contentId } = req.params;\n    const { reason } = req.body;\n    const adminUser = req.user;\n    \n    const result = await adminService.deleteContent(\n      contentType as 'photo' | 'userMessage',\n      contentId,\n      adminUser,\n      { reason }\n    );\n    \n    return res.json(result);\n  })\n);\n\n// Get admin activity log\nrouter.get('/activity',\n  validateQuery(Joi.object({\n    page: Joi.number().integer().min(1).default(1),\n    limit: Joi.number().integer().min(1).max(50).default(20),\n    adminId: Joi.string().optional(),\n    action: Joi.string().optional()\n  })),\n  handleAsync(async (req: AuthenticatedRequest, res: Response) => {\n    const { page = 1, limit = 20, adminId, action } = req.query;\n    \n    const filters = {\n      ...(adminId && { adminId: adminId as string }),\n      ...(action && { action: action as string })\n    };\n    \n    const result = await adminService.getAdminActivity(filters, { page: Number(page), limit: Number(limit) });\n    \n    return res.json(result);\n  })\n);\n\nexport { router as adminRouter };"
+    }
+  },
+  {
+    "session_id": "634bd6c7-1432-46c6-a7fb-ba0ecb34f42f",
+    "transcript_path": "/Users/russellzarse/.claude/projects/-Users-russellzarse-dev-sinner-the-musical-sinner-the-musical-app/634bd6c7-1432-46c6-a7fb-ba0ecb34f42f.jsonl",
+    "cwd": "/Users/russellzarse/dev/sinner-the-musical/sinner-the-musical-app/functions",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "npm run build",
+      "description": "Build Firebase Functions to verify admin service refactoring"
+    }
   }
 ]

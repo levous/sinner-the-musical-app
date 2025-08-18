@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { Alert } from 'react-native';
 import { auth_instance } from '../services/firebase/config';
 import { getUserProfile } from '../services/firebase/auth';
+import { apiClient } from '../services/api/client';
 import { User, AuthState } from '../types';
 
 interface AuthContextType extends AuthState {
@@ -132,6 +134,28 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       }
       setLoading(false);
     });
+
+    // Set up auth failure callback for API client
+    const handleAuthFailure = () => {
+      Alert.alert(
+        'Authentication Needed',
+        'Your session has expired. Please sign in again.',
+        [
+          {
+            text: 'OK',
+            onPress: async () => {
+              try {
+                await auth_instance.signOut();
+              } catch (error) {
+                console.error('Error signing out:', error);
+              }
+            },
+          },
+        ]
+      );
+    };
+
+    apiClient.setAuthFailureCallback(handleAuthFailure);
 
     return unsubscribe;
   }, []);

@@ -36,6 +36,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.messageService = exports.MessageService = void 0;
 const admin = __importStar(require("firebase-admin"));
 const firestore_1 = require("firebase-admin/firestore");
+const crypto = __importStar(require("crypto"));
 const types_1 = require("./types");
 const firebaseUtils_1 = require("../utils/firebaseUtils");
 class MessageService {
@@ -47,22 +48,24 @@ class MessageService {
             if (input.content.length > 1000) {
                 throw new types_1.ValidationError('Message content cannot exceed 1000 characters');
             }
+            const uuid = crypto.randomUUID();
             const messageData = {
+                id: uuid,
                 userId: user.uid,
                 userName: user.displayName || user.email || 'unknown',
                 content: input.content.trim(),
                 parentId: null,
                 status: 'active',
                 contentFlag: [],
-                createdAt: admin.firestore.FieldValue.serverTimestamp(),
-                updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+                createdAt: Date(),
+                updatedAt: Date(),
                 replies: []
             };
             const firestore = admin.firestore();
-            const messageRef = await firestore.collection('userMessages').add(messageData);
+            const messageRef = await firestore.collection('userMessages').doc(uuid).set(messageData);
             return {
                 success: true,
-                data: { id: messageRef.id },
+                data: { id: uuid },
                 message: 'Message created successfully'
             };
         }
@@ -75,7 +78,6 @@ class MessageService {
         }
     }
     async getAllMessages(user, pagination) {
-        console.log('getAllMessages');
         try {
             const firestore = admin.firestore();
             const { page = 1, limit = 20 } = pagination;
@@ -110,7 +112,7 @@ class MessageService {
             };
             const hasUserReport = (message) => {
                 if (user && message.contentFlag && message.contentFlag.length > 0) {
-                    return message.contentFlag.some(report => report.reportedByUserId === user.uid);
+                    return message.contentFlag.some(report => report.reporterUserId === user.uid);
                 }
                 return false;
             };
@@ -133,11 +135,8 @@ class MessageService {
                     return filteredMessages;
                 }
             };
-            let messages = snapshot.docs.map(doc => (Object.assign({ id: doc.id }, normalizeMessage(doc.data()))));
-            console.log(messages);
+            let messages = snapshot.docs.map(doc => (Object.assign({}, normalizeMessage(doc.data()))));
             messages = filterReportedMessages(messages);
-            console.log('Total messages count:', totalSnapshot.data());
-            console.log('.     messages count:', messages.length);
             const total = totalSnapshot.data().count;
             const totalPages = Math.ceil(total / limitNum);
             return {
@@ -172,7 +171,7 @@ class MessageService {
             const message = Object.assign({ id: messageDoc.id }, (0, firebaseUtils_1.convertTimestamps)(messageData));
             // Check if user has reported this message
             if (user && message.contentFlag && message.contentFlag.length > 0) {
-                const hasUserReport = message.contentFlag.some(report => report.reportedByUserId === user.uid);
+                const hasUserReport = message.contentFlag.some(report => report.reporterUserId === user.uid);
                 if (hasUserReport) {
                     throw new types_1.NotFoundError('Message not found');
                 }
@@ -213,7 +212,7 @@ class MessageService {
             }
             await messageDoc.ref.update({
                 content: updates.content.trim(),
-                updatedAt: admin.firestore.FieldValue.serverTimestamp()
+                updatedAt: Date()
             });
             return {
                 success: true,
@@ -246,7 +245,7 @@ class MessageService {
             // Soft delete - set status to 'deleted'
             await messageDoc.ref.update({
                 status: 'deleted',
-                updatedAt: admin.firestore.FieldValue.serverTimestamp()
+                updatedAt: Date()
             });
             // Also soft delete all replies
             const repliesSnapshot = await firestore.collection('userMessages')
@@ -257,7 +256,7 @@ class MessageService {
             repliesSnapshot.docs.forEach(replyDoc => {
                 batch.update(replyDoc.ref, {
                     status: 'deleted',
-                    updatedAt: admin.firestore.FieldValue.serverTimestamp()
+                    updatedAt: Date()
                 });
             });
             await batch.commit();
@@ -296,21 +295,25 @@ class MessageService {
             if (input.content.length > 1000) {
                 throw new types_1.ValidationError('Reply content cannot exceed 1000 characters');
             }
+            const uuid = crypto.randomUUID();
             const replyData = {
+                id: uuid,
                 userId: user.uid,
                 userName: user.displayName || user.email || 'unknown',
                 content: input.content.trim(),
                 parentId: parentMessageId,
                 status: 'active',
                 contentFlag: [],
-                createdAt: admin.firestore.FieldValue.serverTimestamp(),
-                updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+                createdAt: Date(),
+                updatedAt: Date(),
                 replies: []
             };
-            const replyRef = await firestore.collection('userMessages').add(replyData);
+            parentMessageData.replies.push(replyData);
+            parentMessageData.updatedAt = Date();
+            const replyRef = await firestore.collection('userMessages').doc(parentMessageId).set(parentMessageData);
             return {
                 success: true,
-                data: { id: replyRef.id },
+                data: { id: uuid },
                 message: 'Reply created successfully'
             };
         }
@@ -323,6 +326,7 @@ class MessageService {
         }
     }
     async reportMessage(messageId, user, reason, notes) {
+        console.log(`User ${user.uid} reporting message ${messageId} for reason: ${reason}`);
         try {
             const firestore = admin.firestore();
             const messageDoc = await firestore.collection('userMessages').doc(messageId).get();
@@ -335,25 +339,35 @@ class MessageService {
             }
             // Check if user has already reported this message
             if (messageData.contentFlag && messageData.contentFlag.length > 0) {
-                const existingReport = messageData.contentFlag.find((report) => report.reportedByUserId === user.uid);
+                const existingReport = messageData.contentFlag.find((report) => report.reporterUserId === user.uid);
                 if (existingReport) {
                     throw new types_1.ValidationError('You have already reported this message');
                 }
             }
+            const uuid = crypto.randomUUID();
             const reportData = {
-                reportedDate: new Date(),
-                reportedByUserId: user.uid,
-                reportedByName: user.displayName || user.email || 'unknown',
-                reviewStatus: 'pending',
-                reviewedAt: null,
-                reviewedByUserId: null,
+                id: uuid,
+                reportedContentId: messageId,
+                contentType: 'userMessage',
+                reportedAt: new Date(),
+                reporterUserId: user.uid,
+                reporterUserName: user.displayName || user.email || 'unknown',
                 reason: reason,
+                reviewStatus: 'pending',
+                reviewedByUserId: null,
+                reviewedAt: null,
                 notes: notes
+            };
+            const reportRefData = {
+                id: uuid,
+                reporterUserId: user.uid
             };
             // Add to message's content flag array
             await messageDoc.ref.update({
-                contentFlag: firestore_1.FieldValue.arrayUnion(reportData)
+                contentFlag: firestore_1.FieldValue.arrayUnion(reportRefData)
             });
+            // Create a separate document for the report
+            await firestore.collection('contentReports').doc(uuid).set(reportData);
             return {
                 success: true,
                 message: 'Message reported successfully'

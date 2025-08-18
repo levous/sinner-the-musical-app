@@ -143,3 +143,69 @@ export interface IMessageService {
   replyToMessage(parentMessageId: string, user: UserRecord, input: MessageReplyInput): Promise<ApiResponse<{ id: string }>>;
   reportMessage(messageId: string, user: UserRecord, reason: string, notes: string): Promise<ApiResponse>;
 }
+
+// Admin Service Types
+export interface AdminReportFilters {
+  status?: 'pending' | 'accepted' | 'rejected';
+  contentType?: 'photo' | 'userMessage';
+}
+
+export interface AdminUserFilters {
+  status?: 'active' | 'disabled' | 'deleted';
+  role?: 'user' | 'admin';
+  search?: string;
+}
+
+export interface AdminActivityFilters {
+  adminId?: string;
+  action?: string;
+}
+
+export interface ReportReviewInput {
+  action: 'accept' | 'reject';
+  notes?: string;
+}
+
+export interface UserStatusUpdateInput {
+  status: 'active' | 'disabled';
+  reason?: string;
+}
+
+export interface ContentDeleteInput {
+  reason?: string;
+}
+
+export interface AdminActivity {
+  id: string;
+  adminId: string;
+  adminEmail: string;
+  action: string;
+  targetType: string;
+  targetId: string;
+  details: Record<string, any>;
+  timestamp: any;
+}
+
+export interface Report {
+  id: string;
+  reportedContentId: string;
+  contentType: 'photo' | 'userMessage';
+  reporterUserId: string;
+  reporterUserName: string;
+  reason: string;
+  status: 'pending' | 'accepted' | 'rejected';
+  reviewedByUserId?: string;
+  reviewedAt?: any;
+  reportedAt: any;
+  notes?: string;
+  reviewerNotes?: string;
+}
+
+export interface IAdminService {
+  getContentReports(filters: AdminReportFilters, pagination: PaginationInput): Promise<PaginatedResponse<Report>>;
+  reviewReport(reportId: string, adminUser: UserRecord, input: ReportReviewInput): Promise<ApiResponse<any>>;
+  getUsers(filters: AdminUserFilters, pagination: PaginationInput): Promise<PaginatedResponse<User>>;
+  updateUserStatus(userId: string, adminUser: UserRecord, input: UserStatusUpdateInput): Promise<ApiResponse<any>>;
+  deleteContent(contentType: 'photo' | 'userMessage', contentId: string, adminUser: UserRecord, input: ContentDeleteInput): Promise<ApiResponse<any>>;
+  getAdminActivity(filters: AdminActivityFilters, pagination: PaginationInput): Promise<PaginatedResponse<AdminActivity>>;
+}
