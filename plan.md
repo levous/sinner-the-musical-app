@@ -292,27 +292,27 @@ reports/{reportId}
      - [x] Report validation for messages
 
 2. **Message Forum Client Integration**
-   - [ ] Create message forum screen structure
-     - [ ] MessageForumScreen component
-     - [ ] MessageCard component for individual messages
-     - [ ] ReplyCard component for replies
-     - [ ] MessageComposer component for new messages
-   - [ ] Implement message API client
-     - [ ] Message CRUD API calls in services/api/messages.ts
-     - [ ] Error handling for message operations
-     - [ ] Optimistic updates for better UX
-   - [ ] Add message forum navigation
-     - [ ] Add Messages tab to bottom navigation
-     - [ ] Message detail screen for thread view
-     - [ ] Reply composition screen
-   - [ ] Implement message features
-     - [ ] Message creation with validation
-     - [ ] Reply functionality with thread view
-     - [ ] Message editing (author only)
-     - [ ] Message deletion with confirmation
-     - [ ] Message reporting functionality
-     - [ ] Pull-to-refresh for message list
-     - [ ] Infinite scroll for message pagination
+   - [x] Create message forum screen structure
+     - [x] MessageForumScreen component
+     - [x] MessageCard component for individual messages
+     - [x] ReplyCard component for replies
+     - [x] MessageComposer component for new messages
+   - [x] Implement message API client
+     - [x] Message CRUD API calls in services/api/messages.ts
+     - [x] Error handling for message operations
+     - [x] Optimistic updates for better UX
+   - [x] Add message forum navigation
+     - [x] Add Messages tab to bottom navigation
+     - [x] Message detail screen for thread view
+     - [x] Reply composition screen
+   - [x] Implement message features
+     - [x] Message creation with validation
+     - [x] Reply functionality with thread view
+     - [x] Message editing (author only)
+     - [x] Message deletion with confirmation
+     - [x] Message reporting functionality
+     - [x] Pull-to-refresh for message list
+     - [x] Infinite scroll for message pagination
 
 3. **User Discovery API Development**
    - [x] Create UserDiscoveryService

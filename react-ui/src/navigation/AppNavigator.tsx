@@ -14,6 +14,7 @@ import PhotoWallScreen from '../screens/photos/PhotoWallScreen';
 import PhotoUploadScreen from '../screens/photos/PhotoUploadScreen';
 import PhotoDetailScreen from '../screens/photos/PhotoDetailScreen';
 import MessageForumScreen from '../screens/messages/MessageForumScreen';
+import MessageDetailScreen from '../screens/messages/MessageDetailScreen';
 
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
 
@@ -46,6 +47,22 @@ const PhotosStack = () => {
   );
 };
 
+const MessagesStack = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName="MessageForum"
+      screenOptions={{ headerShown: false }}
+    >
+      <Stack.Screen name="MessageForum" component={MessageForumScreen} />
+      <Stack.Screen 
+        name="MessageDetail" 
+        component={MessageDetailScreen}
+        options={{ headerShown: true, title: 'Message Thread' }}
+      />
+    </Stack.Navigator>
+  );
+};
+
 const MainTabs = () => {
   return (
     <Tab.Navigator
@@ -63,10 +80,10 @@ const MainTabs = () => {
         }}
       />
       <Tab.Screen 
-        name="Forum" 
-        component={MessageForumScreen}
+        name="Messages" 
+        component={MessagesStack}
         options={{
-          tabBarLabel: 'Forum',
+          tabBarLabel: 'Messages',
         }}
       />
       <Tab.Screen 

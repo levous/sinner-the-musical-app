@@ -57,6 +57,7 @@ export class MessageService implements IMessageService {
   }
 
   async getAllMessages(user: UserRecord | null, pagination: PaginationInput): Promise<PaginatedResponse<UserMessage>> {
+    console.log('getAllMessages');
     try {
       const firestore = admin.firestore();
       const { page = 1, limit = 20 } = pagination;
@@ -81,56 +82,58 @@ export class MessageService implements IMessageService {
           .get()
       ]);
 
-      let messages = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...convertTimestamps(doc.data())
-      })) as UserMessage[];
+      const normalizeMessage = (message: UserMessage): UserMessage => {
 
-      // Filter out messages that have been reported by the current user
-      if (user) {
-        messages = messages.filter(message => {
-          if (!message.contentFlag || message.contentFlag.length === 0) {
-            return true;
-          }
-          
-          const hasUserReport = message.contentFlag.some(report => 
+        const convertedMessage: UserMessage = convertTimestamps(message) as UserMessage;
+        // Normalize replies if any
+        if (convertedMessage.replies && Array.isArray(convertedMessage.replies)) {
+          const normalizedReplies = convertedMessage.replies.map((reply: any) => {
+            return convertTimestamps(reply) as UserMessage;
+          });
+          convertedMessage.replies = normalizedReplies;
+        }
+        return convertedMessage;
+      };
+
+      const hasUserReport = (message: UserMessage): boolean => {
+        if (user && message.contentFlag && message.contentFlag.length > 0) {
+          return message.contentFlag.some(report => 
             report.reportedByUserId === user.uid
           );
-          
-          return !hasUserReport;
-        });
-      }
-
-      // Get replies for each message
-      for (const message of messages) {
-        const repliesSnapshot = await firestore.collection('userMessages')
-          .where('parentId', '==', message.id)
-          .where('status', '==', 'active')
-          .orderBy('createdAt', 'asc')
-          .get();
-
-        let replies = repliesSnapshot.docs.map(doc => ({
-          id: doc.id,
-          ...convertTimestamps(doc.data())
-        })) as UserMessage[];
-
-        // Filter replies that current user has reported
-        if (user) {
-          replies = replies.filter(reply => {
-            if (!reply.contentFlag || reply.contentFlag.length === 0) {
-              return true;
-            }
-            
-            const hasUserReport = reply.contentFlag.some(report => 
-              report.reportedByUserId === user.uid
-            );
-            
-            return !hasUserReport;
-          });
         }
+        return false;
+      };  
 
-        message.replies = replies;
-      }
+      const filterReportedMessages = (messages: UserMessage[]): UserMessage[] => {
+        // Filter out messages that have been reported by the current user
+        if (!user) { 
+          return messages; 
+        } else {
+          const filteredMessages: UserMessage[] = [];
+          for (const message of messages) {
+            if (!hasUserReport(message)) {
+              // Also filter replies recursively
+              if (message.replies && message.replies.length > 0) {
+                message.replies = filterReportedMessages(message.replies);
+              }
+              filteredMessages.push(message);
+            }
+          }
+          return filteredMessages;
+        }
+      };
+
+      let messages = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...normalizeMessage(doc.data() as UserMessage)
+      })) as UserMessage[];
+
+      console.log(messages);
+      
+      messages = filterReportedMessages(messages);
+      
+      console.log('Total messages count:', totalSnapshot.data());
+      console.log('.     messages count:', messages.length);
 
       const total = totalSnapshot.data().count;
       const totalPages = Math.ceil(total / limitNum);
@@ -183,35 +186,6 @@ export class MessageService implements IMessageService {
           throw new NotFoundError('Message not found');
         }
       }
-
-      // Get replies
-      const repliesSnapshot = await firestore.collection('userMessages')
-        .where('parentId', '==', messageId)
-        .where('status', '==', 'active')
-        .orderBy('createdAt', 'asc')
-        .get();
-
-      let replies = repliesSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...convertTimestamps(doc.data())
-      })) as UserMessage[];
-
-      // Filter replies that current user has reported
-      if (user) {
-        replies = replies.filter(reply => {
-          if (!reply.contentFlag || reply.contentFlag.length === 0) {
-            return true;
-          }
-          
-          const hasUserReport = reply.contentFlag.some(report => 
-            report.reportedByUserId === user.uid
-          );
-          
-          return !hasUserReport;
-        });
-      }
-
-      message.replies = replies;
 
       return {
         success: true,
@@ -274,6 +248,7 @@ export class MessageService implements IMessageService {
 
   async deleteMessage(messageId: string, user: UserRecord): Promise<ApiResponse> {
     try {
+      // TODO: must find the message if it is a reply
       const firestore = admin.firestore();
       const messageDoc = await firestore.collection('userMessages').doc(messageId).get();
 
