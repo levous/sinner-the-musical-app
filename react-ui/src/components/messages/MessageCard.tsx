@@ -64,8 +64,9 @@ export const MessageCard: React.FC<MessageCardProps> = ({
   const submitReport = async (reason: string) => {
     setIsReporting(true);
     try {
-      console.log('Reporting message:', message.id, 'Reason:', reason);
+      console.log('Reporting message:', message.id, 'Reason:', reason, "parentId: ", message.parentId );
       await messagesApi.reportMessage(message.id, {
+        parentId: message.parentId ?? undefined,
         reason,
         notes: '',
       });

@@ -35,8 +35,8 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.messageService = exports.MessageService = void 0;
 const admin = __importStar(require("firebase-admin"));
-const firestore_1 = require("firebase-admin/firestore");
 const crypto = __importStar(require("crypto"));
+const messageUtils_1 = require("../utils/messageUtils");
 const types_1 = require("./types");
 const firebaseUtils_1 = require("../utils/firebaseUtils");
 class MessageService {
@@ -56,7 +56,7 @@ class MessageService {
                 content: input.content.trim(),
                 parentId: null,
                 status: 'active',
-                contentFlag: [],
+                contentFlags: [],
                 createdAt: Date(),
                 updatedAt: Date(),
                 replies: []
@@ -111,8 +111,8 @@ class MessageService {
                 return convertedMessage;
             };
             const hasUserReport = (message) => {
-                if (user && message.contentFlag && message.contentFlag.length > 0) {
-                    return message.contentFlag.some(report => report.reporterUserId === user.uid);
+                if (user && message.contentFlags && message.contentFlags.length > 0) {
+                    return message.contentFlags.some(report => report.reporterUserId === user.uid);
                 }
                 return false;
             };
@@ -157,7 +157,7 @@ class MessageService {
             throw new types_1.ServiceError('Failed to fetch messages', 500);
         }
     }
-    async getMessageById(messageId, user) {
+    async getMessageById(messageId, user, filterIfFlagged = true, showDeleted = false) {
         try {
             const firestore = admin.firestore();
             const messageDoc = await firestore.collection('userMessages').doc(messageId).get();
@@ -165,15 +165,15 @@ class MessageService {
                 throw new types_1.NotFoundError('Message not found');
             }
             const messageData = messageDoc.data();
-            if (messageData.status !== 'active') {
-                throw new types_1.NotFoundError('Message not found');
+            if (!showDeleted && messageData.status !== 'active') {
+                throw new types_1.NotFoundError('Message was deleted');
             }
             const message = Object.assign({ id: messageDoc.id }, (0, firebaseUtils_1.convertTimestamps)(messageData));
             // Check if user has reported this message
-            if (user && message.contentFlag && message.contentFlag.length > 0) {
-                const hasUserReport = message.contentFlag.some(report => report.reporterUserId === user.uid);
+            if (filterIfFlagged && user && message.contentFlags && message.contentFlags.length > 0) {
+                const hasUserReport = message.contentFlags.some(report => report.reporterUserId === user.uid);
                 if (hasUserReport) {
-                    throw new types_1.NotFoundError('Message not found');
+                    throw new types_1.NotFoundError('Message not found. Flagged.');
                 }
             }
             return {
@@ -303,7 +303,7 @@ class MessageService {
                 content: input.content.trim(),
                 parentId: parentMessageId,
                 status: 'active',
-                contentFlag: [],
+                contentFlags: [],
                 createdAt: Date(),
                 updatedAt: Date(),
                 replies: []
@@ -325,29 +325,26 @@ class MessageService {
             throw new types_1.ServiceError('Failed to create reply', 500);
         }
     }
-    async reportMessage(messageId, user, reason, notes) {
+    async reportMessage(messageId, messageParentId, user, reason, notes) {
         console.log(`User ${user.uid} reporting message ${messageId} for reason: ${reason}`);
         try {
             const firestore = admin.firestore();
-            const messageDoc = await firestore.collection('userMessages').doc(messageId).get();
-            if (!messageDoc.exists) {
-                throw new types_1.NotFoundError('Message not found');
-            }
-            const messageData = messageDoc.data();
-            if (messageData.status !== 'active') {
-                throw new types_1.NotFoundError('Message not found');
-            }
+            const parentId = messageParentId || null;
             // Check if user has already reported this message
-            if (messageData.contentFlag && messageData.contentFlag.length > 0) {
-                const existingReport = messageData.contentFlag.find((report) => report.reporterUserId === user.uid);
-                if (existingReport) {
-                    throw new types_1.ValidationError('You have already reported this message');
-                }
+            const hasReported = await (0, messageUtils_1.hasUserReportedMessage)(messageId, user.uid, parentId);
+            if (hasReported) {
+                throw new types_1.ValidationError('You have already reported this message');
+            }
+            // Verify the message exists (either as top-level or reply)
+            const message = await (0, messageUtils_1.findMessage)(messageId, parentId);
+            if (!message || message.status !== 'active') {
+                throw new types_1.NotFoundError('Message not found');
             }
             const uuid = crypto.randomUUID();
             const reportData = {
                 id: uuid,
                 reportedContentId: messageId,
+                reportedContentParentId: parentId,
                 contentType: 'userMessage',
                 reportedAt: new Date(),
                 reporterUserId: user.uid,
@@ -362,9 +359,16 @@ class MessageService {
                 id: uuid,
                 reporterUserId: user.uid
             };
-            // Add to message's content flag array
-            await messageDoc.ref.update({
-                contentFlag: firestore_1.FieldValue.arrayUnion(reportRefData)
+            // Add to message's content flag array using shared utility
+            await (0, messageUtils_1.findAndUpdateMessage)({
+                messageId,
+                parentId,
+                updateData: {},
+                arrayFieldUpdates: [{
+                        fieldName: 'contentFlags',
+                        operation: 'add',
+                        value: reportRefData
+                    }]
             });
             // Create a separate document for the report
             await firestore.collection('contentReports').doc(uuid).set(reportData);

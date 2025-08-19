@@ -113,7 +113,9 @@ export class ApiClient {
   // Generic request methods
   async get<T = any>(url: string, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {
     try {
+      console.log(url);
       const response = await this.client.get<ApiResponse<T>>(url, config);
+      console.log(response);
       return response.data;
     } catch (error) {
       throw this.handleError(error as AxiosError);

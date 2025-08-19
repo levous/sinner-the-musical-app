@@ -27,7 +27,10 @@ router.get('/', rateLimit_1.generalRateLimit, auth_1.authenticateUser, (0, valid
 // Get specific message with replies
 router.get('/:messageId', rateLimit_1.generalRateLimit, auth_1.authenticateUser, (0, validation_1.validateParams)(validation_1.messageIdSchema), (0, errorHandler_1.handleAsync)(async (req, res) => {
     const { messageId } = req.params;
-    const result = await services_1.messageService.getMessageById(messageId, req.user);
+    const ignoreContentFlags = req.query['ignore-content-flags'] == 'true';
+    const showDeleted = req.query['show-deleted'] == 'true';
+    console.log('route get message');
+    const result = await services_1.messageService.getMessageById(messageId, req.user, !ignoreContentFlags, showDeleted);
     res.json(result);
 }));
 // Update message (author only)
@@ -61,9 +64,10 @@ router.post('/:messageId/report', rateLimit_1.generalRateLimit, auth_1.authentic
 (0, errorHandler_1.handleAsync)(async (req, res) => {
     console.log('Received report request for message:', req.params.messageId);
     console.log('Request auth user:', req.user);
+    console.log('Request params:', req.body);
     const { messageId } = req.params;
-    const { reason, notes } = req.body;
-    const result = await services_1.messageService.reportMessage(messageId, req.user, reason, notes || '');
+    const { reason, notes, parentId } = req.body;
+    const result = await services_1.messageService.reportMessage(messageId, parentId, req.user, reason, notes || '');
     res.json(result);
 }));
 exports.default = router;

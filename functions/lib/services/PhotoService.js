@@ -80,7 +80,7 @@ class PhotoService {
                 thumbnailURL: uploadResult.thumbnailURL,
                 caption: caption || '',
                 status: 'active',
-                contentFlag: [],
+                contentFlags: [],
                 createdAt: new Date(),
                 updatedAt: new Date(),
                 width: uploadResult.width,
@@ -139,7 +139,7 @@ class PhotoService {
                 thumbnailURL: uploadResult.thumbnailURL,
                 caption: caption || '',
                 status: 'active',
-                contentFlag: [],
+                contentFlags: [],
                 createdAt: admin.firestore.FieldValue.serverTimestamp(),
                 updatedAt: admin.firestore.FieldValue.serverTimestamp(),
                 width: uploadResult.width,
@@ -191,7 +191,7 @@ class PhotoService {
                 thumbnailURL,
                 caption,
                 status: 'active',
-                contentFlag: [],
+                contentFlags: [],
                 createdAt: admin.firestore.FieldValue.serverTimestamp(),
                 updatedAt: admin.firestore.FieldValue.serverTimestamp(),
                 width,
@@ -279,11 +279,11 @@ class PhotoService {
             // Filter out photos that have been reported by the current user
             if (user) {
                 photos = photos.filter(photo => {
-                    if (!photo.contentFlag || photo.contentFlag.length === 0) {
+                    if (!photo.contentFlags || photo.contentFlags.length === 0) {
                         return true; // No reports, include the photo
                     }
                     // Check if any report is from the current user
-                    const hasUserReport = photo.contentFlag.some(report => report.reporterUserId === user.uid);
+                    const hasUserReport = photo.contentFlags.some(report => report.reporterUserId === user.uid);
                     return !hasUserReport; // Exclude if user has reported this photo
                 });
             }
@@ -404,7 +404,7 @@ class PhotoService {
             throw new types_1.ServiceError('Failed to delete photo', 500);
         }
     }
-    async reportPhoto(photoId, user, reason, notes) {
+    async reportPhoto(photoId, photoParentId, user, reason, notes) {
         try {
             const firestore = admin.firestore();
             const photoDocRef = firestore.collection('photos').doc(photoId);
@@ -412,6 +412,7 @@ class PhotoService {
             const reportData = {
                 id: uuid,
                 reportedContentId: photoId,
+                reportedContentParentId: null,
                 contentType: 'photo',
                 reportedAt: new Date(),
                 reporterUserId: user.uid,
@@ -428,7 +429,7 @@ class PhotoService {
             };
             // Add to photo's content flag array
             await photoDocRef.update({
-                contentFlag: firestore_1.FieldValue.arrayUnion(reportRefData)
+                contentFlags: firestore_1.FieldValue.arrayUnion(reportRefData)
             });
             // Create a separate document for the report
             await firestore.collection('contentReports').doc(uuid).set(reportData);

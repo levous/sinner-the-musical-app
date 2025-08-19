@@ -119,7 +119,7 @@ photos/{photoId}
     thumbnailURL: string
     caption: string
     status: 'active' | 'deleted' | 'disabled'
-    contentFlag: ContentReport[] (array of reports)
+    contentFlags: ContentReport[] (array of reports)
     createdAt: timestamp
     updatedAt: timestamp
     width: number
@@ -135,7 +135,7 @@ userMessages/{messageId}
     content: string
     parentId: string | null (for one-level threading)
     status: 'active' | 'deleted' | 'disabled'
-    contentFlag: ContentReport[] (array of reports)
+    contentFlags: ContentReport[] (array of reports)
     createdAt: timestamp
     updatedAt: timestamp
     replies: UserMessage[] (array of user messages)
@@ -150,7 +150,7 @@ UserMessage {
    content: string
    parentId: string | null
    status: 'active' | 'deleted' | 'disabled'
-   contentFlag: ContentReport[]
+   contentFlags: ContentReport[]
    createdAt: timestamp
    updatedAt: timestamp
    replies: UserMessage[]
@@ -358,7 +358,11 @@ reports/{reportId}
    - [x] Accept/reject reports via API
    - [x] Remove content functionality via API
    - [x] User content history view (API-driven)
-   - [ ] Admin activity dashboard
+   - [ ] ContentReport review UI
+     - [ ] Tapping content report item shows ContentReportItemDetail: the reported content (Photo | UserMessage) with the ContentReport details
+     - [ ] ContentReportItemDetail provides ability to update `ContentReport.reviewStatus`. 
+           Update reviewStatus, reviewedByUserId and reviewedAt in contentReports collection record
+           Update reviewStatus in target content item record (Photo | UserMessage). Note that a UserMessage with a parent Id must be updated as a child of its parent record.
 
 ### Phase 5: Advanced Features & Optimization (Weeks 7-8)
 1. **Data Update sync**

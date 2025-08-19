@@ -68,7 +68,7 @@ export class PhotoService implements IPhotoService {
         thumbnailURL: uploadResult.thumbnailURL,
         caption: caption || '',
         status: 'active',
-        contentFlag: [],
+        contentFlags: [],
         createdAt: new Date(),
         updatedAt: new Date(),
         width: uploadResult.width,
@@ -132,7 +132,7 @@ export class PhotoService implements IPhotoService {
         thumbnailURL: uploadResult.thumbnailURL,
         caption: caption || '',
         status: 'active',
-        contentFlag: [],
+        contentFlags: [],
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
         width: uploadResult.width,
@@ -188,7 +188,7 @@ export class PhotoService implements IPhotoService {
         thumbnailURL,
         caption,
         status: 'active',
-        contentFlag: [],
+        contentFlags: [],
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
         width,
@@ -291,12 +291,12 @@ export class PhotoService implements IPhotoService {
       // Filter out photos that have been reported by the current user
       if (user) {
         photos = photos.filter(photo => {
-          if (!photo.contentFlag || photo.contentFlag.length === 0) {
+          if (!photo.contentFlags || photo.contentFlags.length === 0) {
             return true; // No reports, include the photo
           }
           
           // Check if any report is from the current user
-          const hasUserReport = photo.contentFlag.some(report => 
+          const hasUserReport = photo.contentFlags.some(report => 
             report.reporterUserId === user.uid
           );
           
@@ -436,7 +436,7 @@ export class PhotoService implements IPhotoService {
     }
   }
 
-  async reportPhoto(photoId: string, user: UserRecord, reason: string, notes: string): Promise<ApiResponse> {
+  async reportPhoto(photoId: string, photoParentId: string | null, user: UserRecord, reason: string, notes: string): Promise<ApiResponse> {
     try {
       const firestore = admin.firestore();
       const photoDocRef = firestore.collection('photos').doc(photoId)
@@ -445,6 +445,7 @@ export class PhotoService implements IPhotoService {
       const reportData: ContentReport = {
         id: uuid,
         reportedContentId: photoId,
+        reportedContentParentId: null,
         contentType: 'photo',
         reportedAt: new Date(),
         reporterUserId: user.uid,
@@ -463,7 +464,7 @@ export class PhotoService implements IPhotoService {
 
       // Add to photo's content flag array
       await photoDocRef.update({
-        contentFlag: FieldValue.arrayUnion(reportRefData)
+        contentFlags: FieldValue.arrayUnion(reportRefData)
       });
 
       // Create a separate document for the report

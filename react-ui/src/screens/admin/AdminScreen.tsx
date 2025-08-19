@@ -11,10 +11,14 @@ import {
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
+import _ from 'lodash';
 import { useAdmin } from '../../store/AdminContext';
-import { adminApi, ContentReport } from '../../services/api/admin';
+import { adminApi } from '../../services/api/admin';
+import { ContentReport } from '../../types';
 
 const AdminScreen: React.FC = () => {
+  const navigation = useNavigation();
   const { isAdmin, isCheckingAdmin } = useAdmin();
   const [reports, setReports] = useState<ContentReport[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -72,20 +76,36 @@ const AdminScreen: React.FC = () => {
 
   const handleReviewReport = async (reportId: string, action: 'accept' | 'reject') => {
     try {
+
       const result = await adminApi.reviewReport(reportId, { 
         action,
         notes: `${action === 'accept' ? 'Accepted' : 'Rejected'} via mobile admin` 
       });
+
+      console.log('Review report result:', result);
       
-      if (result.success) {
-        Alert.alert('Success', `Report ${action}ed successfully`);
-        // Remove the reviewed report from the list
-        setReports(prev => prev.filter(report => report.id !== reportId));
-      }
+      const updatedReports = reports.map(report => {
+        if (report.id === result.reportId) {
+          return {
+            ...report,
+            reviewStatus: result.status
+          };
+        }
+        return report;
+      });
+      
+      Alert.alert('Success', `Report ${action}ed successfully`);
+      // Remove the reviewed report from the list
+      setReports(updatedReports);
+      
     } catch (error) {
       console.error('Error reviewing report:', error);
       Alert.alert('Error', `Failed to ${action} report. Please try again.`);
     }
+  };
+
+  const handleNavigateToReportDetail = (report: ContentReport) => {
+    navigation.navigate('ContentReportItemDetail', { report });
   };
 
   const confirmReviewReport = (report: ContentReport, action: 'accept' | 'reject') => {
@@ -94,7 +114,7 @@ const AdminScreen: React.FC = () => {
     
     Alert.alert(
       `${action.charAt(0).toUpperCase() + action.slice(1)} Report`,
-      `Are you sure you want to ${actionText} this ${contentType} report?\n\nReason: ${report.reason}`,
+      `Are you sure you want to ${actionText} this ${contentType} report?\n\nReason: ${report.reason}\n\nThe content will ${action === 'accept' ? 'be REMOVED from the platform.' : 'remain on the platform.'}`,
       [
         { text: 'Cancel', style: 'cancel' },
         { 
@@ -121,7 +141,11 @@ const AdminScreen: React.FC = () => {
   }, [isAdmin, isCheckingAdmin, loadReports]);
 
   const renderReport = ({ item }: { item: ContentReport }) => (
-    <View style={styles.reportCard}>
+    <TouchableOpacity 
+      style={styles.reportCard}
+      onPress={() => handleNavigateToReportDetail(item)}
+      activeOpacity={0.7}
+    >
       <View style={styles.reportHeader}>
         <View style={styles.reportMeta}>
           <Text style={styles.reportType}>
@@ -131,18 +155,28 @@ const AdminScreen: React.FC = () => {
             {new Date(item.reportedAt).toLocaleDateString()}
           </Text>
         </View>
-        <View style={[styles.statusBadge, 
-          item.status === 'pending' ? styles.statusPending :
-          item.status === 'accepted' ? styles.statusAccepted : styles.statusRejected
-        ]}>
-          <Text style={styles.statusText}>{item.reviewStatus.toUpperCase()}</Text>
+        <View>
+          <View style={styles.statusContainer}>
+            <Text style={styles.statusLabel}>Review</Text>
+            <View style={[styles.statusBadge, 
+              item.reviewStatus === 'pending' ? styles.statusPending :
+              item.reviewStatus === 'accepted' ? styles.statusAccepted : styles.statusRejected
+            ]}>
+              <Text style={styles.statusText}>{item.reviewStatus.toUpperCase()}</Text>
+            </View>
+          </View>
+          <Text style={styles.statusSubText}>
+          {
+            item.reviewStatus === 'pending' ? '' : item.reviewStatus === 'accepted' ? 'Content Removed' : 'Content Active'
+          }
+        </Text>
         </View>
       </View>
       
       <View style={styles.reportContent}>
         <Text style={styles.reportReason}>
           <Text style={styles.label}>Reason: </Text>
-          {item.reason}
+          {_.capitalize(item.reason)}
         </Text>
         <Text style={styles.reportedBy}>
           <Text style={styles.label}>Reported by: </Text>
@@ -156,23 +190,33 @@ const AdminScreen: React.FC = () => {
         )}
       </View>
 
-      {item.status === 'pending' && (
+      <View style={styles.viewDetailsContainer}>
+        <Text style={styles.viewDetailsText}>Tap to view details →</Text>
+      </View>
+
+      {item.reviewStatus === 'pending' && (
         <View style={styles.actionButtons}>
           <TouchableOpacity
             style={[styles.actionButton, styles.rejectButton]}
-            onPress={() => confirmReviewReport(item, 'reject')}
+            onPress={(e) => {
+              e.stopPropagation();
+              confirmReviewReport(item, 'reject');
+            }}
           >
-            <Text style={styles.rejectButtonText}>Reject</Text>
+            <Text style={styles.rejectButtonText}>Reject Report</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.actionButton, styles.acceptButton]}
-            onPress={() => confirmReviewReport(item, 'accept')}
+            onPress={(e) => {
+              e.stopPropagation();
+              confirmReviewReport(item, 'accept');
+            }}
           >
-            <Text style={styles.acceptButtonText}>Accept & Remove Content</Text>
+            <Text style={styles.acceptButtonText}>Accept & Remove</Text>
           </TouchableOpacity>
         </View>
       )}
-    </View>
+    </TouchableOpacity>
   );
 
   const renderFilterButton = (filter: typeof selectedFilter, label: string) => (
@@ -378,16 +422,28 @@ const styles = StyleSheet.create({
     color: '#8E8E93',
     marginTop: 2,
   },
+  statusContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  statusLabel: {
+    fontSize: 14,
+    fontWeight: 'thin',
+    color: '#8E8E93',
+    marginRight: 8,
+    textAlign: 'center',
+  },
   statusBadge: {
     paddingHorizontal: 8,
     paddingVertical: 4,
-    borderRadius: 12,
+    borderRadius: 4,
   },
   statusPending: {
     backgroundColor: '#FF8800',
   },
   statusAccepted: {
-    backgroundColor: '#34C759',
+    backgroundColor: '#436ee3ff',
   },
   statusRejected: {
     backgroundColor: '#8E8E93',
@@ -396,6 +452,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     color: '#FFFFFF',
+  },
+  statusSubText: {
+    fontSize: 12,
+    color: '#8E8E93',
+    textAlign: 'center',
+    fontWeight: 'bold',
   },
   reportContent: {
     marginBottom: 16,
@@ -420,13 +482,25 @@ const styles = StyleSheet.create({
     color: '#8E8E93',
     fontStyle: 'italic',
   },
+  viewDetailsContainer: {
+    borderTopWidth: 1,
+    borderTopColor: '#E5E5EA',
+    paddingTop: 12,
+    marginBottom: 16,
+  },
+  viewDetailsText: {
+    fontSize: 14,
+    color: '#007AFF',
+    textAlign: 'center',
+    fontWeight: '500',
+  },
   actionButtons: {
     flexDirection: 'row',
     gap: 12,
   },
   actionButton: {
     flex: 1,
-    paddingVertical: 12,
+    paddingVertical: 8,
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -439,14 +513,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#FF3B30',
   },
   rejectButtonText: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: '#8E8E93',
+    textAlign: 'center',
   },
   acceptButtonText: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
     color: '#FFFFFF',
+    textAlign: 'center',
   },
   loadingContainer: {
     flex: 1,

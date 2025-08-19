@@ -1,9 +1,6 @@
 import { apiClient } from './client';
-import { Report, ApiResponse, PaginatedResponse, User } from '../../types';
+import { ContentReport, ApiResponse, PaginatedResponse, User, UserMessage, Photo } from '../../types';
 import { ReportReviewRequest, UserStatusUpdateRequest, ContentDeleteRequest, AdminActivity } from '../../types/admin';
-
-// Use Report as ContentReport for admin API
-export type ContentReport = Report;
 
 // Use User as AdminUser for admin API
 export type AdminUser = User;
@@ -25,12 +22,56 @@ class AdminApiService {
     console.log('getContentReports req:', `/admin/content-reports?${queryParams.toString()}`);
     const response = await apiClient.get(`/admin/content-reports?${queryParams.toString()}`);
     console.log('getContentReports resp:', response);
-    return response;
+    return response as PaginatedResponse<ContentReport>;
+  }
+
+  async getReportedContentItem(contentReport: ContentReport): Promise<ApiResponse<UserMessage | Photo | undefined>> {
+    // Fetch the reported content based on content type
+    if (contentReport.contentType === 'photo') {
+      return await apiClient.get(`/photos/${contentReport.reportedContentId}`);
+    } else if (contentReport.contentType === 'userMessage') {
+      if (contentReport.reportedContentParentId) {
+        const parentUserMessageResponse = await apiClient.get(`/messages/${contentReport.reportedContentParentId}?ignore-content-flags=true&show-deleted=true`);
+        if (parentUserMessageResponse.success && parentUserMessageResponse.data) {
+          const parentUserMessage: UserMessage = parentUserMessageResponse.data;
+          const match: UserMessage | undefined = parentUserMessage.replies.find(reply => {
+            return reply.id === contentReport.reportedContentId
+          });
+          if (match) {
+
+            return {
+              success: true,
+              data: match
+            };
+           } else {
+
+            return {
+              success: false,
+              message: "User message Not Found in parent"
+            };
+          }
+        } else {
+          return {
+            success: false,
+            message: "Parent Not Found"
+          };
+        }
+      } else {
+        return await apiClient.get(`/messages/${contentReport.reportedContentId}?ignore-content-flags=true&show-deleted=true`);
+      }
+
+    } else {
+      return {
+        success: false,
+        message: "Unknown ContentType"
+      };
+    }
   }
 
   async reviewReport(reportId: string, request: ReportReviewRequest): Promise<ApiResponse<any>> {
+    console.log('reviewReport req:', reportId, request);
     const response = await apiClient.post(`/admin/content-reports/${reportId}/review`, request);
-    return response.data;
+    return response;
   }
 
   // User management
@@ -50,12 +91,12 @@ class AdminApiService {
     if (params.search) queryParams.append('search', params.search);
     
     const response = await apiClient.get(`/admin/users?${queryParams.toString()}`);
-    return response.data;
+    return response as PaginatedResponse<User>;
   }
 
   async updateUserStatus(userId: string, request: UserStatusUpdateRequest): Promise<ApiResponse<any>> {
     const response = await apiClient.put(`/admin/users/${userId}/status`, request);
-    return response.data;
+    return response;
   }
 
   // Content management
@@ -67,7 +108,7 @@ class AdminApiService {
     const response = await apiClient.delete(`/admin/content/${contentType}/${contentId}`, {
       data: request
     });
-    return response.data;
+    return response;
   }
 
   // Admin activity
@@ -85,7 +126,7 @@ class AdminApiService {
     if (params.action) queryParams.append('action', params.action);
     
     const response = await apiClient.get(`/admin/activity?${queryParams.toString()}`);
-    return response.data;
+    return response;
   }
 
   // Check if current user is admin

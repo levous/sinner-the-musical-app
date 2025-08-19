@@ -15,8 +15,9 @@ import {
   NotFoundError,
   ServiceError
 } from './types';
-import { User, ApiResponse, PaginatedResponse } from '../types';
+import { User, UserMessage, Photo, ApiResponse, PaginatedResponse } from '../types';
 import { convertTimestamps } from '../utils/firebaseUtils';
+import { findAndUpdateMessage } from '../utils/messageUtils';
 
 export class AdminService implements IAdminService {
   
@@ -79,7 +80,7 @@ export class AdminService implements IAdminService {
       const batch = admin.firestore().batch();
       
       // Get the report
-      const reportRef = admin.firestore().collection('reports').doc(reportId);
+      const reportRef = admin.firestore().collection('contentReports').doc(reportId);
       const reportDoc = await reportRef.get();
       
       if (!reportDoc.exists) {
@@ -90,40 +91,79 @@ export class AdminService implements IAdminService {
       
       // Update report status
       batch.update(reportRef, {
-        status: action === 'accept' ? 'accepted' : 'rejected',
-        reviewedAt: admin.firestore.FieldValue.serverTimestamp(),
+        reviewStatus: action === 'accept' ? 'accepted' : 'rejected',
+        reviewedAt: new Date(),
         reviewedByUserId: adminUser.uid,
-        reviewerNotes: notes || ''
+        notes: notes || ''
       });
       
-      // If accepted, handle content moderation
       if (action === 'accept') {
+        // Update content with report review status
         if (reportData?.contentType === 'photo') {
-          // Update photo status to disabled
           const photoRef = admin.firestore().collection('photos').doc(reportData.reportedContentId);
-          batch.update(photoRef, {
-            status: 'disabled',
-            moderatedAt: admin.firestore.FieldValue.serverTimestamp(),
-            moderatedBy: adminUser.uid
-          });
+          const photoDoc = await photoRef.get();
+          
+          if (photoDoc.exists) {
+            const photoData = photoDoc.data();
+            let contentFlags = photoData?.contentFlags || [];
+            
+            // Update the specific report in contentFlag array
+            contentFlags = contentFlags.map((flag: any) => {
+              if (flag.id === reportId) {
+                return {
+                  ...flag,
+                  reviewStatus: action === 'accept' ? 'accepted' : 'rejected',
+                  reviewedAt: new Date(),
+                  reviewedByUserId: adminUser.uid
+                };
+              }
+              return flag;
+            });
+            
+            const updateData: any = {
+              contentFlags: contentFlags,
+              updatedAt: new Date()
+            };
+            
+            // If accepted, disable the content
+            if (action === 'accept') {
+              updateData.status = 'disabled';
+            }
+            
+            batch.update(photoRef, updateData);
+          }
         } else if (reportData?.contentType === 'userMessage') {
-          // Update message status to disabled
-          const messageRef = admin.firestore().collection('userMessages').doc(reportData.reportedContentId);
-          batch.update(messageRef, {
-            status: 'disabled',
-            moderatedAt: admin.firestore.FieldValue.serverTimestamp(),
-            moderatedBy: adminUser.uid
+          // Handle user messages using shared utility
+          const updateData: any = {};
+          
+          // If accepted, disable the content
+          if (action === 'accept') {
+            updateData.status = 'disabled';
+            updateData.moderatedAt = new Date();
+            updateData.moderatedBy = adminUser.uid;
+          }
+
+          // Update the content flags to mark this report as reviewed
+          const reviewedFlag = {
+            id: reportId,
+            reviewStatus: action === 'accept' ? 'accepted' : 'rejected',
+            reviewedAt: new Date(),
+            reviewedByUserId: adminUser.uid
+          };
+
+          await findAndUpdateMessage({
+            messageId: reportData.reportedContentId,
+            parentId: reportData.reportedContentParentId,
+            updateData,
+            batch,
+            arrayFieldUpdates: [{
+              fieldName: 'contentFlags',
+              operation: 'add',
+              value: reviewedFlag
+            }]
           });
         }
       }
-      
-      // Log admin activity
-      await this.logAdminActivity(adminUser, 'review_report', 'report', reportId, {
-        reportAction: action,
-        contentType: reportData?.contentType,
-        contentId: reportData?.reportedContentId,
-        notes: notes || ''
-      }, batch);
       
       await batch.commit();
       
@@ -214,7 +254,7 @@ export class AdminService implements IAdminService {
       const userRef = admin.firestore().collection('users').doc(userId);
       batch.update(userRef, {
         status,
-        moderatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        moderatedAt: new Date(),
         moderatedBy: adminUser.uid,
         moderationReason: reason || ''
       });
@@ -270,7 +310,7 @@ export class AdminService implements IAdminService {
       
       batch.update(contentRef, {
         status: 'deleted',
-        moderatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        moderatedAt: new Date(),
         moderatedBy: adminUser.uid,
         moderationReason: reason || ''
       });
@@ -362,7 +402,7 @@ export class AdminService implements IAdminService {
       targetType,
       targetId,
       details,
-      timestamp: admin.firestore.FieldValue.serverTimestamp()
+      timestamp: new Date()
     };
 
     if (batch) {

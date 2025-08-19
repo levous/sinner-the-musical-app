@@ -332,7 +332,7 @@ for (let i = 1; i <= 140; i++) {
     content: content,
     parentId: null,
     status: 'active',
-    contentFlag: [],
+    contentFlags: [],
     createdAt: admin.firestore.Timestamp.fromDate(messageDate),
     updatedAt: admin.firestore.Timestamp.fromDate(messageDate),
     replies: []
@@ -388,7 +388,7 @@ while (messageCounter <= 200) {
     content: replyContent,
     parentId: parentMessage.id,
     status: 'active',
-    contentFlag: [],
+    contentFlags: [],
     createdAt: admin.firestore.Timestamp.fromDate(replyDate),
     updatedAt: admin.firestore.Timestamp.fromDate(replyDate),
     replies: []

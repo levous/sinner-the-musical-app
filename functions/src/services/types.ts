@@ -118,7 +118,7 @@ export interface IPhotoService {
   getPhotoById(photoId: string, user: UserRecord): Promise<ApiResponse<Photo>>;
   updatePhoto(photoId: string, user: UserRecord, updates: PhotoUpdateInput): Promise<ApiResponse>;
   deletePhoto(photoId: string, user: UserRecord): Promise<ApiResponse>;
-  reportPhoto(photoId: string, user: UserRecord, reason: string, notes: string | null): Promise<ApiResponse>;
+  reportPhoto(photoId: string, photoParentId: string | null, user: UserRecord, reason: string, notes: string): Promise<ApiResponse>
 }
 
 // Message Service Types
@@ -137,11 +137,11 @@ export interface MessageReplyInput {
 export interface IMessageService {
   createMessage(user: UserRecord, input: MessageCreateInput): Promise<ApiResponse<{ id: string }>>;
   getAllMessages(user: UserRecord | null, pagination: PaginationInput): Promise<PaginatedResponse<UserMessage>>;
-  getMessageById(messageId: string, user: UserRecord | null): Promise<ApiResponse<UserMessage>>;
+  getMessageById(messageId: string, user: UserRecord | null, filterIfFlagged: boolean): Promise<ApiResponse<UserMessage>>;
   updateMessage(messageId: string, user: UserRecord, updates: MessageUpdateInput): Promise<ApiResponse>;
   deleteMessage(messageId: string, user: UserRecord): Promise<ApiResponse>;
   replyToMessage(parentMessageId: string, user: UserRecord, input: MessageReplyInput): Promise<ApiResponse<{ id: string }>>;
-  reportMessage(messageId: string, user: UserRecord, reason: string, notes: string): Promise<ApiResponse>;
+  reportMessage(messageId: string, messageParentId: string | undefined, user: UserRecord, reason: string, notes: string): Promise<ApiResponse>;
 }
 
 // Admin Service Types

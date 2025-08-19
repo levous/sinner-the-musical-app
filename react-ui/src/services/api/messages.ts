@@ -14,6 +14,7 @@ export interface ReplyToMessageRequest {
 }
 
 export interface ReportMessageRequest {
+  parentId?: string;
   reason: string;
   notes?: string;
 }

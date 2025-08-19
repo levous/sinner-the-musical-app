@@ -19,6 +19,7 @@ import PhotoDetailScreen from '../screens/photos/PhotoDetailScreen';
 import MessageForumScreen from '../screens/messages/MessageForumScreen';
 import MessageDetailScreen from '../screens/messages/MessageDetailScreen';
 import AdminScreen from '../screens/admin/AdminScreen';
+import ContentReportItemDetail from '../screens/admin/ContentReportItemDetail';
 
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
 
@@ -80,6 +81,22 @@ const MessagesStack = () => {
   );
 };
 
+const AdminStack = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName="AdminDashboard"
+      screenOptions={{ headerShown: false }}
+    >
+      <Stack.Screen name="AdminDashboard" component={AdminScreen} />
+      <Stack.Screen 
+        name="ContentReportItemDetail" 
+        component={ContentReportItemDetail}
+        options={{ headerShown: false }}
+      />
+    </Stack.Navigator>
+  );
+};
+
 const MainTabs = () => {
   const { isAdmin } = useAdmin();
 
@@ -115,7 +132,7 @@ const MainTabs = () => {
       {isAdmin && (
         <Tab.Screen 
           name="Admin" 
-          component={AdminScreen}
+          component={AdminStack}
           options={{
             tabBarLabel: 'Admin',
           }}

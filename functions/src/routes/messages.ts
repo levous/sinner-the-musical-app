@@ -57,8 +57,10 @@ router.get('/:messageId',
   validateParams(messageIdSchema),
   handleAsync(async (req: AuthenticatedRequest, res: Response): Promise<void> => {
     const { messageId } = req.params;
-    
-    const result = await messageService.getMessageById(messageId, req.user);
+    const ignoreContentFlags = req.query['ignore-content-flags'] == 'true';   
+    const showDeleted = req.query['show-deleted'] == 'true';   
+    console.log('route get message');
+    const result = await messageService.getMessageById(messageId, req.user, !ignoreContentFlags, showDeleted);
     
     res.json(result);
   })
@@ -123,10 +125,11 @@ router.post('/:messageId/report',
   handleAsync(async (req: AuthenticatedRequest, res: Response): Promise<void> => {
     console.log('Received report request for message:', req.params.messageId);
     console.log('Request auth user:', req.user);
+    console.log('Request params:', req.body);
     const { messageId } = req.params;
-    const { reason, notes } = req.body;
+    const { reason, notes, parentId } = req.body;
     
-    const result = await messageService.reportMessage(messageId, req.user, reason, notes || '');
+    const result = await messageService.reportMessage(messageId, parentId, req.user, reason, notes || '');
     
     res.json(result);
   })

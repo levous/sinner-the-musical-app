@@ -2,6 +2,7 @@ import * as admin from 'firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { UserRecord } from 'firebase-admin/auth';
 import * as crypto from 'crypto';
+import { findAndUpdateMessage, hasUserReportedMessage, findMessage } from '../utils/messageUtils';
 import { 
   IMessageService,
   MessageCreateInput,
@@ -36,7 +37,7 @@ export class MessageService implements IMessageService {
         content: input.content.trim(),
         parentId: null,
         status: 'active',
-        contentFlag: [],
+        contentFlags: [],
         createdAt: Date(),
         updatedAt: Date(),
         replies: []
@@ -98,8 +99,8 @@ export class MessageService implements IMessageService {
       };
 
       const hasUserReport = (message: UserMessage): boolean => {
-        if (user && message.contentFlag && message.contentFlag.length > 0) {
-          return message.contentFlag.some(report => 
+        if (user && message.contentFlags && message.contentFlags.length > 0) {
+          return message.contentFlags.some(report => 
             report.reporterUserId === user.uid
           );
         }
@@ -152,7 +153,7 @@ export class MessageService implements IMessageService {
     }
   }
 
-  async getMessageById(messageId: string, user: UserRecord | null): Promise<ApiResponse<UserMessage>> {
+  async getMessageById(messageId: string, user: UserRecord | null, filterIfFlagged: boolean = true, showDeleted: boolean = false): Promise<ApiResponse<UserMessage>> {
     try {
       const firestore = admin.firestore();
       const messageDoc = await firestore.collection('userMessages').doc(messageId).get();
@@ -163,8 +164,8 @@ export class MessageService implements IMessageService {
 
       const messageData = messageDoc.data()!;
       
-      if (messageData.status !== 'active') {
-        throw new NotFoundError('Message not found');
+      if (!showDeleted && messageData.status !== 'active') {
+        throw new NotFoundError('Message was deleted');
       }
 
       const message = {
@@ -173,13 +174,13 @@ export class MessageService implements IMessageService {
       } as UserMessage;
 
       // Check if user has reported this message
-      if (user && message.contentFlag && message.contentFlag.length > 0) {
-        const hasUserReport = message.contentFlag.some(report => 
+      if (filterIfFlagged && user && message.contentFlags && message.contentFlags.length > 0) {
+        const hasUserReport = message.contentFlags.some(report => 
           report.reporterUserId === user.uid
         );
         
         if (hasUserReport) {
-          throw new NotFoundError('Message not found');
+          throw new NotFoundError('Message not found. Flagged.');
         }
       }
 
@@ -335,7 +336,7 @@ export class MessageService implements IMessageService {
         content: input.content.trim(),
         parentId: parentMessageId,
         status: 'active',
-        contentFlag: [],
+        contentFlags: [],
         createdAt: Date(),
         updatedAt: Date(),
         replies: []
@@ -360,37 +361,29 @@ export class MessageService implements IMessageService {
     }
   }
 
-  async reportMessage(messageId: string, user: UserRecord, reason: string, notes: string): Promise<ApiResponse> {
+  async reportMessage(messageId: string, messageParentId: string | undefined, user: UserRecord, reason: string, notes: string): Promise<ApiResponse> {
     console.log(`User ${user.uid} reporting message ${messageId} for reason: ${reason}`);
     try {
       const firestore = admin.firestore();
-      const messageDoc = await firestore.collection('userMessages').doc(messageId).get();
-
-      if (!messageDoc.exists) {
-        throw new NotFoundError('Message not found');
-      }
-
-      const messageData = messageDoc.data()!;
-      
-      if (messageData.status !== 'active') {
-        throw new NotFoundError('Message not found');
-      }
+      const parentId = messageParentId || null;
 
       // Check if user has already reported this message
-      if (messageData.contentFlag && messageData.contentFlag.length > 0) {
-        const existingReport = messageData.contentFlag.find((report: ContentReportReference) => 
-          report.reporterUserId === user.uid
-        );
-        
-        if (existingReport) {
-          throw new ValidationError('You have already reported this message');
-        }
+      const hasReported = await hasUserReportedMessage(messageId, user.uid, parentId);
+      if (hasReported) {
+        throw new ValidationError('You have already reported this message');
+      }
+
+      // Verify the message exists (either as top-level or reply)
+      const message = await findMessage(messageId, parentId);
+      if (!message || message.status !== 'active') {
+        throw new NotFoundError('Message not found');
       }
 
       const uuid = crypto.randomUUID();
       const reportData: ContentReport = {
         id: uuid,
         reportedContentId: messageId,
+        reportedContentParentId: parentId,
         contentType: 'userMessage',
         reportedAt: new Date(),
         reporterUserId: user.uid,
@@ -405,11 +398,18 @@ export class MessageService implements IMessageService {
       const reportRefData: ContentReportReference = {
         id: uuid,
         reporterUserId: user.uid
-      } 
+      };
 
-      // Add to message's content flag array
-      await messageDoc.ref.update({
-        contentFlag: FieldValue.arrayUnion(reportRefData)
+      // Add to message's content flag array using shared utility
+      await findAndUpdateMessage({
+        messageId,
+        parentId,
+        updateData: {},
+        arrayFieldUpdates: [{
+          fieldName: 'contentFlags',
+          operation: 'add',
+          value: reportRefData
+        }]
       });
 
       // Create a separate document for the report
