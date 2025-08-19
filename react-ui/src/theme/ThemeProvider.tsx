@@ -164,6 +164,7 @@ const components: Components = {
   content: {
     flex: 1,
     padding: spacing.xl,
+    justifyContent: 'center',
   },
   header: {
     padding: spacing.xl,

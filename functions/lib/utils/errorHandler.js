@@ -4,7 +4,7 @@ exports.notFoundHandler = exports.errorHandler = exports.AuthorizationError = ex
 const types_1 = require("../services/types");
 const handleAsync = (fn) => {
     return (req, res, next) => {
-        fn(req, res, next).catch(next);
+        Promise.resolve(fn(req, res, next)).catch(next);
     };
 };
 exports.handleAsync = handleAsync;

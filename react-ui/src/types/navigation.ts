@@ -14,8 +14,8 @@ export type ForgotPasswordScreenNavigationProp = NativeStackNavigationProp<AuthS
 
 // Main Tab Navigation Types
 export type MainTabParamList = {
-  PhotoWall: undefined;
-  Forum: undefined;
+  Photos: undefined;
+  Messages: undefined;
   Profile: undefined;
 };
 
@@ -28,6 +28,15 @@ export type PhotosStackParamList = {
 
 export type PhotoWallNavigationProp = NativeStackNavigationProp<PhotosStackParamList, 'PhotoWall'>;
 
+// Message Stack Navigation Types
+export type MessagesStackParamList = {
+  MessageForum: undefined;
+  MessageDetail: { messageId: string; focusReply?: boolean };
+};
+
+export type MessageForumNavigationProp = NativeStackNavigationProp<MessagesStackParamList, 'MessageForum'>;
+export type MessageDetailNavigationProp = NativeStackNavigationProp<MessagesStackParamList, 'MessageDetail'>;
+
 // Profile Stack Navigation Types
 export type ProfileStackParamList = {
   Profile: undefined;
@@ -35,4 +44,4 @@ export type ProfileStackParamList = {
 };
 
 // Combined Root Navigation Types
-export type RootStackParamList = AuthStackParamList & MainTabParamList & PhotosStackParamList & ProfileStackParamList;
+export type RootStackParamList = AuthStackParamList & MainTabParamList & PhotosStackParamList & MessagesStackParamList & ProfileStackParamList;

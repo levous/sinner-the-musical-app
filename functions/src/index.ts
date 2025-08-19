@@ -6,6 +6,8 @@ import helmet from 'helmet';
 import { photosRouter } from './routes/photos';
 import { usersRouter } from './routes/users';
 import { testRouter } from './routes/test';
+import messagesRouter from './routes/messages';
+import { adminRouter } from './routes/admin';
 import { errorHandler, notFoundHandler } from './utils/errorHandler';
 
 
@@ -40,6 +42,8 @@ app.get('/health', (req: express.Request, res: express.Response) => {
 app.use('/test', testRouter);
 app.use('/photos', photosRouter);
 app.use('/users', usersRouter);
+app.use('/messages', messagesRouter);
+app.use('/admin', adminRouter);
 
 // Error handling
 app.use(notFoundHandler);

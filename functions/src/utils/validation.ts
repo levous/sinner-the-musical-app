@@ -61,3 +61,20 @@ export const reportSchema = Joi.object({
   reason: Joi.string().required(),
   notes: Joi.string(),
 });
+
+// Message validation schemas
+export const messageCreateSchema = Joi.object({
+  content: Joi.string().trim().min(1).max(1000).required(),
+});
+
+export const messageUpdateSchema = Joi.object({
+  content: Joi.string().trim().min(1).max(1000).required(),
+});
+
+export const messageReplySchema = Joi.object({
+  content: Joi.string().trim().min(1).max(1000).required(),
+});
+
+export const messageIdSchema = Joi.object({
+  messageId: Joi.string().required(),
+});

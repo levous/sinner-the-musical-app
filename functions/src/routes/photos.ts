@@ -161,7 +161,7 @@ router.post('/:photoId/report',
     const { photoId } = req.params;
     const { reason, notes } = req.body;
     console.log('Report reason:', reason, 'Notes:', notes, 'userId:', req.user.uid, 'photoId:', photoId);
-    const result = await photoService.reportPhoto(photoId, req.user, reason, notes);
+    const result = await photoService.reportPhoto(photoId, null, req.user, reason, notes);
     res.json(result);
   })
 );

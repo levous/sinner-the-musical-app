@@ -119,7 +119,7 @@ photos/{photoId}
     thumbnailURL: string
     caption: string
     status: 'active' | 'deleted' | 'disabled'
-    contentFlag: ContentReport[] (array of reports)
+    contentFlags: ContentReport[] (array of reports)
     createdAt: timestamp
     updatedAt: timestamp
     width: number
@@ -135,7 +135,7 @@ userMessages/{messageId}
     content: string
     parentId: string | null (for one-level threading)
     status: 'active' | 'deleted' | 'disabled'
-    contentFlag: ContentReport[] (array of reports)
+    contentFlags: ContentReport[] (array of reports)
     createdAt: timestamp
     updatedAt: timestamp
     replies: UserMessage[] (array of user messages)
@@ -150,7 +150,7 @@ UserMessage {
    content: string
    parentId: string | null
    status: 'active' | 'deleted' | 'disabled'
-   contentFlag: ContentReport[]
+   contentFlags: ContentReport[]
    createdAt: timestamp
    updatedAt: timestamp
    replies: UserMessage[]
@@ -161,8 +161,8 @@ UserMessage {
 ```
 ContentReport {
    reportedDate: date
-   reportedByUserId: string
-   reportedByName: string
+   reporterUserId: string
+   reporterUserName: string
    reviewStatus: 'pending' | 'accepted' | 'rejected'
    reviewedAt: timestamp | null
    reviewedByUserId: string | null
@@ -268,58 +268,110 @@ reports/{reportId}
 
 ### Phase 3: Social Features (API-driven) (Weeks 4-5)
 1. **Message Forum API Development**
-   - [ ] Message CRUD API endpoints
-   - [ ] Reply functionality (one-level threading)
-   - [ ] Message reporting API endpoints
-   - [ ] Real-time message updates (websockets/polling)
+   - [x] Create MessageService business logic layer
+     - [x] Message CRUD operations
+     - [x] One-level reply threading system
+     - [x] Message validation and sanitization
+     - [x] Message reporting functionality
+   - [x] Create message types and interfaces
+     - [x] UserMessage interface with reply support
+     - [x] Message input/output DTOs
+     - [x] Pagination interfaces for messages
+   - [x] Implement message API routes
+     - [x] POST /messages - Create new message
+     - [x] GET /messages - Get all messages with pagination
+     - [x] GET /messages/:messageId - Get specific message with replies
+     - [x] PUT /messages/:messageId - Update message (author only)
+     - [x] DELETE /messages/:messageId - Delete message (author only)
+     - [x] POST /messages/:messageId/reply - Reply to message
+     - [x] POST /messages/:messageId/report - Report message
+   - [x] Add message validation schemas
+     - [x] Message creation validation
+     - [x] Reply creation validation
+     - [x] Message update validation
+     - [x] Report validation for messages
 
 2. **Message Forum Client Integration**
-   - [ ] Message creation UI with API integration
-   - [ ] Thread view with one-level replies
-   - [ ] Reply functionality UI
-   - [ ] Message editing/deletion with API calls
-   - [ ] Real-time updates implementation
+   - [x] Create message forum screen structure
+     - [x] MessageForumScreen component
+     - [x] MessageCard component for individual messages
+     - [x] ReplyCard component for replies
+     - [x] MessageComposer component for new messages
+   - [x] Implement message API client
+     - [x] Message CRUD API calls in services/api/messages.ts
+     - [x] Error handling for message operations
+     - [x] Optimistic updates for better UX
+   - [x] Add message forum navigation
+     - [x] Add Messages tab to bottom navigation
+     - [x] Message detail screen for thread view
+     - [x] Reply composition screen
+   - [x] Implement message features
+     - [x] Message creation with validation
+     - [x] Reply functionality with thread view
+     - [x] Message editing (author only)
+     - [x] Message deletion with confirmation
+     - [x] Message reporting functionality
+     - [x] Pull-to-refresh for message list
+     - [x] Infinite scroll for message pagination
 
-3. **Social Discovery (API-driven)**
-   - [ ] User discovery API endpoints
-   - [ ] All users list with search (API integration)
-   - [ ] User profile viewing (API integration)
-   - [ ] Combined photo wall API (all users)
-   - [ ] Photo filtering and sorting (API-driven)
+3. **User Discovery API Development**
+   - [x] Create UserDiscoveryService
+     - [x] Get all users with search functionality
+     - [x] User profile access control
+     - [x] Privacy-aware user listing
+   - [x] Implement user discovery routes
+     - [x] GET /users - Get all users with search and pagination
+     - [x] GET /users/search?q={query} - Search users by name/email
+     - [x] GET /users/:userId/profile - Get public user profile
+   - [ ] User discovery client integration
+     - [ ] Create UserDiscoveryScreen
+     - [ ] UserCard component for user list
+     - [ ] User search functionality
+     - [ ] Navigation to user profiles
+     - [ ] Integration with existing ProfileScreen
 
-4. **Content Reporting (API-driven)**
-   - [ ] Report submission API endpoints
-   - [ ] Report photo functionality with API
-   - [ ] Report message functionality with API
-   - [ ] User feedback system after reporting
+4. **Enhanced Content Reporting**
+   - [ ] Extend existing photo reporting
+     - [ ] Add user feedback after reporting
+     - [ ] Report status tracking
+   - [x] Message reporting (handled in Message Forum API)
+   - [ ] Report management for users
+     - [ ] View own submitted reports
+     - [ ] Report status updates
 
 ### Phase 4: Admin Features (API-driven) (Week 6)
 1. **Admin API Development**
-   - [ ] Admin authentication middleware
-   - [ ] Content moderation API endpoints
-   - [ ] User management API endpoints
-   - [ ] Report review API endpoints
-   - [ ] Admin activity logging API
+   - [x] Admin authentication middleware
+   - [x] Content moderation API endpoints
+   - [x] User management API endpoints
+   - [x] Report review API endpoints
+   - [x] Admin activity logging API
 
 2. **Admin Dashboard (API-driven)**
-   - [ ] Admin role checking on client
-   - [ ] Reported content queue (API integration)
-   - [ ] Content review interface with API calls
+   - [x] Admin role checking on client
+   - [x] Reported content queue (API integration)
+   - [x] Content review interface with API calls
    - [ ] Bulk actions for content management
    - [ ] User management interface
 
 3. **Moderation Tools (API-driven)**
-   - [ ] Accept/reject reports via API
-   - [ ] Remove content functionality via API
-   - [ ] User content history view (API-driven)
-   - [ ] Admin activity dashboard
+   - [x] Accept/reject reports via API
+   - [x] Remove content functionality via API
+   - [x] User content history view (API-driven)
+   - [ ] ContentReport review UI
+     - [ ] Tapping content report item shows ContentReportItemDetail: the reported content (Photo | UserMessage) with the ContentReport details
+     - [ ] ContentReportItemDetail provides ability to update `ContentReport.reviewStatus`. 
+           Update reviewStatus, reviewedByUserId and reviewedAt in contentReports collection record
+           Update reviewStatus in target content item record (Photo | UserMessage). Note that a UserMessage with a parent Id must be updated as a child of its parent record.
 
 ### Phase 5: Advanced Features & Optimization (Weeks 7-8)
-1. **Performance Optimization**
-   - [ ] Image lazy loading
-   - [ ] Pagination for large datasets
+1. **Data Update sync**
+   - [ ] API endpoint to retrieve recent updates `userMessagesSince(date: Date): UseMessage[]`
+   - [ ] UI integration to query every 10 seconds for recent updates, 
+         Store newest updateDate in memory from retrieved userMessages, use for next check
+   - [ ] When records are returned, replace locally if id matches, append otherwise.
 
-2. **Push Notifications**
+2. **Push Notifications**x
    - [ ] New userMessage notifications
    - [ ] Photo wall activity
    - [ ] Admin report notifications

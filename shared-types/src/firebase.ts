@@ -19,7 +19,7 @@ export interface Photo {
   thumbnailURL: string;
   caption: string;
   status: 'active' | 'deleted' | 'disabled';
-  contentFlag: ContentReport[];
+  contentFlags: ContentReportReference[];
   createdAt: Date;
   updatedAt: Date;
   width: number;
@@ -34,32 +34,29 @@ export interface UserMessage {
   content: string;
   parentId: string | null;
   status: 'active' | 'deleted' | 'disabled';
-  contentFlag: ContentReport[];
+  contentFlags: ContentReportReference[];
   createdAt: Date;
   updatedAt: Date;
   replies: UserMessage[];
+  // commented for now because we're only supporting two levels of depth
+  // ancestorIds: string[]; // Optional: IDs of all ancestor messages for easier threading and retrieval
+}
+
+export interface ContentReportReference {
+  id: string;
+  reporterUserId: string;
 }
 
 export interface ContentReport {
-  reportedDate: Date;
-  reportedByUserId: string;
-  reportedByName: string;
-  reviewStatus: 'pending' | 'accepted' | 'rejected';
-  reviewedAt: Date | null;
-  reviewedByUserId: string | null;
-  reason: string;
-  notes: string;
-}
-
-export interface Report {
   id: string;
   reportedContentId: string;
+  reportedContentParentId: string | null;
   contentType: 'photo' | 'userMessage';
   reporterUserId: string;
   reporterUserName: string;
   reason: string;
-  status: 'pending' | 'accepted' | 'rejected';
-  reviewedByUSerId: string | null;
+  reviewStatus: 'pending' | 'accepted' | 'rejected';
+  reviewedByUserId: string | null;
   reviewedAt: Date | null;
   reportedAt: Date;
   notes: string;

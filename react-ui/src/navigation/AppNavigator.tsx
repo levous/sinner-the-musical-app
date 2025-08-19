@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useAuth } from '../store/AuthContext';
+import { useAdmin } from '../store/AdminContext';
 import { auth_instance } from '../services/firebase/config';
 
 import LoginScreen from '../screens/auth/LoginScreen';
@@ -10,10 +11,15 @@ import RegisterScreen from '../screens/auth/RegisterScreen';
 import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import EmailVerificationScreen from '../screens/auth/EmailVerificationScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
+import ProfileEditScreen from '../screens/profile/ProfileEditScreen';
+import CreateProfileScreen from '../screens/profile/CreateProfileScreen';
 import PhotoWallScreen from '../screens/photos/PhotoWallScreen';
 import PhotoUploadScreen from '../screens/photos/PhotoUploadScreen';
 import PhotoDetailScreen from '../screens/photos/PhotoDetailScreen';
 import MessageForumScreen from '../screens/messages/MessageForumScreen';
+import MessageDetailScreen from '../screens/messages/MessageDetailScreen';
+import AdminScreen from '../screens/admin/AdminScreen';
+import ContentReportItemDetail from '../screens/admin/ContentReportItemDetail';
 
 import { ActivityIndicator, View, StyleSheet } from 'react-native';
 
@@ -46,7 +52,54 @@ const PhotosStack = () => {
   );
 };
 
+const UserProfileStack = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName="Profile"
+      screenOptions={{ headerShown: false }}
+    >
+      <Stack.Screen name="Profile" component={ProfileScreen} />
+      <Stack.Screen name="ProfileEdit" component={ProfileEditScreen} />
+      <Stack.Screen name="CreateProfile" component={CreateProfileScreen} />
+    </Stack.Navigator>
+  );
+};
+
+const MessagesStack = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName="MessageForum"
+      screenOptions={{ headerShown: false }}
+    >
+      <Stack.Screen name="MessageForum" component={MessageForumScreen} />
+      <Stack.Screen 
+        name="MessageDetail" 
+        component={MessageDetailScreen}
+        options={{ headerShown: true, title: 'Message Thread' }}
+      />
+    </Stack.Navigator>
+  );
+};
+
+const AdminStack = () => {
+  return (
+    <Stack.Navigator
+      initialRouteName="AdminDashboard"
+      screenOptions={{ headerShown: false }}
+    >
+      <Stack.Screen name="AdminDashboard" component={AdminScreen} />
+      <Stack.Screen 
+        name="ContentReportItemDetail" 
+        component={ContentReportItemDetail}
+        options={{ headerShown: false }}
+      />
+    </Stack.Navigator>
+  );
+};
+
 const MainTabs = () => {
+  const { isAdmin } = useAdmin();
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -63,19 +116,28 @@ const MainTabs = () => {
         }}
       />
       <Tab.Screen 
-        name="Forum" 
-        component={MessageForumScreen}
+        name="Messages" 
+        component={MessagesStack}
         options={{
-          tabBarLabel: 'Forum',
+          tabBarLabel: 'Messages',
         }}
       />
       <Tab.Screen 
         name="Profile" 
-        component={ProfileScreen}
+        component={UserProfileStack}
         options={{
           tabBarLabel: 'Profile',
         }}
       />
+      {isAdmin && (
+        <Tab.Screen 
+          name="Admin" 
+          component={AdminStack}
+          options={{
+            tabBarLabel: 'Admin',
+          }}
+        />
+      )}
     </Tab.Navigator>
   );
 };
